@@ -222,6 +222,68 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
             #questionPanel{top:58%;max-height:58vh;width:min(92vw,700px)}
             #q{max-height:30vh}
         }
+
+        /* Adaptive question layout: the condition scrolls, controls do not. */
+        #questionPanel{
+            --question-top:82px;
+            --question-bottom:16px;
+            top:calc((100% + var(--question-top) - var(--question-bottom))/2);
+            max-height:calc(100% - var(--question-top) - var(--question-bottom));
+            width:min(630px,calc(100vw - 26px));
+            flex-direction:column;min-height:0;overflow:hidden;
+        }
+        #questionHead{flex:0 0 auto;flex-wrap:wrap;gap:6px 10px;margin:0 0 6px}
+        #questionHead .badge{padding:5px 10px}
+        #questionHead .prog{margin-left:auto;white-space:nowrap}
+        #questionExpand{font:inherit;font-size:13px;font-weight:750;color:#26334f;background:#fff;border:1px solid #c5d2e3;border-radius:9px;padding:7px 10px;cursor:pointer;white-space:nowrap}
+        #questionExpand:focus-visible,#q .battle-zoomable:focus-visible{outline:3px solid #4fc3ff;outline-offset:2px}
+        #q{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding:8px;padding:6px 8px;font-size:clamp(15px,1.85vh,18px);line-height:1.4;text-align:center}
+        #q p{margin-top:6px!important;margin-bottom:8px!important}
+        #q table{max-width:100%;font-size:1em!important;line-height:1.35!important}
+        #q th,#q td{padding:4px 7px!important;vertical-align:top!important;overflow-wrap:break-word}
+        #q img,#q svg{max-height:none!important;max-width:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;margin:4px auto 8px!important}
+        #q .battle-zoomable{cursor:zoom-in}
+        #answerRow{flex:0 0 auto;margin-top:8px;padding-top:8px;border-top:1px solid #d9e2ec;gap:8px}
+        #ansInput{min-width:0}
+        #msg{flex:0 0 auto;margin-top:5px;min-height:0;line-height:1.25;font-size:14px}
+        #msg:empty{display:none}
+        #questionScrollHint{display:none;flex:0 0 auto;text-align:center;color:#52637b;font-size:12px;line-height:1.2;margin-top:4px}
+        #questionPanel.has-scroll #questionScrollHint{display:block}
+        #questionPanel.expanded{left:50%;top:var(--question-top);transform:translateX(-50%);width:min(1180px,calc(100vw - 176px));background:rgba(255,255,255,.98)}
+        #questionPanel.expanded #q{text-align:left;font-size:clamp(15px,1.95vh,18px)}
+        #questionPanel.expanded #q .battle-side-by-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:16px;margin:6px 0}
+        #questionPanel.expanded #q .battle-side-by-side>div{min-width:0}
+        #questionPanel.expanded #q .battle-side-by-side img,#questionPanel.expanded #q .battle-side-by-side svg{max-height:none!important}
+        #arena.question-expanded #heroZone,#arena.question-expanded #bossZone{top:auto;bottom:18px;width:clamp(76px,10vw,145px);gap:4px}
+        #arena.question-expanded #heroZone{left:4px}
+        #arena.question-expanded #bossZone{left:auto;right:4px}
+        #arena.question-expanded .fighterName{font-size:10px;padding:4px 5px;max-width:100%;overflow-wrap:anywhere}
+        #arena.question-expanded #heroCard,#arena.question-expanded #bossCard{width:100%;height:clamp(100px,27vh,235px);min-width:0;min-height:0}
+        #arena.question-expanded #heroZone .hpWrap,#arena.question-expanded #bossZone .hpWrap{position:static;transform:none;width:100%;margin:0;padding:4px}
+        #arena.question-expanded .hpLabel{font-size:9px;gap:2px}
+        #arena.question-expanded .hpBar{height:10px}
+        @media(max-width:1000px){
+            #questionPanel.expanded{width:calc(100vw - 24px)}
+            #arena.question-expanded .fighterZone{visibility:hidden}
+            #questionPanel.expanded #q .battle-side-by-side{display:block}
+        }
+        @media(max-width:760px){
+            #questionPanel{left:50%;width:calc(100vw - 16px);padding:10px;border-radius:16px}
+            #questionPanel.expanded{width:calc(100vw - 16px)}
+            #questionHead .badge{font-size:13px}
+            #questionExpand{font-size:12px;padding:6px 8px}
+            #q{font-size:15px;scrollbar-gutter:auto;padding:4px}
+            #answerRow{gap:6px}
+            #ansInput{flex:1 1 110px;width:auto;font-size:16px;padding:9px 8px}
+            #attackBtn,#nextBtn{font-size:14px;padding:10px 9px}
+            #msg{font-size:13px}
+        }
+        @media(max-height:450px){
+            #questionPanel{padding:7px;--question-bottom:6px;border-radius:12px}
+            #questionHead .badge,#questionExpand{padding:4px 7px}
+            #answerRow{padding-top:4px;margin-top:4px}
+            #ansInput,#attackBtn,#nextBtn{padding:6px 9px}
+        }
     </style>
 </head>
 <body>
@@ -260,8 +322,10 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
             <div id="questionHead">
                 <div class="badge" id="questionBadge">Задание 1</div>
                 <div class="prog" id="questionProgress">1 / 10</div>
+                <button id="questionExpand" type="button" aria-pressed="false" title="Развернуть задание">⛶ Развернуть</button>
             </div>
-            <div id="q"></div>
+            <div id="q" tabindex="0" aria-label="Условие задания"></div>
+            <div id="questionScrollHint">↕ Прокрутите условие, чтобы увидеть всё задание</div>
             <div id="answerRow">
                 <input id="ansInput" type="text" autocomplete="off" placeholder="Ответ...">
                 <button id="attackBtn" type="button">Атаковать</button>
@@ -390,40 +454,108 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         $('heroImg').src = selectedHero.src;
         $('heroDisplayName').textContent = playerName || selectedHero.name;
     }
-    function typeset(){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([$('q')]).catch(()=>{}); }
+    function typeset(){
+        const mj = window.MathJax;
+        if(mj && mj.typesetPromise) return mj.typesetPromise([$('q')]).catch(()=>{});
+        if(mj && mj.startup && mj.startup.promise) return mj.startup.promise.then(()=>mj.typesetPromise([$('q')])).catch(()=>{});
+        return Promise.resolve();
+    }
     function setMessage(text, color){ $('msg').textContent = text || ''; $('msg').style.color = color || '#333'; }
 
-    function fitQuestionPanel(){
+    let questionMode = 'auto';
+    let questionLayoutFrame = 0;
+    let questionGeneration = 0;
+    function setQuestionExpanded(expanded){
         const panel = $('questionPanel');
+        panel.classList.toggle('expanded', expanded);
+        const visible = panel.style.display !== 'none' && !panel.classList.contains('draft-open');
+        $('arena').classList.toggle('question-expanded', expanded && visible);
+        const btn = $('questionExpand');
+        btn.setAttribute('aria-pressed', String(expanded));
+        btn.textContent = expanded ? '⛶ Свернуть' : '⛶ Развернуть';
+        btn.title = expanded ? 'Вернуть обычный размер задания' : 'Развернуть задание';
+    }
+    function questionVisuals(){
+        return Array.from($('q').querySelectorAll('img,svg')).filter(el=>!el.closest('mjx-container') && !el.parentElement.closest('svg'));
+    }
+    function visualRatio(el){
+        if(el.tagName.toLowerCase()==='img' && el.naturalHeight) return el.naturalWidth/el.naturalHeight;
+        if(el.viewBox && el.viewBox.baseVal.height) return el.viewBox.baseVal.width/el.viewBox.baseVal.height;
+        const r = el.getBoundingClientRect();
+        return r.height ? r.width/r.height : 0;
+    }
+    function prepareQuestionVisuals(){
         const qEl = $('q');
-        if(!panel || !qEl || panel.style.display === 'none') return;
-        qEl.style.fontSize = '';
-        qEl.style.lineHeight = '';
-        qEl.querySelectorAll('svg,img').forEach(el => {
-            el.style.maxHeight = '';
+        const visuals = questionVisuals();
+        visuals.forEach(el=>{
+            el.classList.add('battle-zoomable');
+            el.setAttribute('tabindex','0');
+            el.setAttribute('title','Нажмите, чтобы увеличить рисунок');
+            el.setAttribute('aria-label', (el.getAttribute('aria-label') || el.getAttribute('alt') || 'Рисунок') + ' — увеличить');
         });
-        requestAnimationFrame(()=>{
-            let guard = 0;
-            while(panel.scrollHeight > panel.clientHeight && guard < 5){
-                const cur = parseFloat(getComputedStyle(qEl).fontSize) || 18;
-                qEl.style.fontSize = Math.max(13, cur - 1) + 'px';
-                qEl.style.lineHeight = '1.22';
-                qEl.querySelectorAll('svg,img').forEach(el => {
-                    el.style.maxHeight = '24vh';
-                });
-                guard++;
-            }
+        // Move existing nodes, never rebuild or change the task text.
+        // Only a single medium-sized visual and a single matching table qualify.
+        if(qEl.querySelector('.battle-side-by-side') || visuals.length!==1 || qEl.querySelectorAll('table').length!==1) return;
+        const ratio = visualRatio(visuals[0]);
+        if(!ratio || ratio>2.25) return;
+        const table = qEl.querySelector('table');
+        if(table.rows.length>7 || Array.from(table.rows).some(r=>r.cells.length!==2)) return;
+        let common = visuals[0].parentElement;
+        while(common && common!==qEl && !common.contains(table)) common=common.parentElement;
+        if(!common || !common.contains(table) || common.closest('table')) return;
+        const branch = el=>{while(el.parentElement!==common) el=el.parentElement;return el;};
+        const left = branch(visuals[0]), right = branch(table);
+        if(left===right) return;
+        const nodes=Array.from(common.childNodes), i=nodes.indexOf(left), j=nodes.indexOf(right);
+        if(i<0 || j<=i) return;
+        const wrapper=document.createElement('div');wrapper.className='battle-side-by-side';
+        const visualCol=document.createElement('div'), textCol=document.createElement('div');
+        common.insertBefore(wrapper,left);wrapper.append(visualCol,textCol);
+        visualCol.append(left);
+        nodes.slice(i+1,j+1).forEach(n=>textCol.append(n));
+    }
+    function fitQuestionPanel(){
+        const panel = $('questionPanel'), qEl = $('q');
+        if(!panel || panel.style.display==='none' || panel.classList.contains('draft-open')) return;
+        cancelAnimationFrame(questionLayoutFrame);
+        questionLayoutFrame=requestAnimationFrame(()=>{
+            if(panel.style.display==='none' || panel.classList.contains('draft-open')) return;
+            const top=Math.max(12, Math.ceil($('hud').getBoundingClientRect().bottom)+8);
+            panel.style.setProperty('--question-top',top+'px');
+            const scroll=qEl.scrollTop;
+            panel.classList.remove('has-scroll');
+            if(questionMode==='auto'){
+                setQuestionExpanded(false);
+                const tooTall=qEl.scrollHeight>qEl.clientHeight+2;
+                const tooWide=qEl.scrollWidth>qEl.clientWidth+2;
+                setQuestionExpanded(tooTall || tooWide);
+            } else setQuestionExpanded(questionMode==='expanded');
+            panel.classList.toggle('has-scroll',qEl.scrollHeight>qEl.clientHeight+2);
+            qEl.scrollTop=scroll;
         });
+    }
+    function toggleQuestionSize(){
+        questionMode=$('questionPanel').classList.contains('expanded')?'compact':'expanded';
+        fitQuestionPanel();
     }
 
     function showQuestion(){
         if(currentIndex >= questions.length || heroLives <= 0 || bossHits >= total){ finishBattle(); return; }
         locked = false;
         const q = questions[currentIndex] || {};
-        $('questionPanel').style.display = 'block';
+        $('questionPanel').style.display = 'flex';
         $('questionBadge').textContent = 'Задание ' + (currentIndex + 1);
         $('questionProgress').textContent = (currentIndex + 1) + ' / ' + questions.length;
-        $('q').innerHTML = String(q.prompt || '').replace(/\s+([.,!?;:])/g, '$1');
+        $('q').innerHTML = String(q.prompt || '');
+        questionMode = 'auto';
+        const generation = ++questionGeneration;
+        $('q').scrollTop = 0;
+        prepareQuestionVisuals();
+        $('q').querySelectorAll('img').forEach(img=>{
+            if(!img.complete) img.addEventListener('load',()=>{
+                if(generation===questionGeneration){fitQuestionPanel();}
+            },{once:true});
+        });
         
         // Очищаем черновик для нового задания
         draftState.undo = [];
@@ -441,8 +573,9 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         $('attackBtn').style.display = 'inline-block';
         $('nextBtn').style.display = 'none';
         setMessage('');
-        typeset();
-        setTimeout(()=>{ fitQuestionPanel(); $('ansInput').focus(); }, 50);
+        fitQuestionPanel();
+        typeset().then(()=>{ if(generation===questionGeneration) fitQuestionPanel(); });
+        setTimeout(()=>{ if(generation===questionGeneration){ fitQuestionPanel(); if(matchMedia('(pointer:fine)').matches) $('ansInput').focus({preventScroll:true}); } }, 50);
     }
 
     function centerOf(el){
@@ -546,6 +679,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
     function finishBattle(){
         if(timerInt) clearInterval(timerInt);
         $('questionPanel').style.display = 'none';
+        $('arena').classList.remove('question-expanded');
         const heroRemain = heroPct();
         const bossRemain = bossPct();
         let title = 'Баттл завершён';
@@ -728,6 +862,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         const dPanel = $('drawPanel');
         const dBtn = $('draftBtnBattle');
         if(qPanel) qPanel.style.display = 'none';
+        $('arena').classList.remove('question-expanded');
         if(dPanel) dPanel.classList.remove('open');
         if(qPanel) qPanel.classList.remove('draft-open');
         if(dBtn) dBtn.classList.remove('active');
@@ -748,7 +883,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
 
     function returnAfterBattle(){
         hideBattleCaption();
-        $('questionPanel').style.display = 'block';
+        $('questionPanel').style.display = 'flex';
         fitQuestionPanel();
     }
 
@@ -816,6 +951,16 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
                 clone = visual.cloneNode(true);
             }
 
+            if(clone.tagName && clone.tagName.toLowerCase()==='svg'){
+                const idMap = new Map();
+                clone.querySelectorAll('[id]').forEach((el,i)=>{const old=el.id;const id='battle-zoom-'+i;idMap.set(old,id);el.id=id;});
+                clone.querySelectorAll('*').forEach(el=>Array.from(el.attributes).forEach(attr=>{
+                    if(attr.name==='id') return;
+                    let val=attr.value;
+                    idMap.forEach((id,old)=>{val=val.split('url(#'+old+')').join('url(#'+id+')');if(val==='#'+old) val='#'+id;});
+                    if(val!==attr.value) el.setAttribute(attr.name,val);
+                }));
+            }
             clone.removeAttribute && clone.removeAttribute('id');
             clone.style.cssText = 'display:block!important;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;object-fit:contain!important;margin:0!important;';
 
@@ -1159,6 +1304,8 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         panel.classList.toggle('open', open);
         qPanel.classList.toggle('draft-open', open);
         if(btn) btn.classList.toggle('active', open);
+        $('arena').classList.remove('question-expanded');
+        if(!open) fitQuestionPanel();
         if(open){
             syncDraftTaskStatement();
             setTimeout(()=>{
@@ -1209,6 +1356,19 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
     $('ansInput').addEventListener('keydown', e=>{ if(e.key === 'Enter' && $('questionPanel').style.display !== 'none' && $('attackBtn').style.display !== 'none'){ resolveAttack(); } });
     $('restartBtn').addEventListener('click', ()=> location.reload());
 
+    $('questionExpand').addEventListener('click',toggleQuestionSize);
+    $('q').addEventListener('click',e=>{
+        const visual=e.target.closest('.battle-zoomable');
+        if(visual && $('q').contains(visual)) window.openDraftVisualZoom(visual);
+    });
+    $('q').addEventListener('keydown',e=>{
+        if((e.key==='Enter' || e.key===' ') && e.target.classList.contains('battle-zoomable')){
+            e.preventDefault();window.openDraftVisualZoom(e.target);
+        }
+    });
+    window.addEventListener('resize',fitQuestionPanel);
+    if(window.visualViewport) window.visualViewport.addEventListener('resize',fitQuestionPanel);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitQuestionPanel);
     initDraft();
     if(cfg.instruction){ $('instructionText').textContent = cfg.instruction; }
     updateChoiceNames();
