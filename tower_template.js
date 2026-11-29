@@ -112,6 +112,18 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
        #q img,#q svg{max-height:44vh !important;}
     }
     @media(max-height:490px){#overlay{padding:5px;}#hint{display:none;}#card{padding:8px;}#drawTools{gap:3px;padding:4px;}}
+    /* The same two-column question layout as Battle; DOM text is unchanged. */
+    #q .tower-side-by-side>div{min-width:0;}
+    #q .tower-side-by-side p{margin:4px 0 8px !important;}
+    #q .tower-side-by-side table{margin:0 !important;}
+    @media(min-width:851px){
+      #overlay.expanded:not(.draft-open) #card{width:min(1230px,100%);}
+      #overlay.expanded:not(.draft-open) #q .tower-side-by-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:center;margin:8px 0;}
+      #overlay.expanded:not(.draft-open) #q .tower-visual-col img,#overlay.expanded:not(.draft-open) #q .tower-visual-col svg{width:100% !important;height:auto !important;max-height:min(46vh,400px) !important;margin:0 auto !important;object-fit:contain;}
+      #overlay.expanded:not(.draft-open) #q .tower-visual-col>div,#overlay.expanded:not(.draft-open) #q .tower-text-col>div{margin:0 !important;}
+      #overlay.expanded:not(.draft-open) #q .tower-text-col th,#overlay.expanded:not(.draft-open) #q .tower-text-col td{padding:5px 8px !important;}
+    }
+    #overlay.draft-open #q .tower-side-by-side{display:block;}
     </style>
 </head>
 <body data-mode="game" class="gameOnly">
@@ -164,7 +176,7 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
         }
         function fitTowerQuestion(){
             if(towerManualSize || overlay.classList.contains('draft-open') || overlay.style.display !== 'flex') return;
-            if(towerScroll.scrollHeight > towerScroll.clientHeight+3 || towerScroll.scrollWidth > towerScroll.clientWidth+3 || qEl.querySelector('table') && qEl.textContent.length > 450) setTowerExpanded(true);
+            if((window.innerWidth>850 && qEl.querySelector('.tower-side-by-side')) || towerScroll.scrollHeight > towerScroll.clientHeight+3 || towerScroll.scrollWidth > towerScroll.clientWidth+3 || qEl.querySelector('table') && qEl.textContent.length > 450) setTowerExpanded(true);
         }
         towerExpand.addEventListener('click',()=>{towerManualSize=true;setTowerExpanded(!overlay.classList.contains('expanded'));});
         const towerResize = new ResizeObserver(fitTowerQuestion);
@@ -177,7 +189,30 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
         }
         qEl.addEventListener('click',e=>{const v=towerVisual(e.target);if(v)window.openDraftVisualZoom(v);});
         qEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const v=towerVisual(e.target);if(v){e.preventDefault();e.stopPropagation();window.openDraftVisualZoom(v);}}});
-        function prepareTowerVisuals(){qEl.querySelectorAll('img,svg,picture,canvas').forEach(v=>{if(!v.closest('mjx-container')){v.tabIndex=0;v.setAttribute('title','Нажмите, чтобы увеличить');}});}
+        function prepareTowerVisuals(){
+            const visuals=Array.from(qEl.querySelectorAll('img,svg')).filter(v=>!v.closest('mjx-container') && !v.parentElement.closest('svg'));
+            visuals.forEach(v=>{v.tabIndex=0;v.setAttribute('title','Нажмите, чтобы увеличить');});
+            if(qEl.querySelector('.tower-side-by-side') || visuals.length!==1) return;
+            const tables=qEl.querySelectorAll('table');
+            const matches=qEl.querySelectorAll('.matching');
+            let table;
+            if(tables.length===1){table=tables[0];if(table.rows.length>7 || Array.from(table.rows).some(r=>r.cells.length!==2)) return;}
+            else if(tables.length===0 && matches.length===1) table=matches[0];
+            else return;
+            const visual=visuals[0];
+            let common=visual.parentElement;
+            while(common && common!==qEl && !common.contains(table)) common=common.parentElement;
+            if(!common || !common.contains(table) || common.closest('table')) return;
+            const branch=el=>{while(el.parentElement!==common) el=el.parentElement;return el;};
+            const left=branch(visual),right=branch(table);
+            const nodes=Array.from(common.childNodes),i=nodes.indexOf(left),j=nodes.indexOf(right);
+            if(left===right || i<0 || j<=i) return;
+            const wrapper=document.createElement('div');wrapper.className='tower-side-by-side';
+            const visualCol=document.createElement('div'),textCol=document.createElement('div');
+            visualCol.className='tower-visual-col';textCol.className='tower-text-col';
+            common.insertBefore(wrapper,left);wrapper.append(visualCol,textCol);visualCol.append(left);
+            nodes.slice(i+1,j+1).forEach(n=>textCol.append(n));
+        }
 
         let W=0,H=0,DPR=1;
         function resize(){ DPR = Math.max(1, Math.floor(window.devicePixelRatio || 1)); W = Math.floor(window.innerWidth); H = Math.floor(window.innerHeight); canvas.width = W * DPR; canvas.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
