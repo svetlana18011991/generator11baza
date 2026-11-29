@@ -70,6 +70,48 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
     #overlay.draft-open #card{ margin-right:0; }
     #overlay.show.draft-open #card{ transform: translateX(-320px) translateY(0) scale(1); }
     @media (max-width: 1180px){ #overlay.show.draft-open #card{ transform: translateY(0) scale(1); } #overlay.draft-open #card{ margin-right:0; max-height:48vh; } #drawPanel{ left:12px; right:12px; top:auto; height:42vh; bottom:12px; width:auto; padding:14px; } #towerDraftDiagram{ max-width:36%; max-height:38%; } }
+
+    /* Adaptive question and draft layout */
+    #gameRoot{height:100%;}
+    #overlay{box-sizing:border-box;padding:64px 14px 14px;overflow:clip;justify-content:center;align-items:center;}
+    #overlay::before,#overlay::after{display:none;}
+    #card{display:flex;flex-direction:column;width:min(720px,100%);max-height:100%;min-height:0;min-width:0;overflow:clip;padding:14px 16px 10px;}
+    #cardHeader{flex:0 0 auto;align-items:center;margin-bottom:8px;}
+    #towerHeaderActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+    #towerExpand{border:1px solid rgba(120,190,255,.45);background:rgba(120,190,255,.16);border-radius:10px;padding:8px 10px;color:var(--text);cursor:pointer;font:600 13px system-ui;}
+    #towerScroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 6px 4px 0;}
+    #q{margin-top:0;font-size:clamp(15px,1.9vh,19px);line-height:1.4;overflow-wrap:break-word;}
+    #q table{max-width:100%;font-size:inherit;line-height:1.3;}
+    #q th,#q td{padding:5px 8px !important;overflow-wrap:break-word;}
+    #q img,#q svg{cursor:zoom-in;max-height:min(48vh,420px) !important;object-fit:contain;}
+    #q .graphmatch .plot svg,#q .graphmatch .plot img{max-height:150px !important;margin-bottom:5px !important;}
+    #q mjx-container svg{cursor:auto;display:inline;max-height:none !important;margin:0 !important;}
+    #towerFooter{flex:0 0 auto;border-top:1px solid rgba(255,255,255,.13);padding-top:7px;}
+    #inputRow{margin-top:0;flex-wrap:nowrap;}
+    #ansInput{min-width:0;}
+    #msg{margin-top:5px;min-height:0;max-height:70px;overflow:auto;}
+    #msg:empty{display:none;}
+    #hint{margin-top:5px;font-size:11px;}
+    #overlay.expanded #card{width:min(1150px,100%);}
+    #overlay.draft-open{display:flex;flex-direction:row;align-items:stretch;justify-content:center;gap:12px;}
+    #overlay.draft-open #card,#overlay.show.draft-open #card{transform:none;flex:1 1 0;width:0;max-width:none;max-height:100%;margin:0;}
+    #overlay.draft-open #towerExpand{display:none;}
+    #drawPanel.open{position:relative;inset:auto;width:0;min-width:0;flex:1 1 0;min-height:0;padding:12px;gap:8px;}
+    #drawTools{flex:0 0 auto;gap:5px;padding:6px;}
+    #drawCanvasWrap{min-height:0;}
+    @media(max-width:850px){
+       #overlay{padding:12px 8px 8px;}
+       #overlay.draft-open{flex-direction:column;gap:8px;}
+       #overlay.draft-open #card,#overlay.show.draft-open #card{width:100%;flex:1 1 54%;height:0;}
+       #drawPanel.open{width:100%;height:0;flex:1 1 46%;padding:8px;}
+       #card{padding:10px;}
+       #hint{display:none;}
+       #drawTools{gap:3px;padding:4px;}
+       #drawTools button{font-size:17px;}
+       #drawTools input[type=range]{width:55px;}
+       #q img,#q svg{max-height:44vh !important;}
+    }
+    @media(max-height:490px){#overlay{padding:5px;}#hint{display:none;}#card{padding:8px;}#drawTools{gap:3px;padding:4px;}}
     </style>
 </head>
 <body data-mode="game" class="gameOnly">
@@ -78,7 +120,7 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
             <canvas id="c"></canvas>
             <div id="hud"><div class="pill" id="leftPill">Башня: <b id="heightTxt">0</b><span style="opacity:.5">|</span>Осталось: <b id="remainNum">9</b></div><div id="progressWrap">Прогресс<div id="bar"><div></div></div><span id="pct">0%</span></div><div class="pill" id="scorePill">Счёт: <b id="scoreNum">0</b></div></div>
             <button id="nextBtn" disabled>Далее →</button>
-            <div id="overlay" role="dialog" aria-modal="true"><div id="card"><div id="cardHeader"><div><div id="title">Вопрос</div><div id="q">...</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div style="display:flex; align-items:center; gap:10px;"><button id="draftBtn" type="button" title="Открыть черновик">✏️</button><div id="badge">1 / 9</div></div></div></div><div id="answers"></div><div id="inputRow"><input id="ansInput" type="text" placeholder="Введите ответ..." autocomplete="off" /><button id="submit">ОК</button></div><div id="msg"></div><div id="hint">Верно → блок опускается и становится этажом (+100). Неверно → обугливание, взрыв и исчезает.</div></div><div id="drawPanel" onclick="event.stopPropagation();"><div id="drawTools"><button type="button" onclick="window.setTool('tower', 'pointer')" title="Указатель (Перетаскивание)">👆</button><button type="button" onclick="window.setTool('tower', 'zoom')" title="Лупа: нажмите на чертёж, чтобы открыть его крупно">🔍</button><button type="button" onclick="window.setTool('tower', 'pen')" title="Карандаш">🖊️</button><button type="button" onclick="window.setTool('tower', 'highlighter')" title="Выделитель — полупрозрачный маркер">🖍️</button><select id="tool-select-tower" onchange="window.setTool('tower', this.value)"><option value="" disabled selected hidden>🔺 Фигуры</option><option value="line">📏 Прямая</option><option value="vector">↗️ Вектор</option><option value="circle">⭕ Окружность</option><option value="triangle">🔺 Треугольник</option><option value="cylinder">🛢️ Цилиндр</option><option value="cone">🍦 Конус</option><option value="sphere">🔮 Сфера</option></select><input type="color" id="color-tower" value="#003399" title="Цвет"><input type="range" id="size-tower" min="1" max="15" value="3" title="Толщина линии"><button type="button" onclick="window.setTool('tower', 'eraser')" title="Ластик">🧽</button><div style="flex-grow:1;"></div><button type="button" onclick="window.clearCanvas('tower')" title="Очистить всё">🗑️</button><button id="drawClose" type="button" title="Закрыть">×</button><input type="hidden" id="tool-tower" value="pen"></div><div id="drawCanvasWrap"><div id="towerDraftDiagram"></div><canvas id="canvas-tower"></canvas></div></div></div>
+            <div id="overlay" role="dialog" aria-modal="true"><div id="card"><div id="cardHeader"><div id="title">Вопрос</div><div id="towerHeaderActions"><button id="towerExpand" type="button" aria-pressed="false">⛶ Развернуть</button><button id="draftBtn" type="button" title="Открыть черновик" aria-label="Открыть черновик">✏️</button><div id="badge">1 / 9</div></div></div><div id="towerScroll" tabindex="0" aria-label="Условие задания"><div id="q">...</div><div id="answers"></div></div><div id="towerFooter"><div id="inputRow"><input id="ansInput" type="text" placeholder="Введите ответ..." autocomplete="off" /><button id="submit">ОК</button></div><div id="msg"></div><div id="hint">Верно → блок опускается и становится этажом (+100). Неверно → обугливание, взрыв и исчезает.</div></div></div><div id="drawPanel" onclick="event.stopPropagation();"><div id="drawTools"><button type="button" onclick="window.setTool('tower', 'pointer')" title="Указатель (Перетаскивание)">👆</button><button type="button" onclick="window.setTool('tower', 'zoom')" title="Лупа: нажмите на чертёж, чтобы открыть его крупно">🔍</button><button type="button" onclick="window.setTool('tower', 'pen')" title="Карандаш">🖊️</button><button type="button" onclick="window.setTool('tower', 'highlighter')" title="Выделитель — полупрозрачный маркер">🖍️</button><select id="tool-select-tower" onchange="window.setTool('tower', this.value)"><option value="" disabled selected hidden>🔺 Фигуры</option><option value="line">📏 Прямая</option><option value="vector">↗️ Вектор</option><option value="circle">⭕ Окружность</option><option value="triangle">🔺 Треугольник</option><option value="cylinder">🛢️ Цилиндр</option><option value="cone">🍦 Конус</option><option value="sphere">🔮 Сфера</option></select><input type="color" id="color-tower" value="#003399" title="Цвет"><input type="range" id="size-tower" min="1" max="15" value="3" title="Толщина линии"><button type="button" onclick="window.setTool('tower', 'eraser')" title="Ластик">🧽</button><div style="flex-grow:1;"></div><button type="button" onclick="window.clearCanvas('tower')" title="Очистить всё">🗑️</button><button id="drawClose" type="button" title="Закрыть">×</button><input type="hidden" id="tool-tower" value="pen"></div><div id="drawCanvasWrap"><div id="towerDraftDiagram"></div><canvas id="canvas-tower"></canvas></div></div></div>
             <div id="start"><div id="startCard"><h1>Башня знаний</h1><p></p><button id="play">▶ Начать</button><div id="err" style="display:none;"></div></div></div>
             <div id="finish"><div id="finishCard"><div id="finishTitle">Отлично!</div><div id="finishText">Заработано <b id="finishScore">0</b> баллов из 900</div><div id="finishCustomText" style="color:var(--text); margin-bottom:14px; font-size:16px; line-height:1.4; display:none;"></div><div id="stats"><div class="stat"><b id="stCorrect">0</b><div>правильных ответов</div></div><div class="stat"><b id="stWrong">0</b><div>неправильных ответов</div></div><div class="stat"><b id="stHeight">0</b><div>блоков в башне</div></div></div><button id="restart">↻ Сыграть ещё раз</button></div></div>
         </div>
@@ -111,6 +153,31 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
 
         const canvas = document.getElementById("c"); const ctx = canvas.getContext("2d", {alpha: false});
         const overlay = document.getElementById("overlay"); const qEl = document.getElementById("q"); const badgeEl = document.getElementById("badge"); const answersEl = document.getElementById("answers"); const inputRow = document.getElementById("inputRow"); const ansInput = document.getElementById("ansInput"); const submitBtn = document.getElementById("submit"); const msgEl = document.getElementById("msg"); const draftBtn = document.getElementById("draftBtn"); const drawPanel = document.getElementById("drawPanel"); const towerDraftDiagram = document.getElementById("towerDraftDiagram"); const drawClose = document.getElementById("drawClose"); const startLayer = document.getElementById("start"); const playBtn = document.getElementById("play"); const finishLayer = document.getElementById("finish"); const finishScoreEl = document.getElementById("finishScore"); const stCorrect = document.getElementById("stCorrect"); const stWrong = document.getElementById("stWrong"); const stHeight = document.getElementById("stHeight"); const restartBtn = document.getElementById("restart"); const errBox = document.getElementById("err"); const heightTxt = document.getElementById("heightTxt"); const remainNum = document.getElementById("remainNum"); const pctTxt = document.getElementById("pct"); const barFill = document.querySelector("#bar > div"); const scoreNum = document.getElementById("scoreNum"); const nextBtn = document.getElementById("nextBtn");
+
+        const towerScroll = document.getElementById('towerScroll');
+        const towerExpand = document.getElementById('towerExpand');
+        let towerManualSize = false;
+        function setTowerExpanded(on){
+            overlay.classList.toggle('expanded',on);
+            towerExpand.textContent = on ? '↙ Свернуть' : '⛶ Развернуть';
+            towerExpand.setAttribute('aria-pressed',String(on));
+        }
+        function fitTowerQuestion(){
+            if(towerManualSize || overlay.classList.contains('draft-open') || overlay.style.display !== 'flex') return;
+            if(towerScroll.scrollHeight > towerScroll.clientHeight+3 || towerScroll.scrollWidth > towerScroll.clientWidth+3 || qEl.querySelector('table') && qEl.textContent.length > 450) setTowerExpanded(true);
+        }
+        towerExpand.addEventListener('click',()=>{towerManualSize=true;setTowerExpanded(!overlay.classList.contains('expanded'));});
+        const towerResize = new ResizeObserver(fitTowerQuestion);
+        towerResize.observe(qEl);
+        towerResize.observe(towerScroll);
+        qEl.addEventListener('load',fitTowerQuestion,true);
+        function towerVisual(el){
+            const visual = el.closest('svg,img,picture,canvas');
+            return visual && !visual.closest('mjx-container') ? visual : null;
+        }
+        qEl.addEventListener('click',e=>{const v=towerVisual(e.target);if(v)window.openDraftVisualZoom(v);});
+        qEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const v=towerVisual(e.target);if(v){e.preventDefault();e.stopPropagation();window.openDraftVisualZoom(v);}}});
+        function prepareTowerVisuals(){qEl.querySelectorAll('img,svg,picture,canvas').forEach(v=>{if(!v.closest('mjx-container')){v.tabIndex=0;v.setAttribute('title','Нажмите, чтобы увеличить');}});}
 
         let W=0,H=0,DPR=1;
         function resize(){ DPR = Math.max(1, Math.floor(window.devicePixelRatio || 1)); W = Math.floor(window.innerWidth); H = Math.floor(window.innerHeight); canvas.width = W * DPR; canvas.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
@@ -324,6 +391,7 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
                 w.classList.remove('open');
                 overlay.classList.remove('draft-open');
                 if (draftBtn) draftBtn.classList.remove('active');
+                requestAnimationFrame(fitTowerQuestion);
             } else {
                 w.classList.add('open');
                 overlay.classList.add('draft-open');
@@ -336,7 +404,7 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
             if(!canvas) return;
             let state = window.mainCanvases[id];
             if (state && state.initialized) {
-                resizeCanvasPreserve();
+                state.resize();
                 return;
             }
             const ctx = canvas.getContext('2d');
@@ -560,7 +628,7 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
             }
         };
         if (draftBtn) draftBtn.addEventListener('click', (e)=>{ e.stopPropagation(); window.toggleCanvas('tower'); });
-        if (drawClose) drawClose.addEventListener('click', (e)=>{ e.stopPropagation(); if(drawPanel){ drawPanel.classList.remove('open'); overlay.classList.remove('draft-open'); } if(draftBtn) draftBtn.classList.remove('active'); });
+        if (drawClose) drawClose.addEventListener('click', (e)=>{ e.stopPropagation(); if(drawPanel){ drawPanel.classList.remove('open'); overlay.classList.remove('draft-open'); } if(draftBtn) draftBtn.classList.remove('active'); requestAnimationFrame(fitTowerQuestion); });
         window.setTool('tower', 'pen');
 
         function normalizeAnswer(s){ return String(s||"").trim().toLowerCase(); }
@@ -603,9 +671,9 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
                 svg.style.overflow = 'visible';
             });
         }
-        function showQuestion(){ const qi = state.questionIndex; const q = QUESTIONS[(QUESTIONS.length? (qi % QUESTIONS.length):0)]; msgEl.textContent=""; answersEl.innerHTML=""; inputRow.style.display="none"; answersEl.style.display="flex"; qEl.innerHTML=q.prompt; normalizeQuestionMedia(qEl); updateTowerDraftDiagram(q); window.clearCanvas('tower'); if(drawPanel){ drawPanel.classList.remove('open'); overlay.classList.remove('draft-open'); } if(draftBtn) draftBtn.classList.remove('active'); badgeEl.textContent= String(qi+1) + " / 9"; ansInput.style.display = "block"; answersEl.style.display="none"; inputRow.style.display="flex"; ansInput.value=""; submitBtn.onclick = () => checkAnswer(ansInput.value); showOverlayAnimated(); setTimeout(()=>{ ansInput.focus(); }, 50); if (window.__CFG?.useLatex) { const renderMath = () => { if(window.MathJax && window.MathJax.typesetPromise) { window.MathJax.typesetPromise([document.getElementById("card")]).catch(()=>{}); setTimeout(()=>MathJax.typesetPromise([document.getElementById("card")]).catch(()=>{}), 350); } else { setTimeout(renderMath, 200); } }; renderMath(); } }
+        function showQuestion(){ const qi = state.questionIndex; const q = QUESTIONS[(QUESTIONS.length? (qi % QUESTIONS.length):0)]; msgEl.textContent=""; answersEl.innerHTML=""; inputRow.style.display="none"; answersEl.style.display="flex"; towerManualSize=false; setTowerExpanded(false); qEl.innerHTML=q.prompt; normalizeQuestionMedia(qEl); prepareTowerVisuals(); towerScroll.scrollTop=0; updateTowerDraftDiagram(q); window.clearCanvas('tower'); if(drawPanel){ drawPanel.classList.remove('open'); overlay.classList.remove('draft-open'); } if(draftBtn) draftBtn.classList.remove('active'); badgeEl.textContent= String(qi+1) + " / 9"; ansInput.style.display = "block"; answersEl.style.display="none"; inputRow.style.display="flex"; ansInput.value=""; submitBtn.onclick = () => checkAnswer(ansInput.value); showOverlayAnimated(); requestAnimationFrame(()=>{fitTowerQuestion();towerScroll.scrollTop=0;towerScroll.scrollLeft=0;overlay.scrollLeft=0;document.documentElement.scrollLeft=0;document.body.scrollLeft=0;}); setTimeout(()=>{ if(window.innerWidth>850) ansInput.focus({preventScroll:true}); }, 50); if (window.__CFG?.useLatex) { const renderMath = () => { if(window.MathJax && window.MathJax.typesetPromise) { window.MathJax.typesetPromise([document.getElementById("card")]).catch(()=>{}); setTimeout(()=>MathJax.typesetPromise([document.getElementById("card")]).catch(()=>{}), 350); } else { setTimeout(renderMath, 200); } }; renderMath(); } }
         function checkAnswer(userValue){ if (state.answered) return; state.answered = true; const qi = state.questionIndex; const q = QUESTIONS[(QUESTIONS.length? (qi % QUESTIONS.length):0)]; let ok=false; const valStr = normalizeAnswer(Array.isArray(userValue) ? userValue[0] : userValue); const acc = (q.accepts && q.accepts.length) ? q.accepts : [q.answer]; ok = acc.map(normalizeAnswer).includes(valStr); const waitingBlock = state.current; if(ok){ state.correct++; msgEl.innerHTML = "<span style='color: var(--good); font-weight:900;'>Верно!</span> Блок опускается (+100)."; playGood(); state.dropping = false; setTimeout(()=>{ hideOverlayAnimated(); state.waitingAnswer = false; if(state.current) state.dropping = true; else setNextEnabled(true); }, 220); } else { state.wrong++; const showCorrectOnError = !!((window.__CFG && window.__CFG.showCorrectOnError) || (q && q.showCorrectOnError)); const correctAnswerText = getTowerCorrectAnswerText(q, acc); const correctHtml = (showCorrectOnError && correctAnswerText) ? "<br><span style='color: var(--muted);'>Верный ответ: <b style='color: var(--good);'>" + escapeHtmlTowerAnswer(correctAnswerText) + "</b></span>" : ""; msgEl.innerHTML = "<span style='color: var(--bad); font-weight:900;'>Неверно!</span> Блок обугливается, взрывается и исчезает." + correctHtml; state.dropping = false; const scorchDur = 0.35; let elapsed = 0; function scorchStep(){ if(!state.current || state.current !== waitingBlock) return; elapsed += 1/60; state.current.char = Math.min(1, elapsed / scorchDur); if(Math.random() < 0.25){ state.smokes.push({ x: waitingBlock.x + waitingBlock.w/2 + (Math.random()*30-15), y: waitingBlock.y + waitingBlock.h/2 + (Math.random()*20-10), vx: (Math.random()*2-1)*40, vy: -80 - Math.random()*80, life:0.6+Math.random()*0.4, age:0, rad: 14+Math.random()*18 }); } if(elapsed < scorchDur){ requestAnimationFrame(scorchStep); } } requestAnimationFrame(scorchStep); setTimeout(()=>{ state.waitingAnswer = false; if(waitingBlock && waitingBlock === state.current){ boomAt(waitingBlock); } state.current = null; setNextEnabled(true); if(showCorrectOnError && correctAnswerText){ setTimeout(()=>{ hideOverlayAnimated(); }, 2200); } else { hideOverlayAnimated(); } }, 520); } state.blockIndex++; }
-        ansInput.addEventListener("keydown",(e)=>{ if(e.key==="Enter") checkAnswer(ansInput.value); }); document.addEventListener("keydown",(e)=>{ if(overlay.style.display==="flex" && e.key==="Enter"){ checkAnswer(ansInput.value); } }); nextBtn.addEventListener("click", ()=>{ if(nextBtn.disabled) return; state.questionIndex++; if(state.questionIndex >= 9){ finishGame(); return; } spawnBlock(); });
+        ansInput.addEventListener("keydown",(e)=>{ if(e.key==="Enter") checkAnswer(ansInput.value); }); document.addEventListener("keydown",(e)=>{ if(e.defaultPrevented || e.target.closest("input,button,select,textarea,[tabindex]")) return; const zoom=document.getElementById("draftVisualZoomOverlay"); if(zoom && zoom.style.display!=="none") return; if(overlay.style.display==="flex" && e.key==="Enter"){ checkAnswer(ansInput.value); } }); nextBtn.addEventListener("click", ()=>{ if(nextBtn.disabled) return; state.questionIndex++; if(state.questionIndex >= 9){ finishGame(); return; } spawnBlock(); });
 
         let __assetsPromise = null;
         function doPreload() {
