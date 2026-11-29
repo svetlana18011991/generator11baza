@@ -284,6 +284,51 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
             #answerRow{padding-top:4px;margin-top:4px}
             #ansInput,#attackBtn,#nextBtn{padding:6px 9px}
         }
+
+        /* Split workspace: live task and independent drawing surface. */
+        #arena.draft-workspace {--draft-top:82px;--draft-bottom:12px;--draft-gap:12px;--draft-left:54%;}
+        #arena.draft-workspace #questionPanel.draft-open{
+            display:flex!important;left:12px;top:var(--draft-top);transform:none;
+            width:calc(var(--draft-left) - 18px);height:calc(100% - var(--draft-top) - var(--draft-bottom));
+            max-height:none;background:rgba(255,255,255,.98);padding:12px;
+        }
+        #arena.draft-workspace #drawPanel.open{
+            left:var(--draft-left);right:12px;top:var(--draft-top);bottom:var(--draft-bottom);
+            transform:none;width:auto;height:auto;z-index:10;min-width:0;padding:9px;gap:6px;
+        }
+        #arena.draft-workspace #q{font-size:clamp(15px,1.95vh,18px);text-align:left;min-height:0;overflow:auto}
+        #arena.draft-workspace #q .battle-side-by-side{display:block}
+        #arena.draft-workspace #questionExpand{display:none}
+        #arena.draft-workspace .fighterZone{visibility:hidden}
+        #arena.draft-workspace #drawTools{flex-wrap:wrap;overflow:visible;gap:5px;min-height:0;padding:5px 6px}
+        #arena.draft-workspace #drawTools button{flex:0 0 auto;min-height:28px}
+        #arena.draft-workspace #drawTools input[type="range"]{width:60px}
+        #arena.draft-workspace #draftTaskStatement{display:none!important}
+        #draftWorkspaceLabel{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;font-weight:800;color:#26334f;flex:0 0 auto;padding:0 2px}
+        #draftWorkspaceLabel small{font-weight:500;color:#52637b;font-size:11px}
+        #arena.draft-workspace #drawCanvasWrap{min-height:0;flex:1 1 0;overflow:hidden}
+        #arena.draft-workspace #answerRow{gap:6px}
+        #arena.draft-workspace #ansInput{flex:1 1 100px;min-width:0;width:auto;max-width:240px}
+        @media(max-width:700px) and (orientation:portrait){
+            #arena.draft-workspace{--draft-bottom:8px;--draft-gap:8px;--draft-task-share:.54}
+            #arena.draft-workspace #questionPanel.draft-open{left:8px;right:8px;width:auto;padding:8px;
+                height:calc((100% - var(--draft-top) - var(--draft-bottom) - var(--draft-gap)) * var(--draft-task-share));}
+            #arena.draft-workspace #drawPanel.open{left:8px;right:8px;
+                top:calc(var(--draft-top) + (100% - var(--draft-top) - var(--draft-bottom) - var(--draft-gap)) * var(--draft-task-share) + var(--draft-gap));
+                bottom:var(--draft-bottom);padding:6px;}
+            #arena.draft-workspace #drawTools{gap:3px;padding:3px}
+            #arena.draft-workspace #drawTools button{font-size:16px;min-height:24px}
+            #arena.draft-workspace #drawTools select{min-width:76px;max-width:100px}
+            #arena.draft-workspace #drawTools input[type="range"]{width:50px}
+            #arena.draft-workspace #questionScrollHint{font-size:10px}
+            #arena.draft-workspace #msg{min-height:0;margin-top:3px}
+        }
+        @media(max-height:450px){
+            #arena.draft-workspace #questionPanel.draft-open{padding:6px}
+            #arena.draft-workspace #drawPanel.open{padding:5px}
+            #arena.draft-workspace #drawTools{padding:3px;gap:3px}
+            #draftWorkspaceLabel small{display:none}
+        }
     </style>
 </head>
 <body>
@@ -336,9 +381,10 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         </div>
 
         <div id="drawPanel" onclick="event.stopPropagation();">
+            <div id="draftWorkspaceLabel">Черновик <small>Условие можно прокручивать отдельно</small></div>
             <div id="drawTools">
                 <button type="button" data-tool-btn="pointer" title="Указатель">👆</button>
-                <button type="button" data-tool-btn="zoom" title="Лупа: нажмите на чертёж, чтобы открыть его крупно">🔍</button>
+                <button type="button" data-tool-btn="zoom" title="Увеличить первый рисунок; остальные — нажатием на рисунок в условии">🔍</button>
                 <button type="button" data-tool-btn="pen" title="Карандаш">🖊️</button>
                 <button type="button" data-tool-btn="highlighter" title="Выделитель — полупрозрачный маркер">🖍️</button>
                 <button type="button" id="undoBattle" title="Отменить">↶</button>
@@ -359,7 +405,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
             </div>
             <div id="drawCanvasWrap">
                 <div id="draftTaskStatement"></div>
-                <canvas id="canvas-battle" title="Рисуйте прямо поверх условия и на клетчатом поле"></canvas>
+                <canvas id="canvas-battle" title="Рисуйте на клетчатом поле"></canvas>
             </div>
         </div>
     </div>
@@ -516,12 +562,18 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
     }
     function fitQuestionPanel(){
         const panel = $('questionPanel'), qEl = $('q');
-        if(!panel || panel.style.display==='none' || panel.classList.contains('draft-open')) return;
+        if(!panel || panel.style.display==='none') return;
         cancelAnimationFrame(questionLayoutFrame);
         questionLayoutFrame=requestAnimationFrame(()=>{
-            if(panel.style.display==='none' || panel.classList.contains('draft-open')) return;
+            if(panel.style.display==='none') return;
             const top=Math.max(12, Math.ceil($('hud').getBoundingClientRect().bottom)+8);
             panel.style.setProperty('--question-top',top+'px');
+            $('arena').style.setProperty('--draft-top',top+'px');
+            if(panel.classList.contains('draft-open')){
+                panel.classList.toggle('has-scroll',qEl.scrollHeight>qEl.clientHeight+2);
+                resizeDraftCanvas();
+                return;
+            }
             const scroll=qEl.scrollTop;
             panel.classList.remove('has-scroll');
             if(questionMode==='auto'){
@@ -678,8 +730,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
 
     function finishBattle(){
         if(timerInt) clearInterval(timerInt);
-        $('questionPanel').style.display = 'none';
-        $('arena').classList.remove('question-expanded');
+        hidePanelsForBattle();
         const heroRemain = heroPct();
         const bossRemain = bossPct();
         let title = 'Баттл завершён';
@@ -864,8 +915,9 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         if(qPanel) qPanel.style.display = 'none';
         $('arena').classList.remove('question-expanded');
         if(dPanel) dPanel.classList.remove('open');
+        $('arena').classList.remove('draft-workspace');
         if(qPanel) qPanel.classList.remove('draft-open');
-        if(dBtn) dBtn.classList.remove('active');
+        if(dBtn){dBtn.classList.remove('active');dBtn.setAttribute('aria-pressed','false');dBtn.title='Открыть черновик';}
     }
 
     function showBattleCaption(text, kind){
@@ -1044,9 +1096,11 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         const canvas = $('canvas-battle');
         if(!canvas) return;
         const wrap = $('drawCanvasWrap');
-        const rect = wrap.getBoundingClientRect();
+        const rect = canvas.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
         if(rect.width <= 0 || rect.height <= 0) return;
+        if(draftState.canvas===canvas && canvas.width===Math.round(rect.width*dpr) && canvas.height===Math.round(rect.height*dpr)) return;
+        if(draftState.drawing) return;
         const old = document.createElement('canvas');
         old.width = canvas.width; old.height = canvas.height;
         const oldCtx = old.getContext('2d');
@@ -1105,14 +1159,19 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
     function clearDraft(){
         const ctx = draftState.ctx, c = draftState.canvas;
         if(!ctx || !c) return;
-        saveDraftState();
         ctx.save();
         ctx.setTransform(1,0,0,1,0,0);
         ctx.clearRect(0,0,c.width,c.height);
         ctx.restore();
+        saveDraftState();
     }
 
     function setDraftTool(tool){
+        if(tool === 'zoom'){
+            const visual=questionVisuals()[0];
+            if(visual) window.openDraftVisualZoom(visual);
+            return;
+        }
         draftState.tool = tool || 'pen';
         document.querySelectorAll('#drawTools [data-tool-btn]').forEach(b => b.classList.toggle('active', b.dataset.toolBtn === draftState.tool));
         const canvas = $('canvas-battle');
@@ -1143,7 +1202,6 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         draftState.startX = p.x; draftState.startY = p.y;
         draftState.snapshot = ctx.getImageData(0,0,canvas.width,canvas.height);
         if(draftState.tool === 'pen' || draftState.tool === 'highlighter' || draftState.tool === 'eraser'){
-            saveDraftState();
             draftState.lastX = p.x;
             draftState.lastY = p.y;
             draftState.points = draftState.tool === 'highlighter' ? [p] : [];
@@ -1241,58 +1299,15 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
 
     function endDraft(){
         if(!draftState.drawing) return;
-        if(!(draftState.tool === 'pen' || draftState.tool === 'highlighter' || draftState.tool === 'eraser')) saveDraftState();
+        saveDraftState();
         draftState.drawing = false;
         draftState.snapshot = null;
         draftState.points = [];
     }
 
     function syncDraftTaskStatement(){
-        const box = $('draftTaskStatement');
-        const qEl = $('q');
-        if(!box || !qEl){ return; }
-        box.innerHTML = '';
-
-        const clone = qEl.cloneNode(true);
-        clone.removeAttribute('id');
-        clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-        clone.classList.add('draft-condition-text');
-        clone.innerHTML = clone.innerHTML.replace(/\\s+([.,!?;:])/g, '$1');
-
-        const fig = clone.querySelector('svg,img,picture,canvas');
-        if(fig){
-            const wrap = document.createElement('div');
-            wrap.className = 'draft-figure-wrap';
-
-            fig.parentNode.insertBefore(wrap, fig);
-            wrap.appendChild(fig);
-
-            fig.style.maxWidth = '100%';
-            fig.style.maxHeight = '26vh';
-            fig.style.width = 'auto';
-            fig.style.height = 'auto';
-            fig.style.objectFit = 'contain';
-            fig.style.margin = '0 auto';
-            fig.style.pointerEvents = 'none';
-        }
-
-        box.appendChild(clone);
-        box.style.display = 'block';
-
-        const afterRender = ()=>{
-            requestAnimationFrame(()=>{
-                resizeDraftCanvas();
-                if(draftState.undo.length === 0 && draftState.canvas){
-                    saveDraftState();
-                }
-            });
-        };
-
-        if(window.MathJax && MathJax.typesetPromise){
-            MathJax.typesetPromise([box]).then(afterRender).catch(afterRender);
-        } else {
-            afterRender();
-        }
+        // The original live condition stays visible; no clipped duplicate on the canvas.
+        if($('drawPanel').classList.contains('open')) requestAnimationFrame(resizeDraftCanvas);
     }
 
     function toggleDraft(){
@@ -1301,20 +1316,22 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         const btn = $('draftBtnBattle');
         if(!panel || !qPanel) return;
         const open = !panel.classList.contains('open');
+        endDraft();
         panel.classList.toggle('open', open);
         qPanel.classList.toggle('draft-open', open);
-        if(btn) btn.classList.toggle('active', open);
+        $('arena').classList.toggle('draft-workspace',open);
+        if(btn){
+            btn.classList.toggle('active', open);
+            btn.setAttribute('aria-pressed',String(open));
+            btn.title=open?'Закрыть черновик':'Открыть черновик';
+        }
         $('arena').classList.remove('question-expanded');
-        if(!open) fitQuestionPanel();
+        fitQuestionPanel();
         if(open){
-            syncDraftTaskStatement();
-            setTimeout(()=>{
+            requestAnimationFrame(()=>{
                 resizeDraftCanvas();
-                fitQuestionPanel();
-                if(draftState.undo.length === 0){
-                    saveDraftState();
-                }
-            }, 60);
+                if(draftState.undo.length === 0 && draftState.canvas) saveDraftState();
+            });
         }
     }
 
