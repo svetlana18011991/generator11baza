@@ -124,6 +124,24 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
       #overlay.expanded:not(.draft-open) #q .tower-text-col th,#overlay.expanded:not(.draft-open) #q .tower-text-col td{padding:5px 8px !important;}
     }
     #overlay.draft-open #q .tower-side-by-side{display:block;}
+
+    /* Desktop: complete task in one view whenever its content permits. */
+    @media(min-width:851px){
+      #overlay.expanded:not(.draft-open){padding:16px 14px;}
+      #overlay.expanded:not(.draft-open) #card{width:min(1320px,100%);}
+      #overlay.expanded:not(.draft-open) #q{font-size:clamp(15px,2vh,19px);line-height:1.35;}
+      #overlay.expanded:not(.draft-open) #q p{margin:5px 0 8px !important;}
+      #overlay.expanded:not(.draft-open) #q .tower-side-by-side{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;}
+      #overlay.expanded:not(.draft-open) #q .tower-visual-col img,#overlay.expanded:not(.draft-open) #q .tower-visual-col svg{width:auto !important;max-width:100% !important;height:auto !important;max-height:min(54vh,470px) !important;}
+      #overlay.expanded:not(.draft-open) #q .tower-visual-col>div{overflow:visible !important;}
+      #overlay.expanded:not(.draft-open) #q .tower-multi-visual img,#overlay.expanded:not(.draft-open) #q .tower-multi-visual svg{max-height:min(23vh,205px) !important;}
+      #overlay.expanded:not(.draft-open) #q .tower-text-col .options{display:grid !important;grid-template-columns:1fr;gap:8px !important;justify-content:start !important;}
+      #overlay.expanded:not(.draft-open) #q .tower-text-col h4{margin:0 0 12px !important;}
+      #overlay.expanded:not(.draft-open) #q .graphmatch .plot svg,#overlay.expanded:not(.draft-open) #q .graphmatch .plot img{max-height:min(12vh,110px) !important;margin:0 !important;}
+      #overlay.expanded:not(.draft-open) #q .graphmatch .charts{gap:4px !important;}
+      #overlay.expanded:not(.draft-open) #q .graphmatch h4{margin:3px 0 5px !important;}
+      #overlay.expanded:not(.draft-open) #q mjx-container svg{width:auto !important;max-height:none !important;display:inline !important;}
+    }
     </style>
 </head>
 <body data-mode="game" class="gameOnly">
@@ -192,26 +210,38 @@ const TOWER_TEMPLATE = `<!DOCTYPE html>
         function prepareTowerVisuals(){
             const visuals=Array.from(qEl.querySelectorAll('img,svg')).filter(v=>!v.closest('mjx-container') && !v.parentElement.closest('svg'));
             visuals.forEach(v=>{v.tabIndex=0;v.setAttribute('title','Нажмите, чтобы увеличить');});
-            if(qEl.querySelector('.tower-side-by-side') || visuals.length!==1) return;
-            const tables=qEl.querySelectorAll('table');
-            const matches=qEl.querySelectorAll('.matching');
-            let table;
-            if(tables.length===1){table=tables[0];if(table.rows.length>7 || Array.from(table.rows).some(r=>r.cells.length!==2)) return;}
-            else if(tables.length===0 && matches.length===1) table=matches[0];
-            else return;
-            const visual=visuals[0];
-            let common=visual.parentElement;
-            while(common && common!==qEl && !common.contains(table)) common=common.parentElement;
-            if(!common || !common.contains(table) || common.closest('table')) return;
-            const branch=el=>{while(el.parentElement!==common) el=el.parentElement;return el;};
-            const left=branch(visual),right=branch(table);
-            const nodes=Array.from(common.childNodes),i=nodes.indexOf(left),j=nodes.indexOf(right);
-            if(left===right || i<0 || j<=i) return;
+            if(qEl.querySelector('.tower-side-by-side') || !visuals.length) return;
+            // Find the shared block of illustrations, including nested groups of graphs.
+            let common=visuals[0].parentElement;
+            while(common!==qEl && !visuals.every(v=>common.contains(v))) common=common.parentElement;
+            if(common.closest('table')) return;
+            const meaningful=n=>n.nodeType===1 ? !!n.textContent.trim() || !!n.querySelector('table,ol,ul,mjx-container') : !!n.textContent.trim();
+            const branch=(el,container)=>{while(el.parentElement!==container) el=el.parentElement;return el;};
+            let nodes,first,last;
+            // Ascend out of image-only wrappers, but retain any enclosing task container.
+            while(common){
+                nodes=Array.from(common.childNodes);
+                const indices=visuals.map(v=>nodes.indexOf(branch(v,common)));
+                first=Math.min(...indices);last=Math.max(...indices);
+                if(nodes.slice(last+1).some(meaningful) || common===qEl) break;
+                common=common.parentElement;
+            }
+            if(!common || first<0) return;
+            const tail=nodes.slice(last+1);
+            // A tall diagram with only the standard answer instruction needs the full width.
+            const rest=tail.map(n=>n.textContent).join(' ').trim();
+            if(!rest || /^В таблице под каждой буквой укажите соответствующий номер\\.?$/i.test(rest)) return;
+            // Keep an illustration heading attached to its graph, not stranded above the columns.
+            let prev=first-1;
+            while(prev>=0 && !meaningful(nodes[prev])) prev--;
+            if(prev>=0 && /^ГРАФИКИ(?: ФУНКЦИЙ)?(?:\\s*ГРАФИКИ ПРОИЗВОДНЫХ)?$/i.test(nodes[prev].textContent.trim())) first=prev;
             const wrapper=document.createElement('div');wrapper.className='tower-side-by-side';
             const visualCol=document.createElement('div'),textCol=document.createElement('div');
             visualCol.className='tower-visual-col';textCol.className='tower-text-col';
-            common.insertBefore(wrapper,left);wrapper.append(visualCol,textCol);visualCol.append(left);
-            nodes.slice(i+1,j+1).forEach(n=>textCol.append(n));
+            common.insertBefore(wrapper,nodes[first]);wrapper.append(visualCol,textCol);
+            nodes.slice(first,last+1).forEach(n=>visualCol.append(n));
+            tail.forEach(n=>textCol.append(n));
+            if(visuals.length>1) visualCol.classList.add('tower-multi-visual');
         }
 
         let W=0,H=0,DPR=1;
