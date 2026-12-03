@@ -577,12 +577,12 @@ function makeCustomPresPlateHtml(taskNum, accentColor) {
     const showPlate = !!getCustomPresSetting('custom-pres-show-plate', true);
     const plateImg = window.customPresentationEditorState.plateImg || '';
     if (!showPlate) {
-        return `<div style="position:absolute; top:8%; left:50%; transform:translateX(-50%); z-index:35; font-family:'Caveat', cursive; font-size:42px; color:#fff; text-shadow:0 0 10px ${accentColor}, 0 0 18px ${accentColor};">Задание ${taskNum}</div>`;
+        return `<div class="adaptive-custom-plate" style="position:absolute; top:8%; left:50%; transform:translateX(-50%); z-index:35; font-family:'Caveat', cursive; font-size:42px; color:#fff; text-shadow:0 0 10px ${accentColor}, 0 0 18px ${accentColor};">Задание ${taskNum}</div>`;
     }
     if (plateImg) {
-        return `<div style="position:absolute; top:5%; left:50%; transform:translateX(-50%); z-index:35; width:220px; height:120px; background:url('${plateImg}') center/contain no-repeat; display:flex; align-items:center; justify-content:center; box-sizing:border-box;"><div style="font-family:'Caveat', cursive; font-size:34px; color:#222; text-shadow:0 1px 1px rgba(255,255,255,.7);">Задание ${taskNum}</div></div>`;
+        return `<div class="adaptive-custom-plate" style="position:absolute; top:5%; left:50%; transform:translateX(-50%); z-index:35; width:220px; height:120px; background:url('${plateImg}') center/contain no-repeat; display:flex; align-items:center; justify-content:center; box-sizing:border-box;"><div style="font-family:'Caveat', cursive; font-size:34px; color:#222; text-shadow:0 1px 1px rgba(255,255,255,.7);">Задание ${taskNum}</div></div>`;
     }
-    return `<div style="position:absolute; top:7%; left:50%; transform:translateX(-50%); z-index:35; min-width:190px; padding:15px 28px; border-radius:20px; background:rgba(255,255,255,.92); border:2px solid ${accentColor}; box-shadow:0 8px 22px rgba(0,0,0,.18); text-align:center;"><div style="font-family:'Caveat', cursive; font-size:34px; color:#222;">Задание ${taskNum}</div></div>`;
+    return `<div class="adaptive-custom-plate" style="position:absolute; top:7%; left:50%; transform:translateX(-50%); z-index:35; min-width:190px; padding:15px 28px; border-radius:20px; background:rgba(255,255,255,.92); border:2px solid ${accentColor}; box-shadow:0 8px 22px rgba(0,0,0,.18); text-align:center;"><div style="font-family:'Caveat', cursive; font-size:34px; color:#222;">Задание ${taskNum}</div></div>`;
 }
 
 function makeCustomPresentationTaskSlide(t, i, settings) {
@@ -970,8 +970,8 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         .pres-expand-task-btn { display: inline-block; flex: 0 0 auto; align-self: center; padding: 3px 11px; margin: -2px 0 7px; font-size: 14px; font-weight: 650; line-height: 1.3; color: #003399; background: rgba(232, 241, 255, .95); border: 1px solid #9bb9eb; border-radius: 8px; cursor: pointer; }
         .pres-expand-task-btn[hidden] { display: none !important; }
         .pres-expand-task-btn:hover { background: #dbe9ff; }
-        .pres-expanded-task-modal { width: min(1050px, 94vw) !important; max-width: min(1050px, 94vw) !important; max-height: 90vh !important; box-sizing: border-box; }
-        .pres-expanded-task-text { font-size: clamp(19px, 2vw, 27px); line-height: 1.4; text-align: left; overflow-wrap: anywhere; padding: 8px 8px 20px; }
+        .pres-expanded-task-modal { width: min(1320px, 94vw) !important; max-width: min(1320px, 94vw) !important; max-height: 90vh !important; box-sizing: border-box; }
+        .pres-expanded-task-text { font-size: clamp(16px, 1.5vw, 22px); line-height: 1.4; text-align: left; overflow-wrap: anywhere; padding: 8px 8px 20px; }
         .pres-expanded-task-visual { max-height: 40vh; display: flex; align-items: center; justify-content: center; margin: 10px auto 16px; }
         .pres-expanded-task-visual svg, .pres-expanded-task-visual img { display: block; width: auto; height: auto; max-width: 100%; max-height: 38vh; }
         .task-card-visual .task-text mjx-container { font-size: 108% !important; }
@@ -1015,6 +1015,61 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             .task-card-text-only.pres-long-task { top: 20% !important; bottom: 5% !important; height: 75vh !important; }
             .pres-expand-task-btn { font-size: 12px; margin-bottom: 3px; }
         }
+
+        .adaptive-columns{display:block;min-width:0;}
+        .adaptive-wide .adaptive-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:18px;margin:6px 0;}
+        .adaptive-columns>div{min-width:0;}
+        .adaptive-columns .adaptive-visual>div,.adaptive-columns .adaptive-copy>div{margin:4px 0 !important;}
+        .adaptive-copy p,.adaptive-visual p{margin:4px 0 7px!important;}
+        .adaptive-copy th,.adaptive-copy td{padding:5px 8px!important;}
+        .adaptive-wide .matching,.adaptive-wide .e713-matching{gap:9px!important;grid-template-columns:minmax(0,0.8fr) minmax(0,1.8fr)!important;}
+        .adaptive-wide .matching h4,.adaptive-wide .e713-matching h4{margin:3px 0 5px!important;}
+        .adaptive-wide .matching li,.adaptive-wide .e713-matching li{margin:0 0 4px!important;}
+        .adaptive-wide .adaptive-copy,.adaptive-wide .adaptive-copy p,.adaptive-wide .adaptive-copy li,.adaptive-wide .adaptive-copy table{line-height:1.28!important;}
+        .adaptive-wide .graphmatch .charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;}
+        .adaptive-wide .graphmatch .plot .adaptive-zoomable{max-height:min(22vh,155px)!important;}
+        .adaptive-copy .options{display:grid!important;grid-template-columns:1fr;gap:6px!important;}
+        .adaptive-zoomable{cursor:zoom-in;}
+        .adaptive-zoom-dialog{box-sizing:border-box;width:min(95vw,1500px);height:92vh;max-width:95vw;max-height:92vh;padding:14px;border:2px solid #d6a25f;border-radius:16px;background:white;color:#222;overflow:hidden;}
+        .adaptive-zoom-dialog[open]{display:flex;flex-direction:column;gap:10px;}
+        .adaptive-zoom-dialog::backdrop{background:#07121de6;}
+        .adaptive-zoom-dialog>button{align-self:flex-end;padding:7px 14px;cursor:pointer;background:#fff;border:1px solid #aaa;border-radius:8px;font-size:16px;color:#222;}
+        .adaptive-zoom-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;}
+
+        .task-right-side .task-text .adaptive-zoomable{display:block!important;max-width:100%!important;width:auto!important;height:auto!important;max-height:var(--adaptive-media,390px)!important;object-fit:contain!important;margin:4px auto!important;}
+        .task-right-side .task-text .adaptive-multi .adaptive-zoomable{max-height:min(22vh,190px)!important;}
+        .task-right-side .task-text .graphmatch .plot .adaptive-zoomable{max-height:min(15vh,120px)!important;}
+        .task-right-side .task-text .graphmatch .charts{gap:4px!important;}
+        .task-right-side .task-text.adaptive-wide .graphmatch .plot .adaptive-zoomable{max-height:min(22vh,155px)!important;}
+        .task-right-side .task-text.adaptive-wide .graphmatch .charts{grid-template-columns:repeat(2,minmax(0,1fr));}
+        .task-right-side .task-text p{margin:4px 0 6px!important;line-height:1.28!important;}
+        .task-right-side .task-text table{max-width:100%;}
+        .task-right-side .task-text th,.task-right-side .task-text td{padding:4px 6px!important;line-height:1.26!important;}
+
+        .task-right-side.adaptive-card>.adaptive-inner{min-height:0!important;height:100%!important;justify-content:center!important;}
+        .task-right-side.adaptive-card .task-text{width:100%!important;max-height:none!important;min-height:0!important;flex:0 1 auto!important;overflow:auto!important;text-align:left!important;margin:0 0 8px!important;padding:0 3px!important;line-height:1.28!important;}
+        .task-right-side.adaptive-card .svg-wrapper{max-height:none!important;margin:4px 0!important;overflow:visible!important;}
+        .task-right-side.adaptive-card .pres-status:empty{min-height:0!important;margin:0!important;}
+        .task-right-side.adaptive-card .pres-check-zone{margin-top:0!important;}
+        .task-slide.adaptive-expanded .task-right-side.adaptive-card{left:3%!important;right:3%!important;top:9%!important;bottom:7%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;padding:12px 20px!important;}
+        .task-slide.adaptive-expanded .header-plate{top:0!important;left:50%!important;height:9vh!important;width:min(220px,40vw)!important;transform:translateX(-50%)!important;}
+        .task-slide.adaptive-expanded .header-plate h3{font-size:clamp(18px,2.5vh,25px)!important;}
+        .task-slide.adaptive-expanded .task-right-side.adaptive-card>.adaptive-inner{justify-content:flex-start!important;}
+        .task-slide.adaptive-expanded .task-right-side.adaptive-card .task-text{flex:1 1 auto!important;}
+        .task-slide.adaptive-expanded .pres-check-zone{margin-top:auto!important;}
+        .task-slide.adaptive-expanded .pres-footer{bottom:8px!important;font-size:18px!important;}
+        .task-slide.adaptive-expanded .pres-expand-task-btn{margin:0 0 4px;}
+        .task-slide.adaptive-draft .task-right-side.adaptive-card{top:10%!important;bottom:11%!important;width:46%!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;padding:10px 12px!important;}
+        .task-slide.adaptive-draft .task-right-side.adaptive-card:not(.adaptive-left){left:auto!important;right:3%!important;}
+        .task-slide.adaptive-draft .task-right-side.adaptive-left{right:auto!important;left:3%!important;}
+        .task-slide.adaptive-draft [id^="draw-wrapper-pres-"]{top:10%!important;bottom:11%!important;height:auto!important;width:46%!important;padding:10px!important;}
+        .task-slide.adaptive-draft .task-text{flex:1 1 auto!important;}
+        .task-slide.adaptive-draft .adaptive-columns{display:block;}
+        .task-slide.adaptive-draft [id^="draw-wrapper-pres-"]>div:first-child{flex-wrap:wrap!important;overflow:visible!important;}
+        @media(max-width:850px){.task-slide .task-right-side.adaptive-card{left:2%!important;right:2%!important;top:12%!important;bottom:12%!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0!important;transform:none!important;padding:10px!important;}.task-slide.adaptive-draft .task-right-side.adaptive-card{left:2%!important;right:2%!important;top:9%!important;bottom:52%!important;width:auto!important;}.task-slide.adaptive-draft [id^="draw-wrapper-pres-"]{left:2%!important;right:2%!important;top:50%!important;bottom:11%!important;width:auto!important;height:auto!important;}.task-slide .header-plate{top:0!important;left:50%!important;height:9vh!important;}.nav-btns{bottom:8px;right:12px;gap:6px;}.nav-btn{padding:8px 14px;font-size:15px;}.pres-timer-box{top:8px;right:8px;font-size:14px;padding:5px 8px;}}
+        .task-slide.adaptive-expanded .adaptive-custom-plate,.task-slide.adaptive-draft .adaptive-custom-plate{top:0!important;left:50%!important;height:8vh!important;min-height:0!important;padding:2px 18px!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;font-size:clamp(18px,2.7vh,26px)!important;}
+        .task-slide.adaptive-expanded .adaptive-custom-plate>div,.task-slide.adaptive-draft .adaptive-custom-plate>div{font-size:clamp(18px,2.7vh,26px)!important;}
+        @media(max-width:850px){.task-slide.adaptive-draft .task-right-side.adaptive-card:not(.adaptive-left),.task-slide.adaptive-draft .task-right-side.adaptive-left{left:2%!important;right:2%!important;}.task-slide.adaptive-draft .pres-canvas-box{max-height:calc(100% - 85px);}.task-slide .adaptive-custom-plate{top:0!important;height:8vh!important;padding:2px 12px!important;font-size:20px!important;}.task-slide .adaptive-custom-plate>div{font-size:20px!important;}}
     </style>
 </head>
 <body>
@@ -1172,48 +1227,105 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             const overlay = document.getElementById('modal-overlay');
             if (!textEl || !content || !overlay) return;
             const titleEl = card.closest('.task-slide')?.querySelector('.header-plate h3');
-            const visual = card.querySelector('.svg-wrapper');
+            const visual = null; // visual already belongs to task-text
             const heading = titleEl ? titleEl.textContent.trim() : 'Задание ' + currentSlide;
             content.innerHTML = '<h2 style="margin:0 38px 14px 0;color:#003399;">' + heading + '</h2>' +
                 (visual ? '<div class="pres-expanded-task-visual">' + visual.innerHTML + '</div>' : '') +
                 '<div class="pres-expanded-task-text">' + textEl.innerHTML + '</div>';
             const modal = overlay.querySelector('.modal-box');
             if (modal) modal.classList.add('pres-expanded-task-modal');
+            const fullText=content.querySelector('.pres-expanded-task-text');if(fullText){fullText.classList.toggle('adaptive-wide',innerWidth>=850);fullText.addEventListener('click',adaptiveClick);}
             overlay.style.display = 'flex';
             if (modal) modal.scrollTop = 0;
             if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([content]).catch(() => {});
         }
 
-        function fitCurrentSlideText() {
-            const slide = slides[currentSlide];
-            if (!slide) return;
-            slide.querySelectorAll('.task-right-side').forEach(card => {
-                const textEl = card.querySelector('.task-text');
-                if (!textEl) return;
-                const textOnly = card.classList.contains('task-card-text-only');
-                const max = textOnly ? chooseTextOnlyMax(textEl) : 23;
-                const min = textOnly ? 17 : 16;
-                card.classList.remove('pres-long-task');
-                fitTextToBox(textEl, max, min);
-                if (isPresTextClipped(textEl)) {
-                    card.classList.add('pres-long-task');
-                    fitTextToBox(textEl, max, min);
-                }
-                let expand = card.querySelector('.pres-expand-task-btn');
-                if (!expand) {
-                    expand = document.createElement('button');
-                    expand.type = 'button';
-                    expand.className = 'pres-expand-task-btn';
-                    expand.textContent = '↗ Показать условие полностью';
-                    expand.title = 'Открыть весь текст задания в большом окне';
-                    expand.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        openFullPresentationTask(expand);
-                    });
-                    textEl.insertAdjacentElement('afterend', expand);
-                }
-                expand.hidden = !isPresTextClipped(textEl);
-            });
+
+        function adaptiveArrange(root) {
+            if(root.dataset.adaptiveReady) return;
+            root.dataset.adaptiveReady='1';
+            const visuals=Array.from(root.querySelectorAll('img,svg')).filter(v=>!v.closest('mjx-container') && !v.parentElement.closest('svg'));
+            visuals.forEach(v=>{v.tabIndex=0;v.setAttribute('title','Нажмите, чтобы увеличить');v.classList.add('adaptive-zoomable');});
+            // When there is no graph, two separate tables can also be laid out side by side.
+            const items=visuals.length?visuals:Array.from(root.querySelectorAll('table')).filter(t=>!t.parentElement.closest('table'));
+            if(!items.length || (!visuals.length && items.length!==2 && !(items.length===1 && root.querySelector('.matching')))) return;
+            let common=items[0].parentElement;
+            const selected=visuals.length?items:[items[0]];
+            while(common!==root && !selected.every(v=>common.contains(v))) common=common.parentElement;
+            if(common.closest('table')) return;
+            const meaningful=n=>!!(n.textContent||'').trim() || (n.nodeType===1 && !!n.querySelector('table,ol,ul,img,svg,mjx-container'));
+            const branch=(el,container)=>{while(el.parentElement!==container) el=el.parentElement;return el;};
+            let nodes,first,last;
+            while(common){
+                nodes=Array.from(common.childNodes);
+                const indices=selected.map(v=>nodes.indexOf(branch(v,common)));
+                first=Math.min(...indices);last=Math.max(...indices);
+                if(nodes.slice(last+1).some(meaningful) || common===root) break;
+                common=common.parentElement;
+            }
+            if(!common || first<0) return;
+            const tail=nodes.slice(last+1);
+            const rest=tail.map(n=>n.textContent).join(' ').trim();
+            if(!rest || /^В таблице под каждой буквой укажите соответствующий номер\\.?$/i.test(rest)) return;
+            let prev=first-1;
+            while(prev>=0 && !meaningful(nodes[prev])) prev--;
+            if(prev>=0 && /^ГРАФИКИ(?: ФУНКЦИЙ)?(?:\\s*ГРАФИКИ ПРОИЗВОДНЫХ)?$/i.test(nodes[prev].textContent.trim())) first=prev;
+            const wrapper=document.createElement('div');wrapper.className='adaptive-columns';
+            const left=document.createElement('div'),right=document.createElement('div');
+            left.className='adaptive-visual';right.className='adaptive-copy';
+            common.insertBefore(wrapper,nodes[first]);wrapper.append(left,right);
+            nodes.slice(first,last+1).forEach(n=>left.append(n));tail.forEach(n=>right.append(n));
+            if(visuals.length>1) left.classList.add('adaptive-multi');
+        }
+        function adaptiveZoom(v){
+            if(document.querySelector('.adaptive-zoom-dialog'))return;
+            const dlg=document.createElement('dialog');dlg.className='adaptive-zoom-dialog';
+            const close=document.createElement('button');close.type='button';close.textContent='× Закрыть';close.onclick=()=>dlg.close();
+            const area=document.createElement('div');area.className='adaptive-zoom-area';
+            const clone=v.cloneNode(true);clone.removeAttribute('tabindex');
+            // SVG identifiers must not collide with the source diagram.
+            const ids=new Map();[clone,...clone.querySelectorAll('[id]')].forEach(el=>{if(el.id){ids.set(el.id,'adaptivezoom-'+el.id);el.id='adaptivezoom-'+el.id;}});
+            [clone,...clone.querySelectorAll('*')].forEach(el=>Array.from(el.attributes).forEach(a=>{let val=a.value;ids.forEach((newId,oldId)=>{val=val.split('url(#'+oldId+')').join('url(#'+newId+')');if(val==='#'+oldId)val='#'+newId;});if(val!==a.value)el.setAttribute(a.name,val);}));
+            clone.style.setProperty('width','auto','important');clone.style.setProperty('height','auto','important');clone.style.setProperty('max-width','100%','important');clone.style.setProperty('max-height','100%','important');
+            if(clone.tagName.toLowerCase()==='svg' && clone.hasAttribute('viewBox')) {clone.style.setProperty('width','100%','important');clone.style.setProperty('height','100%','important');clone.setAttribute('preserveAspectRatio','xMidYMid meet');}
+            area.append(clone);dlg.append(close,area);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove());dlg.addEventListener('click',e=>{e.stopPropagation();if(e.target===dlg)dlg.close();});dlg.showModal();close.focus();
+        }
+        function adaptiveClick(e){const v=e.target.closest('.adaptive-zoomable');if(v){e.stopPropagation();adaptiveZoom(v);}}
+        function adaptiveKey(e){if(e.key==='Enter'||e.key===' '){const v=e.target.closest('.adaptive-zoomable');if(v){e.preventDefault();e.stopPropagation();adaptiveZoom(v);}}}
+        function adaptiveFit(root){
+            if(!root.clientHeight)return;
+            const wide=root.clientWidth>=680;
+            root.classList.toggle('adaptive-wide',wide);
+            root.style.setProperty('--adaptive-media',Math.max(180,Math.min(440,Math.floor(root.clientHeight*.78)))+'px');
+            // Use all available space before falling back to scroll; never squash the aspect ratio.
+            let h=parseInt(root.style.getPropertyValue('--adaptive-media'));
+            while(root.scrollHeight>root.clientHeight+3 && h>180){h-=20;root.style.setProperty('--adaptive-media',h+'px');}
+        }
+
+        function fitCurrentSlideText(){
+            const slide=slides[currentSlide];if(!slide)return;
+            const card=slide.querySelector('.task-right-side'),root=card&&card.querySelector('.task-text');if(!root)return;
+            const draw=slide.querySelector('[id^="draw-wrapper-pres-"]');
+            const drafting=!!draw && draw.style.display!=='none' && draw.style.display!=='';
+            if(!card.classList.contains('adaptive-card')){
+                card.classList.add('adaptive-card');card.firstElementChild.classList.add('adaptive-inner');
+                if(card.style.left && card.style.left!=='auto')card.classList.add('adaptive-left');
+                const separate=card.querySelector('.svg-wrapper');if(separate)root.prepend(separate);
+                adaptiveArrange(root);root.addEventListener('click',adaptiveClick);root.addEventListener('keydown',adaptiveKey);root.addEventListener('load',()=>fitCurrentSlideText(),true);
+                if(draw)new MutationObserver(()=>fitCurrentSlideText()).observe(draw,{attributes:true,attributeFilter:['style']});
+            }
+            slide.classList.toggle('adaptive-draft',drafting);
+            slide.classList.toggle('adaptive-expanded',!drafting && (root.querySelector('.adaptive-columns')!==null || root.querySelector('table')!==null || (root.textContent||'').trim().length>420 || root.querySelectorAll('.adaptive-zoomable').length>1 || card.dataset.manualWide==='1'));
+            card.classList.remove('pres-long-task');
+            let expand=card.querySelector('.pres-expand-task-btn');
+            if(!expand){expand=document.createElement('button');expand.type='button';expand.className='pres-expand-task-btn';expand.textContent='⛶ Развернуть задание';expand.addEventListener('click',e=>{e.stopPropagation();if(slide.classList.contains('adaptive-expanded')){openFullPresentationTask(expand);}else{card.dataset.manualWide='1';fitCurrentSlideText();}});root.insertAdjacentElement('afterend',expand);}
+            expand.hidden=true;
+            root.style.setProperty('font-size',(drafting?17:Math.min(22,Math.max(17,Math.round(innerHeight*.027))))+'px','important');
+            adaptiveFit(root);
+            if(isPresTextClipped(root) && !drafting && !slide.classList.contains('adaptive-expanded')){slide.classList.add('adaptive-expanded');adaptiveFit(root);}
+            if(isPresTextClipped(root)){root.style.setProperty('font-size','16px','important');adaptiveFit(root);}
+            expand.hidden=!isPresTextClipped(root);
+            expand.textContent=slide.classList.contains('adaptive-expanded')?'↗ Показать условие полностью':'⛶ Развернуть задание';
         }
 
         function fitPresentationDraftDiagrams() {

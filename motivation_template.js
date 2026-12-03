@@ -242,6 +242,55 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
         .draftDiagram.tropinki-draft svg,.draftDiagram.tropinki-draft img{max-height:220px!important;}
         #draftCanvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;touch-action:none;cursor:crosshair;background:transparent}
         @media(max-width:850px){.main{grid-template-columns:1fr}.side{order:-1}.top{flex-direction:column;align-items:flex-start}.canvasWrap{height:280px}}
+
+        .adaptive-columns{display:block;min-width:0;}
+        .adaptive-wide .adaptive-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:18px;margin:6px 0;}
+        .adaptive-columns>div{min-width:0;}
+        .adaptive-columns .adaptive-visual>div,.adaptive-columns .adaptive-copy>div{margin:4px 0 !important;}
+        .adaptive-copy p,.adaptive-visual p{margin:4px 0 7px!important;}
+        .adaptive-copy th,.adaptive-copy td{padding:5px 8px!important;}
+        .adaptive-wide .matching,.adaptive-wide .e713-matching{gap:9px!important;grid-template-columns:minmax(0,0.8fr) minmax(0,1.8fr)!important;}
+        .adaptive-wide .matching h4,.adaptive-wide .e713-matching h4{margin:3px 0 5px!important;}
+        .adaptive-wide .matching li,.adaptive-wide .e713-matching li{margin:0 0 4px!important;}
+        .adaptive-wide .adaptive-copy,.adaptive-wide .adaptive-copy p,.adaptive-wide .adaptive-copy li,.adaptive-wide .adaptive-copy table{line-height:1.28!important;}
+        .adaptive-wide .graphmatch .charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;}
+        .adaptive-wide .graphmatch .plot .adaptive-zoomable{max-height:min(22vh,155px)!important;}
+        .adaptive-copy .options{display:grid!important;grid-template-columns:1fr;gap:6px!important;}
+        .adaptive-zoomable{cursor:zoom-in;}
+        .adaptive-zoom-dialog{box-sizing:border-box;width:min(95vw,1500px);height:92vh;max-width:95vw;max-height:92vh;padding:14px;border:2px solid #d6a25f;border-radius:16px;background:white;color:#222;overflow:hidden;}
+        .adaptive-zoom-dialog[open]{display:flex;flex-direction:column;gap:10px;}
+        .adaptive-zoom-dialog::backdrop{background:#07121de6;}
+        .adaptive-zoom-dialog>button{align-self:flex-end;padding:7px 14px;cursor:pointer;background:#fff;border:1px solid #aaa;border-radius:8px;font-size:16px;color:#222;}
+        .adaptive-zoom-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;}
+
+        #taskText .adaptive-zoomable{display:block!important;max-width:100%!important;width:auto!important;height:auto!important;max-height:var(--adaptive-media,390px)!important;object-fit:contain!important;margin:4px auto!important;}
+        #taskText .adaptive-multi .adaptive-zoomable{max-height:min(22vh,190px)!important;}
+        #taskText .graphmatch .plot .adaptive-zoomable{max-height:min(15vh,120px)!important;}
+        #taskText .graphmatch .charts{gap:4px!important;}
+        #taskText.adaptive-wide .graphmatch .plot .adaptive-zoomable{max-height:min(22vh,155px)!important;}
+        #taskText.adaptive-wide .graphmatch .charts{grid-template-columns:repeat(2,minmax(0,1fr));}
+        #taskText p{margin:4px 0 6px!important;line-height:1.28!important;}
+        #taskText table{max-width:100%;}
+        #taskText th,#taskText td{padding:4px 6px!important;line-height:1.26!important;}
+
+        .taskCard{display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;gap:0;}
+        .taskCard.expanded{width:min(1420px,100%);}
+        .taskHead,.answerRow,#feedback{flex:0 0 auto;}
+        #taskText{overflow:auto;min-height:0;flex:0 1 auto;overscroll-behavior:contain;font-size:clamp(16px,2.1vh,19px);}
+        .taskCard.expanded #taskText{flex:1 1 auto;}
+        .taskCard.expanded{max-height:calc(100dvh - 28px);}
+        #feedback:empty{display:none;}
+        .taskHeadActions{display:flex;align-items:center;gap:8px;}
+        #motExpand{border:1px solid #ffcc80;border-radius:10px;background:#fff3e0;color:#9e4c00;padding:8px 11px;font-weight:700;cursor:pointer;}
+        .mot-question-panel{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1 1 auto;}
+        .taskCard.draft-open{width:min(1500px,100%);height:calc(100dvh - 28px);flex-direction:row;gap:12px;}
+        .taskCard.draft-open .mot-question-panel,.taskCard.draft-open .draftPanel{flex:1 1 0;min-width:0;min-height:0;}
+        .taskCard.draft-open #taskText{flex:1 1 auto;}
+        .taskCard.draft-open .draftPanel{display:flex;flex-direction:column;margin:0;}
+        .taskCard.draft-open .draftTools{flex:0 0 auto;}
+        .taskCard.draft-open .canvasWrap{flex:1 1 auto;min-height:0;height:auto;}
+        .taskCard.draft-open #motExpand{display:none;}
+        @media(max-width:850px){.taskCard{padding:10px}.taskCard.draft-open{flex-direction:column;gap:8px}.taskCard.draft-open .mot-question-panel{flex:1 1 55%}.taskCard.draft-open .draftPanel{flex:1 1 45%}.answerRow{gap:6px;flex-wrap:nowrap}#answerInput{min-width:0;width:0}.checkBtn{padding:10px}.draftTools{gap:4px;padding:4px}.taskHead{margin-bottom:5px}}
     </style>
 </head>
 <body>
@@ -272,10 +321,10 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
 </div>
 
 <div class="modal" id="taskModal" onclick="if(event.target===this) closeTaskModal()">
-    <div class="taskCard">
+    <div class="taskCard"><div class="mot-question-panel">
         <div class="taskHead">
             <div class="badge" id="taskBadge">Деталь 1</div>
-            <button class="closeBtn" type="button" onclick="closeTaskModal()">×</button>
+            <div class="taskHeadActions"><button id="motExpand" type="button" aria-pressed="false">⛶ Развернуть</button><button class="closeBtn" type="button" onclick="closeTaskModal()">×</button></div>
         </div>
         <div id="taskText"></div>
         <div class="answerRow">
@@ -283,7 +332,7 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
             <button class="checkBtn" type="button" onclick="checkAnswer()">Проверить</button>
             <button class="draftBtn" id="draftToggle" type="button" onclick="toggleDraft()" title="Открыть черновик">✏️</button>
         </div>
-        <div id="feedback"></div>
+        <div id="feedback"></div></div>
         <div class="draftPanel" id="draftPanel">
             <div class="draftTools" id="draftTools">
                 <button type="button" data-tool="pointer" onclick="setTool('pointer')" title="Указатель">👆</button>
@@ -459,20 +508,94 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
         totalCountEl.textContent = questions.length;
     }
 
+
+        function adaptiveArrange(root) {
+            if(root.dataset.adaptiveReady) return;
+            root.dataset.adaptiveReady='1';
+            const visuals=Array.from(root.querySelectorAll('img,svg')).filter(v=>!v.closest('mjx-container') && !v.parentElement.closest('svg'));
+            visuals.forEach(v=>{v.tabIndex=0;v.setAttribute('title','Нажмите, чтобы увеличить');v.classList.add('adaptive-zoomable');});
+            // When there is no graph, two separate tables can also be laid out side by side.
+            const items=visuals.length?visuals:Array.from(root.querySelectorAll('table')).filter(t=>!t.parentElement.closest('table'));
+            if(!items.length || (!visuals.length && items.length!==2 && !(items.length===1 && root.querySelector('.matching')))) return;
+            let common=items[0].parentElement;
+            const selected=visuals.length?items:[items[0]];
+            while(common!==root && !selected.every(v=>common.contains(v))) common=common.parentElement;
+            if(common.closest('table')) return;
+            const meaningful=n=>!!(n.textContent||'').trim() || (n.nodeType===1 && !!n.querySelector('table,ol,ul,img,svg,mjx-container'));
+            const branch=(el,container)=>{while(el.parentElement!==container) el=el.parentElement;return el;};
+            let nodes,first,last;
+            while(common){
+                nodes=Array.from(common.childNodes);
+                const indices=selected.map(v=>nodes.indexOf(branch(v,common)));
+                first=Math.min(...indices);last=Math.max(...indices);
+                if(nodes.slice(last+1).some(meaningful) || common===root) break;
+                common=common.parentElement;
+            }
+            if(!common || first<0) return;
+            const tail=nodes.slice(last+1);
+            const rest=tail.map(n=>n.textContent).join(' ').trim();
+            if(!rest || /^В таблице под каждой буквой укажите соответствующий номер\\.?$/i.test(rest)) return;
+            let prev=first-1;
+            while(prev>=0 && !meaningful(nodes[prev])) prev--;
+            if(prev>=0 && /^ГРАФИКИ(?: ФУНКЦИЙ)?(?:\\s*ГРАФИКИ ПРОИЗВОДНЫХ)?$/i.test(nodes[prev].textContent.trim())) first=prev;
+            const wrapper=document.createElement('div');wrapper.className='adaptive-columns';
+            const left=document.createElement('div'),right=document.createElement('div');
+            left.className='adaptive-visual';right.className='adaptive-copy';
+            common.insertBefore(wrapper,nodes[first]);wrapper.append(left,right);
+            nodes.slice(first,last+1).forEach(n=>left.append(n));tail.forEach(n=>right.append(n));
+            if(visuals.length>1) left.classList.add('adaptive-multi');
+        }
+        function adaptiveZoom(v){
+            if(document.querySelector('.adaptive-zoom-dialog'))return;
+            const dlg=document.createElement('dialog');dlg.className='adaptive-zoom-dialog';
+            const close=document.createElement('button');close.type='button';close.textContent='× Закрыть';close.onclick=()=>dlg.close();
+            const area=document.createElement('div');area.className='adaptive-zoom-area';
+            const clone=v.cloneNode(true);clone.removeAttribute('tabindex');
+            // SVG identifiers must not collide with the source diagram.
+            const ids=new Map();[clone,...clone.querySelectorAll('[id]')].forEach(el=>{if(el.id){ids.set(el.id,'adaptivezoom-'+el.id);el.id='adaptivezoom-'+el.id;}});
+            [clone,...clone.querySelectorAll('*')].forEach(el=>Array.from(el.attributes).forEach(a=>{let val=a.value;ids.forEach((newId,oldId)=>{val=val.split('url(#'+oldId+')').join('url(#'+newId+')');if(val==='#'+oldId)val='#'+newId;});if(val!==a.value)el.setAttribute(a.name,val);}));
+            clone.style.setProperty('width','auto','important');clone.style.setProperty('height','auto','important');clone.style.setProperty('max-width','100%','important');clone.style.setProperty('max-height','100%','important');
+            if(clone.tagName.toLowerCase()==='svg' && clone.hasAttribute('viewBox')) {clone.style.setProperty('width','100%','important');clone.style.setProperty('height','100%','important');clone.setAttribute('preserveAspectRatio','xMidYMid meet');}
+            area.append(clone);dlg.append(close,area);document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove());dlg.addEventListener('click',e=>{e.stopPropagation();if(e.target===dlg)dlg.close();});dlg.showModal();close.focus();
+        }
+        function adaptiveClick(e){const v=e.target.closest('.adaptive-zoomable');if(v){e.stopPropagation();adaptiveZoom(v);}}
+        function adaptiveKey(e){if(e.key==='Enter'||e.key===' '){const v=e.target.closest('.adaptive-zoomable');if(v){e.preventDefault();e.stopPropagation();adaptiveZoom(v);}}}
+        function adaptiveFit(root){
+            if(!root.clientHeight)return;
+            const wide=root.clientWidth>=680;
+            root.classList.toggle('adaptive-wide',wide);
+            root.style.setProperty('--adaptive-media',Math.max(180,Math.min(440,Math.floor(root.clientHeight*.78)))+'px');
+            // Use all available space before falling back to scroll; never squash the aspect ratio.
+            let h=parseInt(root.style.getPropertyValue('--adaptive-media'));
+            while(root.scrollHeight>root.clientHeight+3 && h>180){h-=20;root.style.setProperty('--adaptive-media',h+'px');}
+        }
+
+    const motCard=document.querySelector('.taskCard'),motText=document.getElementById('taskText'),motExpand=document.getElementById('motExpand');
+    function motSetExpanded(wide){motCard.classList.toggle('expanded',wide);motExpand.textContent=wide?'↙ Свернуть':'⛶ Развернуть';motExpand.setAttribute('aria-pressed',String(wide));}
+    function motFit(){if(!document.getElementById('taskModal').classList.contains('open'))return;motText.style.removeProperty('font-size');adaptiveFit(motText);if(motText.scrollHeight>motText.clientHeight+3 && motCard.classList.contains('expanded') && !motCard.classList.contains('draft-open')){motText.style.fontSize='16px';adaptiveFit(motText);}}
+    motExpand.addEventListener('click',()=>{motSetExpanded(!motCard.classList.contains('expanded'));motFit();});
+    motText.addEventListener('click',adaptiveClick);motText.addEventListener('keydown',adaptiveKey);motText.addEventListener('load',motFit,true);
+    window.addEventListener('resize',motFit);
     function openTask(index){
         currentIndex = index;
         const q = questions[index] || {};
         document.getElementById('taskBadge').textContent = 'Деталь ' + (index + 1) + ' из ' + questions.length;
         const prompt = String(q.prompt || q.text || '');
-        document.getElementById('taskText').innerHTML = prompt.replace(/\s+([.,!?;:])/g, '$1');
+        motText.innerHTML = prompt;
+        delete motText.dataset.adaptiveReady;adaptiveArrange(motText);
         document.getElementById('answerInput').value = '';
         document.getElementById('feedback').textContent = '';
         document.getElementById('feedback').style.color = '#333';
         document.getElementById('taskModal').classList.add('open');
         closeDraft(false);
-        setTimeout(() => document.getElementById('answerInput').focus(), 50);
+        motSetExpanded(false);
+        motText.scrollTop=0;
+        if(motText.querySelector('.adaptive-columns') || motText.querySelectorAll('table').length || motText.scrollHeight>motText.clientHeight+3)motSetExpanded(true);
+        motFit();
+        setTimeout(motFit,100);
+        setTimeout(() => document.getElementById('answerInput').focus({preventScroll:true}), 50);
         syncDraftDiagram();
-        typeset(document.getElementById('taskText'));
+        if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([motText]).then(motFit).catch(motFit);
     }
 
     window.closeTaskModal = function(){
@@ -837,13 +960,14 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
         const btn = document.getElementById('draftToggle');
         const open = !panel.classList.contains('open');
         panel.classList.toggle('open', open);
+        motCard.classList.toggle('draft-open',open);motFit();
         btn.classList.toggle('active', open);
         if(open) setTimeout(()=>{ initDraft(); resizeDraft(); }, 40);
     };
     function closeDraft(reset){
         const panel = document.getElementById('draftPanel');
         const btn = document.getElementById('draftToggle');
-        panel.classList.remove('open'); btn.classList.remove('active');
+        panel.classList.remove('open'); btn.classList.remove('active');motCard.classList.remove('draft-open');motFit();
         if(reset){
             draft.objects.length=0; draft.currentObj=null; draft.history=[]; draft.historyIndex=-1;
             saveHistory(); renderDraft();
