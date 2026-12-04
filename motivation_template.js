@@ -240,7 +240,7 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
         .draftDiagram svg,.draftDiagram img{display:block;max-width:100%!important;max-height:220px!important;width:auto!important;height:auto!important}
         .draftDiagram.tropinki-draft{width:min(42%,350px);max-width:350px;max-height:72%;}
         .draftDiagram.tropinki-draft svg,.draftDiagram.tropinki-draft img{max-height:220px!important;}
-        #draftCanvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;touch-action:none;cursor:crosshair;background:transparent}
+        #draftCanvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;touch-action:none;cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEXk49pWXWiZnKDSq0Hl6+0gLERudoWliD0ZIS/9/f3Sqj/6+vo4RVqVezR7g46qqqq6vsX/0D/OxbQAAAD+/v7+/v79xUD/0UAGFS8ZJToACiukqa/9/f38/PxyZDz7+/zLp8uOAAAAIHRSTlP9/f3/HP76//+6/0j7//sG+///AAX9///+/v79Zsv/lWUj9HcAAAEZSURBVHjafdPtkoMgDEDRhGLV1e6XRAPq+v5vWcBoVejyQx3PhWFkhC4dZr2uN8i5aaZ6kSINdDdRGFJAOt87jHiXAnI+WmaWAnLObK2VAjLu/sq9OK+w+TDsxWmF3fteCiANWZeCYf6CvIfCWgfLaw8X74ePipGaPUjdep/1tsnMfHen2R8L/Oe6ky+Z+M3K/PVDZZw/xUNgTOrj5j7wD+F83ngMNIHlcsh6DCZSDtVjEC/UwWOw+EBRLILD0WNQE/IvgHr8pB4CPZOtAIDG8sZX7yDukSv0K2DB7dXXQFWIWDjnkK4egonQFcwFqu/UQ7BQ2+II8W9JPAQ1raNepiZxH5g5kjaHH/cY+LOSl8bsj6dgI9NlxxNrbE1YeotR6gAAAABJRU5ErkJggg==) 5 26, crosshair;background:transparent}
         @media(max-width:850px){.main{grid-template-columns:1fr}.side{order:-1}.top{flex-direction:column;align-items:flex-start}.canvasWrap{height:280px}}
 
         .adaptive-columns{display:block;min-width:0;}
@@ -680,7 +680,7 @@ window.MOTIVATION_TEMPLATE = `<!DOCTYPE html>
         const sel = document.getElementById('toolSelect');
         if(sel && ['line','vector','circle','triangle','cylinder','cone','sphere'].includes(window.currentDraftTool)) sel.value = window.currentDraftTool;
         const c = document.getElementById('draftCanvas');
-        if(c) c.style.cursor = window.currentDraftTool === 'pointer' ? 'move' : (window.currentDraftTool === 'zoom' ? 'zoom-in' : 'crosshair');
+        if(c) c.style.cursor = window.currentDraftTool === 'pointer' ? 'move' : (window.currentDraftTool === 'zoom' ? 'zoom-in' : (window.currentDraftTool === 'pen' || window.currentDraftTool === 'highlighter' ? 'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEXk49pWXWiZnKDSq0Hl6+0gLERudoWliD0ZIS/9/f3Sqj/6+vo4RVqVezR7g46qqqq6vsX/0D/OxbQAAAD+/v7+/v79xUD/0UAGFS8ZJToACiukqa/9/f38/PxyZDz7+/zLp8uOAAAAIHRSTlP9/f3/HP76//+6/0j7//sG+///AAX9///+/v79Zsv/lWUj9HcAAAEZSURBVHjafdPtkoMgDEDRhGLV1e6XRAPq+v5vWcBoVejyQx3PhWFkhC4dZr2uN8i5aaZ6kSINdDdRGFJAOt87jHiXAnI+WmaWAnLObK2VAjLu/sq9OK+w+TDsxWmF3fteCiANWZeCYf6CvIfCWgfLaw8X74ePipGaPUjdep/1tsnMfHen2R8L/Oe6ky+Z+M3K/PVDZZw/xUNgTOrj5j7wD+F83ngMNIHlcsh6DCZSDtVjEC/UwWOw+EBRLILD0WNQE/IvgHr8pB4CPZOtAIDG8sZX7yDukSv0K2DB7dXXQFWIWDjnkK4egonQFcwFqu/UQ7BQ2+II8W9JPAQ1raNepiZxH5g5kjaHH/cY+LOSl8bsj6dgI9NlxxNrbE1YeotR6gAAAABJRU5ErkJggg==) 5 26, crosshair' : 'crosshair'));
     };
 
 

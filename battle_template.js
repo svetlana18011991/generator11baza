@@ -182,7 +182,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
             z-index:30!important;
             pointer-events:auto!important;
             touch-action:none!important;
-            cursor:crosshair!important;
+            cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEXk49pWXWiZnKDSq0Hl6+0gLERudoWliD0ZIS/9/f3Sqj/6+vo4RVqVezR7g46qqqq6vsX/0D/OxbQAAAD+/v7+/v79xUD/0UAGFS8ZJToACiukqa/9/f38/PxyZDz7+/zLp8uOAAAAIHRSTlP9/f3/HP76//+6/0j7//sG+///AAX9///+/v79Zsv/lWUj9HcAAAEZSURBVHjafdPtkoMgDEDRhGLV1e6XRAPq+v5vWcBoVejyQx3PhWFkhC4dZr2uN8i5aaZ6kSINdDdRGFJAOt87jHiXAnI+WmaWAnLObK2VAjLu/sq9OK+w+TDsxWmF3fteCiANWZeCYf6CvIfCWgfLaw8X74ePipGaPUjdep/1tsnMfHen2R8L/Oe6ky+Z+M3K/PVDZZw/xUNgTOrj5j7wD+F83ngMNIHlcsh6DCZSDtVjEC/UwWOw+EBRLILD0WNQE/IvgHr8pB4CPZOtAIDG8sZX7yDukSv0K2DB7dXXQFWIWDjnkK4egonQFcwFqu/UQ7BQ2+II8W9JPAQ1raNepiZxH5g5kjaHH/cY+LOSl8bsj6dgI9NlxxNrbE1YeotR6gAAAABJRU5ErkJggg==) 5 26, crosshair;
             background:transparent!important;
         }
         
@@ -1175,7 +1175,7 @@ const BATTLE_TEMPLATE = `<!DOCTYPE html>
         draftState.tool = tool || 'pen';
         document.querySelectorAll('#drawTools [data-tool-btn]').forEach(b => b.classList.toggle('active', b.dataset.toolBtn === draftState.tool));
         const canvas = $('canvas-battle');
-        if (canvas) canvas.style.cursor = draftState.tool === 'pointer' ? 'move' : (draftState.tool === 'zoom' ? 'zoom-in' : 'crosshair');
+        if (canvas) canvas.style.cursor = draftState.tool === 'pointer' ? 'move' : (draftState.tool === 'zoom' ? 'zoom-in' : (draftState.tool === 'pen' || draftState.tool === 'highlighter' ? 'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEXk49pWXWiZnKDSq0Hl6+0gLERudoWliD0ZIS/9/f3Sqj/6+vo4RVqVezR7g46qqqq6vsX/0D/OxbQAAAD+/v7+/v79xUD/0UAGFS8ZJToACiukqa/9/f38/PxyZDz7+/zLp8uOAAAAIHRSTlP9/f3/HP76//+6/0j7//sG+///AAX9///+/v79Zsv/lWUj9HcAAAEZSURBVHjafdPtkoMgDEDRhGLV1e6XRAPq+v5vWcBoVejyQx3PhWFkhC4dZr2uN8i5aaZ6kSINdDdRGFJAOt87jHiXAnI+WmaWAnLObK2VAjLu/sq9OK+w+TDsxWmF3fteCiANWZeCYf6CvIfCWgfLaw8X74ePipGaPUjdep/1tsnMfHen2R8L/Oe6ky+Z+M3K/PVDZZw/xUNgTOrj5j7wD+F83ngMNIHlcsh6DCZSDtVjEC/UwWOw+EBRLILD0WNQE/IvgHr8pB4CPZOtAIDG8sZX7yDukSv0K2DB7dXXQFWIWDjnkK4egonQFcwFqu/UQ7BQ2+II8W9JPAQ1raNepiZxH5g5kjaHH/cY+LOSl8bsj6dgI9NlxxNrbE1YeotR6gAAAABJRU5ErkJggg==) 5 26, crosshair' : 'crosshair'));
     }
 
     function posOnCanvas(e){
