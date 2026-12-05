@@ -206,7 +206,7 @@ function buildPresentationControls(task, index, options) {
 
     const answerJs = escapePresJsSingle(task && task.answer);
     return `<div class="pres-check-zone" style="display:flex;gap:12px;justify-content:center;align-items:center;width:100%;flex-wrap:wrap;flex-shrink:0;">
-        <input type="text" class="pres-input" placeholder="Ответ..." id="ans-${index}" style="font-size:1.1em;padding:12px 20px;width:180px;border-radius:10px;border:2px solid ${accent};text-align:center;outline:none;">
+        <input type="text" class="pres-input" placeholder="Ответ..." id="ans-${index}" ${task?.accepts ? 'data-accepts="' + escapePresAttr(JSON.stringify(task.accepts)) + '"' : ''} style="font-size:1.1em;padding:12px 20px;width:180px;border-radius:10px;border:2px solid ${accent};text-align:center;outline:none;">
         <div id="pres-feedback-${index}" class="pres-feedback" style="width:100%;text-align:center;font-weight:bold;min-height:24px;display:none;"></div>
         ${instantCheck ? `<button class="pres-btn-instant" onclick="checkPresSingle(${index}, '${answerJs}', this, ${showCorrectOnError})" style="background:#e8f5e9;border:1px solid #4CAF50;border-radius:10px;font-size:18px;cursor:pointer;padding:8px 12px;outline:none;box-shadow:0 4px 10px rgba(76,175,80,.2);" title="Проверить">✅</button>` : ''}
         ${showSolutions && task && task.theory && String(task.theory).trim() !== '' ? `<button id="pres-help-${index}" class="btn-settings" style="display:none;background:#e3f2fd;color:#003399;border:1px solid #90caf9;font-size:16px;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold;" onclick="event.stopPropagation(); window.openTheoryModalLocal('theory-pres-${index}')" title="Открыть разбор">💡 Разбор</button>` : ''}
@@ -1402,6 +1402,13 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         }
 
         // --- МГНОВЕННАЯ ПРОВЕРКА В ПРЕЗЕНТАЦИИ ---
+        function matchesPresentationAnswer(input, value, primary) {
+            if (!value) return false;
+            if (value === normalizeAnswer(primary)) return true;
+            const alternatives = input && input.getAttribute('data-accepts');
+            return !!alternatives && JSON.parse(alternatives).some(answer => normalizeAnswer(answer) === value);
+        }
+
         function checkPresSingle(idx, correctAns, btn, showCorrectFlag) {
             event.stopPropagation();
             let input = document.getElementById('ans-'+idx);
@@ -1411,7 +1418,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             let c = normalizeAnswer(correctAns);
             if (u === '') return;
 
-            if (u === c) {
+            if (matchesPresentationAnswer(input, u, c)) {
                 input.style.background = '#e8f5e9'; 
                 input.style.borderColor = '#4CAF50'; 
                 input.style.color = '#1b5e20';
@@ -1467,7 +1474,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
                 .sort((a, b) => a.taskNum - b.taskNum)
                 .forEach((res, idx) => {
                     const isSelfCheck = !!secondPartFlags[res.taskNum - 1];
-                    const isCorrect = !isSelfCheck && (normalizeAnswer(res.userAns) === normalizeAnswer(res.correctAns));
+                    const isCorrect = !isSelfCheck && matchesPresentationAnswer(document.getElementById('ans-' + (res.taskNum - 1)), normalizeAnswer(res.userAns), res.correctAns);
                     if (isSelfCheck) selfCheckCount++;
                     else {
                         autoCheckedCount++;
