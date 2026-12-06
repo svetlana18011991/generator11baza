@@ -14,31 +14,85 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист подбирает экскурсии. Сведения об экскурсиях представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>экскурсии</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость, загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость, музей живописи</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи, парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Подберите набор экскурсий так, чтобы турист посетил четыре объекта: крепость, загородный дворец, парк и музей живописи, а суммарная стоимость экскурсий не превышала 650 рублей. В ответе запишите какой-нибудь один набор номеров экскурсий без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "25",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.1.1",
-          "source_page": 743
+          "source_page": 743,
+          "accepts": [
+            "134",
+            "143",
+            "25",
+            "314",
+            "341",
+            "413",
+            "431",
+            "52"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист подбирает экскурсии. Сведения об экскурсиях представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>экскурсии</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">240</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">240</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец, крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец, парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Парк, музей живописи</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Подберите набор экскурсий так, чтобы турист посетил четыре объекта: крепость, загородный дворец, парк и музей живописи, а суммарная стоимость экскурсий не превышала 650 рублей. В ответе запишите какой-нибудь один набор номеров экскурсий без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "46",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.1.2",
-          "source_page": 744
+          "source_page": 744,
+          "accepts": [
+            "146",
+            "164",
+            "416",
+            "46",
+            "461",
+            "614",
+            "64",
+            "641"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист подбирает экскурсии. Сведения об экскурсиях представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>экскурсии</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">180</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Парк, загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи, крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи, парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Подберите набор экскурсий так, чтобы турист посетил четыре объекта: крепость, загородный дворец, парк и музей живописи, а суммарная стоимость экскурсий не превышала 650 рублей. В ответе запишите какой-нибудь один набор номеров экскурсий без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "25",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.1.3",
-          "source_page": 744
+          "source_page": 744,
+          "accepts": [
+            "25",
+            "346",
+            "364",
+            "436",
+            "463",
+            "52",
+            "634",
+            "643"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист подбирает экскурсии. Сведения об экскурсиях представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>экскурсии</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи, парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Парк, крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи, загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Подберите набор экскурсий так, чтобы турист посетил четыре объекта: крепость, загородный дворец, парк и музей живописи, а суммарная стоимость экскурсий не превышала 650 рублей. В ответе запишите какой-нибудь один набор номеров экскурсий без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.1.4",
-          "source_page": 745
+          "source_page": 745,
+          "accepts": [
+            "124",
+            "142",
+            "214",
+            "241",
+            "246",
+            "264",
+            "412",
+            "421",
+            "426",
+            "462",
+            "624",
+            "642"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист подбирает экскурсии. Сведения об экскурсиях представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>экскурсии</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец, музей живописи</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец, крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Музей живописи, парк</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Загородный дворец</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">190</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Подберите набор экскурсий так, чтобы турист посетил четыре объекта: крепость, загородный дворец, парк и музей живописи, а суммарная стоимость экскурсий не превышала 650 рублей. В ответе запишите какой-нибудь один набор номеров экскурсий без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "35",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.1.5",
-          "source_page": 745
+          "source_page": 745,
+          "accepts": [
+            "124",
+            "142",
+            "214",
+            "241",
+            "35",
+            "412",
+            "421",
+            "53"
+          ]
         }
       ]
     },
@@ -53,31 +107,51 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Путешественник из Москвы хочет посетить четыре города Золотого кольца России: Владимир, Ярославль, Суздаль и Ростов Великий. Турагентство предлагает маршруты с посещением некоторых городов Золотого кольца. Сведения о стоимости билетов и маршрутах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые города</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ростов</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1700</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ростов, Ярославль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3750</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2050</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль, Ростов</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2850</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2450</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать путешественник, чтобы побывать во всех четырёх городах и потратить меньше 5000 рублей? В ответе запишите какой-нибудь один набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "34",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.2.1",
-          "source_page": 755
+          "source_page": 755,
+          "accepts": [
+            "34",
+            "43"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Путешественник из Москвы хочет посетить четыре города Золотого кольца России: Владимир, Ярославль, Суздаль и Ростов Великий. Турагентство предлагает маршруты с посещением некоторых городов Золотого кольца. Сведения о стоимости билетов и маршрутах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые города</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1750</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль, Ярославль, Ростов</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Ростов</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Владимир, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3000</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Владимир, Ростов</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2350</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать путешественник, чтобы побывать во всех четырёх городах и потратить меньше 6000 рублей? В ответе запишите какой-нибудь один набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "34",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.2.2",
-          "source_page": 755
+          "source_page": 755,
+          "accepts": [
+            "34",
+            "43"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Путешественник из Москвы хочет посетить четыре города Золотого кольца России: Владимир, Ярославль, Суздаль и Ростов Великий. Турагентство предлагает маршруты с посещением некоторых городов Золотого кольца. Сведения о стоимости билетов и маршрутах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые города</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ростов, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Ростов, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3900</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ростов, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2400</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль, Ярославль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2900</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1700</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать путешественник, чтобы побывать во всех четырёх городах и потратить меньше 6000 рублей? В ответе запишите какой-нибудь один набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "15",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.2.3",
-          "source_page": 756
+          "source_page": 756,
+          "accepts": [
+            "15",
+            "51"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Путешественник из Москвы хочет посетить четыре города Золотого кольца России: Владимир, Ярославль, Суздаль и Ростов Великий. Турагентство предлагает маршруты с посещением некоторых городов Золотого кольца. Сведения о стоимости билетов и маршрутах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые города</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Ростов Великий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2000</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1650</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Суздаль, Ярославль, Ростов Великий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3650</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Владимир, Ростов Великий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Владимир, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2900</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать путешественник, чтобы побывать во всех четырёх городах и потратить меньше 5000 рублей? В ответе запишите какой-нибудь один набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "16",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.2.4",
-          "source_page": 756
+          "source_page": 756,
+          "accepts": [
+            "16",
+            "61"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Путешественник из Москвы хочет посетить четыре города Золотого кольца России: Владимир, Ярославль, Суздаль и Ростов Великий. Турагентство предлагает маршруты с посещением некоторых городов Золотого кольца. Сведения о стоимости билетов и маршрутах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые города</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ростов, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2100</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ростов, Ярославль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1750</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Владимир</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ярославль, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Владимир, Ростов, Суздаль</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3900</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать путешественник, чтобы побывать во всех четырёх городах и потратить меньше 6000 рублей? В ответе запишите какой-нибудь один набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "14",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.2.5",
-          "source_page": 757
+          "source_page": 757,
+          "accepts": [
+            "14",
+            "41"
+          ]
         }
       ]
     },
@@ -92,31 +166,71 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В городском парке работает 5 аттракционов: карусель, колесо обозрения, автодром, «Ромашка» и «Весёлый тир». В кассах продаётся 6 видов билетов, каждый из которых на один или на два аттракциона. Сведения о стоимости билетов представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Набор аттракционов</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">100</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель, автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Ромашка», «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель, колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, «Ромашка»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Весёлый тир», колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">550</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие билеты должен купить Андрей, чтобы посетить все пять аттракционов и потратить не больше 900 рублей? В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "134",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.3.1",
-          "source_page": 765
+          "source_page": 765,
+          "accepts": [
+            "134",
+            "143",
+            "314",
+            "341",
+            "413",
+            "431"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В городском парке работает 5 аттракционов: карусель, колесо обозрения, автодром, «Ромашка» и «Весёлый тир». В кассах продаётся 6 видов билетов, каждый из которых на один или на два аттракциона. Сведения о стоимости билетов представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Набор аттракционов</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, «Ромашка»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Ромашка», «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель, колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие билеты должен купить Андрей, чтобы посетить все пять аттракционов и потратить не больше 900 рублей? В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "123",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.3.2",
-          "source_page": 765
+          "source_page": 765,
+          "accepts": [
+            "123",
+            "132",
+            "213",
+            "231",
+            "312",
+            "321"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В городском парке работает 5 аттракционов: карусель, колесо обозрения, автодром, «Ромашка» и «Весёлый тир». В кассах продаётся 6 видов билетов, каждый из которых на один или на два аттракциона. Сведения о стоимости билетов представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Набор аттракционов</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, «Ромашка»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Ромашка», «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">400</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">550</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">400</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие билеты должен купить Андрей, чтобы посетить все пять аттракционов и потратить не больше 900 рублей? В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "134",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.3.3",
-          "source_page": 766
+          "source_page": 766,
+          "accepts": [
+            "134",
+            "143",
+            "314",
+            "341",
+            "413",
+            "431"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В городском парке работает 5 аттракционов: карусель, колесо обозрения, автодром, «Ромашка» и «Весёлый тир». В кассах продаётся 6 видов билетов, каждый из которых на один или на два аттракциона. Сведения о стоимости билетов представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Набор аттракционов</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Ромашка»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, «Ромашка»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Ромашка», автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Весёлый тир», карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие билеты должен купить Андрей, чтобы посетить все пять аттракционов и потратить не больше 900 рублей? В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "126",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.3.4",
-          "source_page": 766
+          "source_page": 766,
+          "accepts": [
+            "126",
+            "162",
+            "216",
+            "261",
+            "612",
+            "621"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В городском парке работает 5 аттракционов: карусель, колесо обозрения, автодром, «Ромашка» и «Весёлый тир». В кассах продаётся 6 видов билетов, каждый из которых на один или на два аттракциона. Сведения о стоимости билетов представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Набор аттракционов</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, «Весёлый тир»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">«Ромашка», колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, карусель</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">400</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Карусель, «Ромашка»</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие билеты должен купить Андрей, чтобы посетить все пять аттракционов и потратить не больше 900 рублей? В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.3.5",
-          "source_page": 767
+          "source_page": 767,
+          "accepts": [
+            "124",
+            "142",
+            "214",
+            "241",
+            "412",
+            "421"
+          ]
         }
       ]
     },
@@ -131,31 +245,79 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Михаил решил посетить Парк аттракционов. Сведения о билетах на аттракционы представлены в таблице. Некоторые билеты позволяют посетить два аттракциона.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Аттракционы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">100</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната страха, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, подберите билеты так, чтобы Михаил посетил все четыре аттракциона: колесо обозрения, комнату страха, комнату смеха, автодром, а суммарная стоимость билетов не превышала 850 рублей. В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "24",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.4.1",
-          "source_page": 775
+          "source_page": 775,
+          "accepts": [
+            "146",
+            "164",
+            "24",
+            "416",
+            "42",
+            "461",
+            "614",
+            "641"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Михаил решил посетить Парк аттракционов. Сведения о билетах на аттракционы представлены в таблице. Некоторые билеты позволяют посетить два аттракциона.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Аттракционы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната страха, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">420</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, подберите билеты так, чтобы Михаил посетил все четыре аттракциона: колесо обозрения, комнату страха, комнату смеха, автодром, а суммарная стоимость билетов не превышала 850 рублей. В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.4.2",
-          "source_page": 775
+          "source_page": 775,
+          "accepts": [
+            "124",
+            "142",
+            "214",
+            "241",
+            "412",
+            "421"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Михаил решил посетить Парк аттракционов. Сведения о билетах на аттракционы представлены в таблице. Некоторые билеты позволяют посетить два аттракциона.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Аттракционы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната страха, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">400</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">100</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, подберите билеты так, чтобы Михаил посетил все четыре аттракциона: колесо обозрения, комнату страха, комнату смеха, автодром, а суммарная стоимость билетов не превышала 750 рублей. В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "25",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.4.3",
-          "source_page": 776
+          "source_page": 776,
+          "accepts": [
+            "246",
+            "25",
+            "264",
+            "426",
+            "462",
+            "52",
+            "624",
+            "642"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Михаил решил посетить Парк аттракционов. Сведения о билетах на аттракционы представлены в таблице. Некоторые билеты позволяют посетить два аттракциона.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Аттракционы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната страха, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, подберите билеты так, чтобы Михаил посетил все четыре аттракциона: колесо обозрения, комнату страха, комнату смеха, автодром, а суммарная стоимость билетов не превышала 900 рублей. В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "56",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.4.4",
-          "source_page": 776
+          "source_page": 776,
+          "accepts": [
+            "126",
+            "162",
+            "216",
+            "261",
+            "56",
+            "612",
+            "621",
+            "65"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Михаил решил посетить Парк аттракционов. Сведения о билетах на аттракционы представлены в таблице. Некоторые билеты позволяют посетить два аттракциона.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер билета</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Аттракционы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната страха, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">200</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Колесо обозрения, автодром</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Автодром, комната смеха</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">400</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, подберите билеты так, чтобы Михаил посетил все четыре аттракциона: колесо обозрения, комнату страха, комнату смеха, автодром, а суммарная стоимость билетов не превышала 900 рублей. В ответе запишите какой-нибудь один набор номеров билетов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "15",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.4.5",
-          "source_page": 777
+          "source_page": 777,
+          "accepts": [
+            "123",
+            "132",
+            "15",
+            "213",
+            "231",
+            "312",
+            "321",
+            "51"
+          ]
         }
       ]
     },
@@ -170,31 +332,101 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обслуживания международного семинара необходимо собрать группу переводчиков. Сведения о кандидатах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер переводчика</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Языки</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость услуг (руб. в день)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2000</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2850</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский, французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5850</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский, немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6800</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3900</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский, испанский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5950</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, соберите группу, в которой переводчики вместе владеют всеми четырьмя языками: английским, немецким, испанским и французским, а суммарная стоимость их услуг не превышает 12 000 рублей в день. В ответе запишите какой-нибудь один набор номеров переводчиков без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.5.1",
-          "source_page": 778
+          "source_page": 778,
+          "accepts": [
+            "124",
+            "142",
+            "156",
+            "165",
+            "214",
+            "241",
+            "412",
+            "421",
+            "516",
+            "561",
+            "615",
+            "651"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обслуживания международного семинара необходимо собрать группу переводчиков. Сведения о кандидатах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер переводчика</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Языки</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость услуг (руб. в день)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2000</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский, испанский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3050</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4000</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский, немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6800</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский, английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6100</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, соберите группу, в которой переводчики вместе владеют всеми четырьмя языками: английским, немецким, испанским и французским, а суммарная стоимость их услуг не превышает 12 000 рублей в день. В ответе запишите какой-нибудь один набор номеров переводчиков без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.5.2",
-          "source_page": 778
+          "source_page": 778,
+          "accepts": [
+            "124",
+            "135",
+            "142",
+            "153",
+            "214",
+            "241",
+            "315",
+            "351",
+            "412",
+            "421",
+            "513",
+            "531"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обслуживания международного семинара необходимо собрать группу переводчиков. Сведения о кандидатах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер переводчика</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Языки</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость услуг (руб. в день)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2000</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Немецкий, английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">7050</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский, немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2800</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3900</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский, французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6000</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, соберите группу, в которой переводчики вместе владеют всеми четырьмя языками: английским, немецким, испанским и французским, а суммарная стоимость их услуг не превышает 12 000 рублей в день. В ответе запишите какой-нибудь один набор номеров переводчиков без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.5.3",
-          "source_page": 779
+          "source_page": 779,
+          "accepts": [
+            "124",
+            "135",
+            "142",
+            "153",
+            "214",
+            "241",
+            "315",
+            "351",
+            "412",
+            "421",
+            "513",
+            "531"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обслуживания международного семинара необходимо собрать группу переводчиков. Сведения о кандидатах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер переводчика</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Языки</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость услуг (руб. в день)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2800</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский, немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1900</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Немецкий, испанский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6800</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский, французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5850</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4000</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, соберите группу, в которой переводчики вместе владеют всеми четырьмя языками: английским, немецким, испанским и французским, а суммарная стоимость их услуг не превышает 12 000 рублей в день. В ответе запишите какой-нибудь один набор номеров переводчиков без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "134",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.5.4",
-          "source_page": 779
+          "source_page": 779,
+          "accepts": [
+            "134",
+            "143",
+            "236",
+            "263",
+            "314",
+            "326",
+            "341",
+            "362",
+            "413",
+            "431",
+            "623",
+            "632"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обслуживания международного семинара необходимо собрать группу переводчиков. Сведения о кандидатах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер переводчика</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Языки</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость услуг (руб. в день)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2850</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский, английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6050</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Английский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1900</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Испанский, французский</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5950</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Французский, немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6800</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Немецкий</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4050</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Пользуясь таблицей, соберите группу, в которой переводчики вместе владеют всеми четырьмя языками: английским, немецким, испанским и французским, а суммарная стоимость их услуг не превышает 12 000 рублей в день. В ответе запишите какой-нибудь один набор номеров переводчиков без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "135",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.5.5",
-          "source_page": 780
+          "source_page": 780,
+          "accepts": [
+            "135",
+            "153",
+            "315",
+            "346",
+            "351",
+            "364",
+            "436",
+            "463",
+            "513",
+            "531",
+            "634",
+            "643"
+          ]
         }
       ]
     },
@@ -209,31 +441,73 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист, прибывший в Санкт-Петербург, хочет посетить четыре музея: Эрмитаж, Русский музей, Петропавловскую крепость и Исаакиевский собор. Экскурсионные кассы предлагают маршруты с посещением одного или нескольких объектов. Сведения о стоимости билетов и посещаемых объектах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор, Петропавловская крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">750</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж, Петропавловская крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">750</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">550</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">550</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать турист, чтобы посетить все четыре музея и потратить на все билеты наименьшую сумму? В ответе запишите набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "125",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.6.1",
-          "source_page": 787
+          "source_page": 787,
+          "accepts": [
+            "125",
+            "152",
+            "215",
+            "251",
+            "36",
+            "512",
+            "521",
+            "63"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист, прибывший в Санкт-Петербург, хочет посетить четыре музея: Эрмитаж, Русский музей, Петропавловскую крепость и Исаакиевский собор. Экскурсионные кассы предлагают маршруты с посещением одного или нескольких объектов. Сведения о стоимости билетов и посещаемых объектах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж, Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость, Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">600</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать турист, чтобы посетить все четыре музея и потратить на все билеты наименьшую сумму? В ответе запишите набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "145",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.6.2",
-          "source_page": 788
+          "source_page": 788,
+          "accepts": [
+            "145",
+            "154",
+            "415",
+            "451",
+            "514",
+            "541"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист, прибывший в Санкт-Петербург, хочет посетить четыре музея: Эрмитаж, Русский музей, Петропавловскую крепость и Исаакиевский собор. Экскурсионные кассы предлагают маршруты с посещением одного или нескольких объектов. Сведения о стоимости билетов и посещаемых объектах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">250</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор, Петропавловская крепость</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1400</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">550</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">500</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1400</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать турист, чтобы посетить все четыре музея и потратить на все билеты наименьшую сумму? В ответе запишите набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "135",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.6.3",
-          "source_page": 788
+          "source_page": 788,
+          "accepts": [
+            "135",
+            "153",
+            "315",
+            "351",
+            "513",
+            "531"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист, прибывший в Санкт-Петербург, хочет посетить четыре музея: Эрмитаж, Русский музей, Петропавловскую крепость и Исаакиевский собор. Экскурсионные кассы предлагают маршруты с посещением одного или нескольких объектов. Сведения о стоимости билетов и посещаемых объектах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость, Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1400</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1650</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">650</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать турист, чтобы посетить все четыре музея и потратить на все билеты наименьшую сумму? В ответе запишите набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "135",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.6.4",
-          "source_page": 789
+          "source_page": 789,
+          "accepts": [
+            "135",
+            "153",
+            "315",
+            "351",
+            "513",
+            "531"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Турист, прибывший в Санкт-Петербург, хочет посетить четыре музея: Эрмитаж, Русский музей, Петропавловскую крепость и Исаакиевский собор. Экскурсионные кассы предлагают маршруты с посещением одного или нескольких объектов. Сведения о стоимости билетов и посещаемых объектах представлены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер<br>маршрута</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Посещаемые объекты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость<br>(руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Эрмитаж, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость, Исаакиевский собор</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1300</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">350</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Петропавловская крепость, Русский музей</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1600</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Какие маршруты должен выбрать турист, чтобы посетить все четыре музея и потратить на все билеты наименьшую сумму? В ответе запишите набор номеров маршрутов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "145",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.6.5",
-          "source_page": 789
+          "source_page": 789,
+          "accepts": [
+            "145",
+            "154",
+            "415",
+            "451",
+            "514",
+            "541"
+          ]
         }
       ]
     },
@@ -248,31 +522,67 @@ window.database.task6 = {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обработки дачного участка дачнику необходимо приобрести лопату, тяпку, вилы и грабли. В магазине продаются наборы инструментов, некоторые наборы состоят только из одного инструмента. Цены приведены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер набора</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Инструменты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">120</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата, тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">320</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы, грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">360</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">180</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы, тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">220</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Соберите полный комплект необходимых инструментов так, чтобы суммарная стоимость была наименьшей. В ответе для собранного комплекта запишите номера наборов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "23",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.7.1",
-          "source_page": 797
+          "source_page": 797,
+          "accepts": [
+            "23",
+            "32"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обработки дачного участка дачнику необходимо приобрести лопату, тяпку, вилы и грабли. В магазине продаются наборы инструментов, некоторые наборы состоят только из одного инструмента. Цены приведены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер набора</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Инструменты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">180</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">130</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">130</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка, лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">380</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка, вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">460</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли, вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">340</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Соберите полный комплект необходимых инструментов так, чтобы суммарная стоимость была наименьшей. В ответе для собранного комплекта запишите номера наборов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "124",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.7.2",
-          "source_page": 797
+          "source_page": 797,
+          "accepts": [
+            "124",
+            "142",
+            "214",
+            "241",
+            "412",
+            "421"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обработки дачного участка дачнику необходимо приобрести лопату, тяпку, вилы и грабли. В магазине продаются наборы инструментов, некоторые наборы состоят только из одного инструмента. Цены приведены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер набора</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Инструменты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">180</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы, грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">380</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка, лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">380</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">150</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">140</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы, лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">440</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Соберите полный комплект необходимых инструментов так, чтобы суммарная стоимость была наименьшей. В ответе для собранного комплекта запишите номера наборов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "125",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.7.3",
-          "source_page": 798
+          "source_page": 798,
+          "accepts": [
+            "125",
+            "152",
+            "215",
+            "251",
+            "512",
+            "521"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обработки дачного участка дачнику необходимо приобрести лопату, тяпку, вилы и грабли. В магазине продаются наборы инструментов, некоторые наборы состоят только из одного инструмента. Цены приведены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер набора</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Инструменты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">220</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка, вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">390</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">170</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли, лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">430</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">170</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли, вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">440</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Соберите полный комплект необходимых инструментов так, чтобы суммарная стоимость была наименьшей. В ответе для собранного комплекта запишите номера наборов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "356",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.7.4",
-          "source_page": 798
+          "source_page": 798,
+          "accepts": [
+            "356",
+            "365",
+            "536",
+            "563",
+            "635",
+            "653"
+          ]
         },
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для обработки дачного участка дачнику необходимо приобрести лопату, тяпку, вилы и грабли. В магазине продаются наборы инструментов, некоторые наборы состоят только из одного инструмента. Цены приведены в таблице.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер набора</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Инструменты</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">230</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы, тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">370</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата, грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">370</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Лопата, тяпка</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">450</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Грабли</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">180</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вилы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">120</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Соберите полный комплект необходимых инструментов так, чтобы суммарная стоимость была наименьшей. В ответе для собранного комплекта запишите номера наборов без пробелов, запятых и других дополнительных символов.</p>",
           "answer": "136",
           "source": "Открытый банк ЕГЭ (18.05.2026), аналог 6.7.5",
-          "source_page": 799
+          "source_page": 799,
+          "accepts": [
+            "136",
+            "163",
+            "316",
+            "361",
+            "613",
+            "631"
+          ]
         }
       ]
     },
