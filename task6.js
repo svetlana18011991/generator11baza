@@ -354,41 +354,17 @@ window.database.task6 = {
           ]
         },
         {
-          "text": "<p style=\"margin:8px 0;line-height:1.58\">В таблице представлены сведения о пиццах в интернет-магазине.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер пиццы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Состав</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Тип</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ветчина, сыр</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Мясная</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">330</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Сыр, помидоры</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вегетарианская</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">310</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Сыр</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вегетарианская</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">270</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Курица, грибы, помидоры</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Мясная</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">370</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Говядина, салями, грибы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Мясная</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">390</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Шпинат, грибы, сыр, оливки</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вегетарианская</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">360</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Виталию нужно купить три разные пиццы так, чтобы среди них была хотя бы одна с грибами, хотя бы одна вегетарианская и хотя бы одна мясная. Какие пиццы должен выбрать Виталий, если он рассчитывает потратить на всё не более 990 рублей? В ответе укажите какой-нибудь один набор номеров пицц без пробелов, запятых и других дополнительных символов.</p>",
-          "answer": "136",
+          "text": "<p style=\"margin:8px 0;line-height:1.58\">В таблице представлены сведения о пиццах в интернет-магазине.</p><table class=\"ege-source-table\" style=\"width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:0.91em;line-height:1.35;table-layout:auto\"><tr><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Номер пиццы</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Состав</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Тип</th><th style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;background:#e7f1fb;font-weight:650;\">Стоимость (руб.)</th></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">1</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Ветчина, сыр</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Мясная</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">330</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">2</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Сыр, помидоры</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вегетарианская</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">310</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">3</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Сыр</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вегетарианская</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">270</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">4</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Курица, грибы, помидоры</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Мясная</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">370</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">5</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Говядина, салями, грибы</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Мясная</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">390</td></tr><tr><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">6</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Шпинат, грибы, сыр, оливки</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">Вегетарианская</td><td style=\"border:1px solid #b9c7da;padding:6px 8px;vertical-align:middle;\">360</td></tr></table><p style=\"margin:8px 0;line-height:1.58\">Виталию нужно купить три разные пиццы так, чтобы среди них была хотя бы одна с грибами, хотя бы одна вегетарианская и хотя бы одна мясная. Какие пиццы должен выбрать Виталий, если он рассчитывает потратить на всё не более 950 рублей? В ответе укажите какой-нибудь один набор номеров пицц без пробелов, запятых и других дополнительных символов.</p>",
+          "answer": "234",
           "source": "Авторский числовой аналог 6.8; пиццы: три вида и минимум одного вида с грибами",
           "authored": true,
           "accepts": [
-            "134",
-            "135",
-            "136",
-            "143",
-            "153",
-            "163",
             "234",
-            "235",
             "243",
-            "253",
-            "314",
-            "315",
-            "316",
             "324",
-            "325",
-            "341",
             "342",
-            "351",
-            "352",
-            "361",
-            "413",
             "423",
-            "431",
-            "432",
-            "513",
-            "523",
-            "531",
-            "532",
-            "613",
-            "631"
+            "432"
           ]
         }
       ]
