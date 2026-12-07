@@ -1,8 +1,11 @@
 {
-  "active": "00a67ccf6340",
+  "active": "187c7897e35a",
   "legacy": "00a67ccf6340",
   "legacy_until": 0,
   "versions": {
-    "00a67ccf6340": {}
+    "00a67ccf6340": {
+      "retired": 1796606194
+    },
+    "187c7897e35a": {}
   }
 }
