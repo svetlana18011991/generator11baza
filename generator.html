@@ -24,7 +24,7 @@ if(window.__EGE_RELEASE.archive){if(!location.hash.startsWith('#student='))locat
         });
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet"><script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true, macros: { tg: '\\operatorname{tg}', ctg: '\\operatorname{ctg}', arctg: '\\operatorname{arctg}', arcctg: '\\operatorname{arcctg}' } } };</script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="mathjax-tex-mml-svg.js"></script>
     
     <script>window.database = {};</script>
     <script src="tower_template.js?v=20260807-1"></script>
@@ -3632,7 +3632,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
     <base href="${new URL('./',window.location.href).href}">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
     <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],processEscapes:true,macros:{tg:'\\\\operatorname{tg}',ctg:'\\\\operatorname{ctg}',arctg:'\\\\operatorname{arctg}',arcctg:'\\\\operatorname{arcctg}'}}};${window.SCRIPT_END}
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">${window.SCRIPT_END}
+    <script src="mathjax-tex-mml-svg.js">${window.SCRIPT_END}
     <style>
         body{font-family:sans-serif;margin:0;padding:0;background:#f4f7f6;color:#333;}
         .theme-wrapper{min-height:100vh;padding:40px 20px;}
@@ -4078,7 +4078,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
     <base href="${generatorAssetsBase}">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
     <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],processEscapes:true,macros:{tg:'\\\\operatorname{tg}',ctg:'\\\\operatorname{ctg}',arctg:'\\\\operatorname{arctg}',arcctg:'\\\\operatorname{arcctg}'}}};${window.SCRIPT_END}
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">${window.SCRIPT_END}
+    <script src="mathjax-tex-mml-svg.js">${window.SCRIPT_END}
     <style>
         :root { --blue:#003399; --orange:#38bdf8; --line:#d8e5f3; --soft:#f4f8ff; }
         * { box-sizing: border-box; }
@@ -4440,7 +4440,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
 
     function downloadAnswers() {
         if (!currentAnswersHTML) return;
-        let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ответы</title><base href="${new URL('./',window.location.href).href}"><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],processEscapes:true,macros:{tg:'\\\\operatorname{tg}',ctg:'\\\\operatorname{ctg}',arctg:'\\\\operatorname{arctg}',arcctg:'\\\\operatorname{arcctg}'}}};${window.SCRIPT_END}<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">${window.SCRIPT_END}</head><body style="padding:40px;font-family:sans-serif;"><h2>Ключи</h2>${currentAnswersHTML}</body></html>`;
+        let html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ответы</title><base href="${new URL('./',window.location.href).href}"><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],processEscapes:true,macros:{tg:'\\\\operatorname{tg}',ctg:'\\\\operatorname{ctg}',arctg:'\\\\operatorname{arctg}',arcctg:'\\\\operatorname{arcctg}'}}};${window.SCRIPT_END}<script src="mathjax-tex-mml-svg.js">${window.SCRIPT_END}</head><body style="padding:40px;font-family:sans-serif;"><h2>Ключи</h2>${currentAnswersHTML}</body></html>`;
         return window.egeDownloadReadyPrintPdf(html, 'ЕГЭ_база_ответы.pdf');
     }
 
