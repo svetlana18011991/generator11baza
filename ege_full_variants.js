@@ -502,14 +502,7 @@
             })();<\/script></body></html>`;
     }
 
-    function printDownload(html, filename) {
-        const file = new Blob([html], {type:'text/html;charset=utf-8'});
-        const url = URL.createObjectURL(file);
-        const a = document.createElement('a');
-        a.href = url; a.download = filename;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-    }
+    function printDownload(html, filename) { return window.egeDownloadReadyPrintPdf(html, filename.replace(/\.html$/i,'.pdf')); }
 
     const originalSelectiveDownloadPrintPDF = window.downloadPrintPDF;
 
