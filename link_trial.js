@@ -238,6 +238,10 @@
 
     window.egeShowStudentLink = async function () {
         const box = el('ege-link-share-box');
+        const field = el('ege-link-share-url');
+        field.hidden = true;
+        field.value = '';
+        el('ege-link-open').removeAttribute('href');
         if (box) box.style.display = 'block';
         try {
             if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
@@ -275,17 +279,32 @@
     window.egeCopyStudentLink = async function () {
         const field = el('ege-link-share-url');
         if (!field || !field.value) { showStatus('Сначала создайте ссылку.', true); return; }
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
+        const copied = 'Ссылка скопирована. Теперь её можно отправить ученику.';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
                 await navigator.clipboard.writeText(field.value);
-            } else {
-                field.focus();field.select();
-                if (!document.execCommand('copy')) throw new Error('Браузер не разрешил копирование');
+                showStatus(copied, false);
+                return;
+            } catch (error) {
+                // Некоторые браузеры разрешают копирование только через выделение.
             }
-            showStatus('Ссылка скопирована. Теперь её можно отправить ученику.', false);
+        }
+        const previousFocus = document.activeElement;
+        const helper = document.createElement('textarea');
+        helper.value = field.value;
+        helper.readOnly = true;
+        helper.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+        document.body.appendChild(helper);
+        try {
+            helper.focus();
+            helper.select();
+            if (!document.execCommand('copy')) throw new Error('copy');
+            showStatus(copied, false);
         } catch (error) {
-            field.focus();field.select();
-            showStatus('Выделите ссылку в поле и скопируйте вручную.', true);
+            showStatus('Откройте меню ссылки «Проверить в новой вкладке» и выберите «Копировать адрес ссылки».', true);
+        } finally {
+            helper.remove();
+            if (previousFocus && previousFocus.focus) previousFocus.focus();
         }
     };
 
