@@ -1,7 +1,7 @@
 (function () {
   const archive = /\/student\/([a-f0-9]{12})\/[^/]*$/.exec(location.pathname);
   window.__EGE_RELEASE = {
-    id: archive ? archive[1] : '07ed49cd7586',
+    id: archive ? archive[1] : '223cf97827eb',
     archive: Boolean(archive),
     root: new URL(archive ? '../../' : './', location.href).href
   };
