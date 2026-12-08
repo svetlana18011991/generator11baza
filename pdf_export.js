@@ -93,15 +93,70 @@
       if (content.scrollHeight > content.clientHeight + 3 && content.children.length > 1) {
         clone.remove(); newPage(false); content.appendChild(clone);
       }
-      if (content.scrollHeight > content.clientHeight + 5) {
+      if (content.scrollHeight > content.clientHeight + 5 && !doc.body.dataset.freePdf) {
         throw new Error('Задание не помещается на одну страницу PDF. Уменьшите количество заданий или выберите другой формат.');
       }
     }
     const sheets = [...holder.querySelectorAll('.ege-direct-pdf-sheet')];
+    if (doc.body.dataset.freePdf && holder.querySelector('.task') && (sheets.length > 4 || sheets.some(sheet => sheet.firstElementChild.scrollHeight > sheet.firstElementChild.clientHeight + 3))) {
+      const areas = sheets.slice(0,4).map(sheet => sheet.firstElementChild);
+      const items = sheets.flatMap(sheet => Array.from(sheet.firstElementChild.children));
+      if (items[0] === header && items[1]) {items[1].prepend(header); items.shift();}
+      balancePrintAreas(items,areas);
+      sheets.splice(4).forEach(sheet => sheet.remove());
+      for (const area of areas) area.classList.add('ege-free-fit-area');
+    }
     if (!sheets.length) throw new Error('Пустой документ');
     if (footer) footer.remove();
     return sheets;
   }
+  // Partition consecutive tasks by measured height. Each new column starts
+  // with a complete task, and the tallest column is as short as possible.
+  function balancePrintAreas(items, areas) {
+    const heights = items.map(el => {
+      const style = el.ownerDocument.defaultView.getComputedStyle(el);
+      return el.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+    });
+    let low = Math.max(...heights), high = heights.reduce((a,b) => a+b, 0);
+    function groups(limit) {
+      const result = [[]];
+      let used = 0;
+      items.forEach((item,i) => {
+        if (used && used + heights[i] > limit) { result.push([]); used = 0; }
+        result[result.length-1].push(item);
+        used += heights[i];
+      });
+      return result;
+    }
+    for (let i=0; i<24; i++) {
+      const mid = (low+high)/2;
+      if (groups(mid).length > areas.length) low = mid;
+      else high = mid;
+    }
+    areas.forEach(area => area.replaceChildren());
+    groups(high).forEach((group,i) => areas[i].append(...group));
+  }
+
+  function fitCompactVariants(doc) {
+    for (const first of doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]')) {
+      if (!first.isConnected || first.dataset.fitted) continue;
+      const pages = Array.from(doc.querySelectorAll('.ege-exam-page[data-variant="'+first.dataset.variant+'"]'));
+      // Three landscape task sheets leave the fourth sheet for the answer key.
+      const keep = pages.slice(0,3);
+      const areas = keep.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content')));
+      const items = pages.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content > *')));
+      // Keep the variant heading attached to task 1.
+      const heading = items[0];
+      if (heading?.matches('.ege-exam-variant-banner') && items[1]) {
+        items[1].prepend(heading);
+        items.shift();
+      }
+      balancePrintAreas(items,areas);
+      keep.forEach(page => {page.dataset.fitted='true';});
+      pages.slice(3).forEach(page => page.remove());
+    }
+  }
+
   function statusView() {
     const div = document.createElement('div');
     div.setAttribute('role','status');
@@ -182,6 +237,7 @@
         mathImages.push(img);
       }
       await waitAssets(doc);
+      fitCompactVariants(doc);
       let pages = [...doc.querySelectorAll('.ege-exam-page')];
       let landscape = pages.length > 0;
       const fullExam = landscape;
@@ -212,7 +268,7 @@
       // CSS zoom changes layout dimensions as well as painting; unlike a transform
       // it lets us verify that nothing remains outside the printable area.
       for (const page of pages) {
-        for (const area of page.querySelectorAll('.ege-exam-column,.ege-selective-sheet-content')) {
+        for (const area of page.querySelectorAll('.ege-exam-column,.ege-selective-sheet-content,.ege-free-fit-area')) {
           if (area.scrollHeight <= area.clientHeight + 5 && area.scrollWidth <= area.clientWidth + 5) continue;
           const win = doc.defaultView;
           const style = win.getComputedStyle(area);
@@ -226,6 +282,26 @@
             inner.style.display = 'flow-root';
             while (area.firstChild) inner.appendChild(area.firstChild);
             area.appendChild(inner);
+          }
+          if (page.dataset.fitted || area.classList.contains('ege-free-fit-area')) {
+            // Reflow at the wider logical width before scaling the finished block.
+            // A transform scales glyphs and their spacing together during capture.
+            inner.style.transformOrigin = 'top left';
+            function place(scale) {
+              inner.style.width = (availableW/scale) + 'px';
+              inner.style.transform = 'scale('+scale+')';
+              return inner.scrollWidth*scale <= availableW+1 &&
+                Math.max(inner.offsetHeight,inner.scrollHeight)*scale <= availableH-2;
+            }
+            let low=1, high=1;
+            while (!place(low)) low/=2;
+            for (let i=0; i<10; i++) {
+              const mid=(high+low)/2;
+              if (place(mid)) low=mid;
+              else high=mid;
+            }
+            place(low);
+            continue;
           }
           inner.style.setProperty('width', availableW + 'px', 'important');
           inner.style.setProperty('max-width', 'none', 'important');
