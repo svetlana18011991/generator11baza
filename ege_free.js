@@ -36,7 +36,7 @@
             const row=document.createElement('div');row.className='task-row-free';
             const num=document.createElement('div');num.className='task-number';num.textContent=group.number+'.';
             const content=document.createElement('div');content.className='task-content';
-            const text=document.createElement('div');text.className='task-text';text.innerHTML=mathHTML(task[0]);content.append(text);
+            const text=document.createElement('div');text.className='task-text';text.innerHTML=mathHTML(task[0]);window.prepareTaskTables?.(text);content.append(text);
             let diagram=null; if(task[2]>=0){diagram=document.createElement('div');diagram.className='task-diagram';diagram.innerHTML=bank.diagrams[task[2]];}
             if(group.part===1){
                 const entry=document.createElement('div');entry.className='answer-entry';
@@ -150,3 +150,4 @@
     checkButton.addEventListener('click',check);el('printKeys').addEventListener('click',printKeys);for(const b of printButtons)b.addEventListener('click',printVariant);
     if(!validBank()){generateButton.disabled=true;showError('Бесплатный банк не загрузился. Обновите страницу.');}
 })();
+
