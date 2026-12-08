@@ -1101,7 +1101,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
 .random-variant-panel-title{color:#80d9ff!important}
 .base-bank-readiness{background:#06192c96;border:1px solid #3e86c25f;border-radius:9px;margin:12px 0;padding:11px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;color:#a8c6dc;font-size:.9em;line-height:1.4}
 .base-bank-readiness b{color:#91dcff}
-.base-bank-readiness.complete{border-color:#3ba9bb9e;background:#092f3b}
+.base-bank-readiness[hidden]{display:none}
 .base-task-proto-count{font-weight:400;color:#9cb9d1;margin-left:6px;font-size:.8em}
 .base-task-state{display:inline-flex;font-size:.7em;font-weight:600;margin-left:10px;padding:4px 8px;vertical-align:middle;color:#a4bed6;border:1px solid #466788;border-radius:100px;background:#0d2a42}
 .base-task-state.ready{color:#8ae2e6;border-color:#399aa4;background:#0b3a46}
@@ -1858,9 +1858,8 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
         const note = document.getElementById('base-bank-readiness');
         const btn = document.querySelector('.ege-fast-btn');
         if (note) {
-            note.innerHTML = '<b>Подключено номеров: ' + ready.length + ' / 21</b>' +
-                (missing.length ? '<span>Ожидают загрузки: ' + missing.join(', ') + '.</span>' : '<span>Банк готов к генерации полных вариантов.</span>');
-            note.classList.toggle('complete', missing.length === 0);
+            note.textContent = missing.length ? 'Загружаются задания: ' + missing.join(', ') : '';
+            note.hidden = missing.length === 0;
         }
         if (btn) {
             btn.disabled = missing.length !== 0;
@@ -1888,7 +1887,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
             let listHTML = buildPrototypeListHTML(tid, data, 'main');
             const isReady = data.prototypes.some(p => p && Array.isArray(p.tasks) && p.tasks.length > 0);
             const disabledAttr = isReady ? '' : 'disabled';
-            const readinessText = isReady ? `<span class="base-task-state ready">● Подключено</span>` : `<span class="base-task-state">○ Ожидает подключения task${taskNumber}.js</span>`;
+            const readinessText = isReady ? `` : `<span class="base-task-state">○ Ожидает подключения task${taskNumber}.js</span>`;
 
             container.innerHTML += `
             <div class="task-row">
@@ -4854,7 +4853,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
 
 
 
-<script src="ege_full_variants.js?v=20261106-reset-v1"></script>
+<script src="ege_full_variants.js?v=20261208-layout"></script>
 <script src="link_trial.js"></script>
 </body>
 </html>
