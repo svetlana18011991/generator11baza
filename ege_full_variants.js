@@ -208,6 +208,11 @@
                     generateVariant({useRandomPicks:true});
                     window.egeVariantBatch[0] = captureEntry();
                     finish();
+                    const batch=window.egeVariantBatch;
+                    if (batch.length===1) setTimeout(() => {
+                        if (window.egeVariantBatch===batch && window.egeGenerationMode==='full')
+                            window.egePreparePrintPdf?.(buildPrintDocument(getPrintEntries(),false));
+                    },0);
                     showBatchSwitcher();
                     document.getElementById('btn-group')?.scrollIntoView({behavior:'smooth', block:'start'});
                 }
@@ -451,7 +456,7 @@
             ${pages}<script>(async function(){try{if(window.MathJax&&MathJax.startup)await MathJax.startup.promise;
                 await Promise.all([...document.images].map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;setTimeout(resolve,3500);})));}
                 catch(e){console.error(e);} (${paginatePrintPages.toString()})();
-                setTimeout(function(){window.print();},400);
+                window.print();
             })();<\/script></body></html>`;
     }
 
@@ -477,6 +482,8 @@
         const onKey = ev => {if (ev.key === 'Escape') close();};
         document.addEventListener('keydown', onKey);
         overlay.addEventListener('click', ev => {if (ev.target === overlay || ev.target.closest('[data-ege-cancel]')) close();});
+        if (!selective && window.egeVariantBatch.length>1)
+            window.egePreparePrintPdf?.(buildPrintDocument(getPrintEntries(),false));
         overlay.querySelectorAll('[data-ege-print]').forEach(button => {
             button.addEventListener('click', () => {
                 const mode = button.dataset.egePrint;

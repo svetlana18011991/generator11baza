@@ -164,14 +164,57 @@
     div.textContent = 'Готовлю PDF…'; document.body.appendChild(div);
     return div;
   }
-  let exporting = false;
-  window.egeDownloadReadyPrintPdf = async function (html, filename) {
-    if (exporting) return false;
-    exporting = true;
-    const indicator = statusView();
+  let cached = null;
+  let downloading = false;
+  function getJob(html) {
+    if (cached?.html === html) return cached;
+    if (cached) cached.controller.abort();
+    const job = {html, controller:new AbortController(), indicator:null};
+    cached = job;
+    job.promise = renderPdf(html,job).catch(error => {
+      if (cached === job) cached=null;
+      throw error;
+    });
+    return job;
+  }
+
+  window.egePreparePrintPdf = function(html) {
+    if (!downloading) getJob(html).promise.catch(() => {});
+  };
+
+  window.egeDownloadReadyPrintPdf = async function(html,filename) {
+    if (downloading) return false;
+    downloading=true;
+    const job=getJob(html);
+    job.indicator=statusView();
+    try {
+      const blob=await job.promise;
+      const link=document.createElement('a');
+      const url=URL.createObjectURL(blob);
+      link.href=url;
+      link.download=filename.replace(/\.html?$/i,'.pdf');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      return true;
+    } catch (error) {
+      console.error('Прямой экспорт PDF',error);
+      alert('Не удалось создать PDF: '+(error.message || error));
+      return false;
+    } finally {
+      job.indicator.remove();
+      job.indicator=null;
+      downloading=false;
+    }
+  };
+
+  async function renderPdf(html,job) {
+    const signal=job.controller.signal;
     let frame = null;
     try {
       await Promise.all(CDNS.map(([key, url]) => ensureLibrary(key, url)));
+      signal.throwIfAborted();
       if (!window.jspdf || !window.jspdf.jsPDF || !window.html2canvas)
         throw new Error('Библиотеки PDF не загрузились');
       // Override the generated document's automatic browser printing before its scripts run.
@@ -199,7 +242,8 @@
       if (/window\.print\s*\(/.test(html)) {
         const deadline = Date.now() + 45000;
         while (frame.contentWindow && !frame.contentWindow.__egePDFReady && Date.now() < deadline) {
-          await pause(200);
+          signal.throwIfAborted();
+          await pause(30);
         }
         if (!frame.contentWindow || !frame.contentWindow.__egePDFReady)
           throw new Error('Не завершена компоновка печатного варианта. PDF не сохранён, чтобы не потерять задания.');
@@ -333,7 +377,8 @@
       const started = performance.now();
       for (let n = 0; n < pages.length; n++) {
         slots[n].parentNode.insertBefore(pages[n], slots[n]);
-        indicator.textContent = 'Готовлю PDF: страница ' + (n + 1) + ' из ' + pages.length;
+        signal.throwIfAborted();
+        if (job.indicator) job.indicator.textContent = 'Готовлю PDF: страница ' + (n + 1) + ' из ' + pages.length;
         if (n) pdf.addPage('a4', landscape?'landscape':'portrait');
         const canvas = await window.html2canvas(pages[n], {
           backgroundColor:'#ffffff', scale:2.4, useCORS:true, allowTaint:false,
@@ -342,8 +387,10 @@
         // Each canvas is one paper page, not a long raster split across page boundaries.
         const x = fullExam ? 10 : 0, y = fullExam ? 9 : 0;
         const w = fullExam ? 277 : paperW, h = fullExam ? 181 : paperH;
-        const jpeg = await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Не удалось закодировать страницу PDF')),'image/jpeg',0.93));
-        pdf.addImage(new Uint8Array(await jpeg.arrayBuffer()), 'JPEG', x, y, w, h, undefined, 'FAST');
+        // Encode now. Background iframe canvases can otherwise wait for an
+        // idle JPEG encoding slot for each sheet, even after painting finishes.
+        const jpeg = canvas.toDataURL('image/jpeg',0.93);
+        pdf.addImage(jpeg, 'JPEG', x, y, w, h, undefined, 'FAST');
         const bounds = pages[n].getBoundingClientRect();
         for (const link of pages[n].querySelectorAll('a[href]')) {
           if (!/^https?:\/\//i.test(link.href)) continue;
@@ -356,16 +403,9 @@
         await pause(0);
       }
       console.info('[ЕГЭ PDF] Отрисовка '+pages.length+' стр.: '+Math.round(performance.now()-started)+' мс');
-      pdf.save(filename.replace(/\.html?$/i, '.pdf'));
-      return true;
-    } catch (error) {
-      console.error('Прямой экспорт PDF', error);
-      alert('Не удалось создать PDF без служебных надписей: ' + (error.message || error));
-      return false;
+      return pdf.output('blob');
     } finally {
       if (frame) frame.remove();
-      indicator.remove();
-      exporting = false;
     }
-  };
+  }
 })();

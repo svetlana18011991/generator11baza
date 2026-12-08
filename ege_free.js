@@ -192,7 +192,9 @@
             selected=bank.groups.map(group=>{const n=group.tasks.length,prev=last.get(group.number);let i=n>1&&Number.isInteger(prev)?(prev+1+Math.floor(Math.random()*(n-1)))%n:Math.floor(Math.random()*n);last.set(group.number,i);return {group,task:group.tasks[i]};});
             el('variantTitle').textContent='Вариант';clearTypeset(tasksEl);drawTasks(selected);paper.hidden=false;interactiveBtn.hidden=false;el('topPrint').hidden=false;
             generateButton.textContent='Сгенерировать новый вариант';el('variantStatus').textContent='Готово: '+selected.length+' заданий.';for(const b of keyButtons)b.hidden=false;checkButton.textContent=selected.some(x=>x.group.part===1)?'Проверить ответы':'Результаты и ручная проверка';
-            await typeset(tasksEl);paper.scrollIntoView({behavior:'smooth',block:'start'});
+            await typeset(tasksEl);
+            window.egePreparePrintPdf?.(printableHTML(false));
+            paper.scrollIntoView({behavior:'smooth',block:'start'});
         }catch(e){console.error(e);selected=[];paper.hidden=true;for(const b of keyButtons)b.hidden=true;interactiveBtn.hidden=true;el('topPrint').hidden=true;showError('Не удалось сформировать вариант. Попробуйте ещё раз.');}
         finally{generating=false;generateButton.disabled=anotherButton.disabled=false;for(const b of answerButtons)b.disabled=false;}
     }
