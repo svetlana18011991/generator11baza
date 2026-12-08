@@ -309,52 +309,6 @@
             page.after(clone);
             return clone;
         }
-        function rebalanceDrafts(page) {
-            const columns = [...page.querySelectorAll('.ege-exam-column')];
-            if (columns.length === 2) {
-                const leftContent = columns[0].querySelector('.ege-exam-column-content');
-                const rightContent = columns[1].querySelector('.ege-exam-column-content');
-                if (leftContent && rightContent) {
-                    const leftUnits = [...leftContent.children].filter(node => !node.classList.contains('ege-exam-variant-banner'));
-                    if (!rightContent.children.length && leftUnits.length > 1) {
-                        while (leftContent.scrollHeight > columns[0].clientHeight * 0.62 && leftUnits.length > 1) {
-                            const move = leftContent.lastElementChild;
-                            if (!move || move.classList.contains('ege-exam-variant-banner')) break;
-                            rightContent.prepend(move);
-                            leftUnits.pop();
-                            if (rightContent.scrollHeight > columns[1].clientHeight) {
-                                leftContent.appendChild(move);
-                                break;
-                            }
-                            if (leftContent.scrollHeight <= rightContent.scrollHeight + 35) break;
-                        }
-                    }
-                }
-            }
-            page.querySelectorAll('.ege-exam-column').forEach(column => {
-                const content = column.querySelector('.ege-exam-column-content');
-                if (!content) return;
-                const grids = [...content.querySelectorAll('.ege-exam-grid-answer')];
-                if (!grids.length) return;
-                grids.forEach(grid => { grid.style.height = ''; });
-                let free = column.clientHeight - content.scrollHeight;
-                if (free > 6) {
-                    const share = Math.floor(free / grids.length);
-                    grids.forEach((grid, idx) => {
-                        const base = grid.getBoundingClientRect().height;
-                        const extra = share + (idx === grids.length - 1 ? free - share * grids.length : 0);
-                        grid.style.height = Math.max(base + extra, base) + 'px';
-                    });
-                }
-                const overflow = content.scrollHeight - column.clientHeight;
-                if (overflow > 0) {
-                    const last = grids[grids.length - 1];
-                    const h = last.getBoundingClientRect().height;
-                    last.style.height = Math.max(42, h - overflow - 2) + 'px';
-                }
-            });
-        }
-
         const allRoots = [...document.querySelectorAll('.ege-flow-page')];
         allRoots.forEach(root => {
             const first = root.querySelector('.ege-exam-column-content');
@@ -390,7 +344,6 @@
             });
             pages.forEach(p => {
                 p.classList.remove('ege-flow-page');
-                rebalanceDrafts(p);
             });
         });
 
@@ -445,15 +398,15 @@
             .ege-exam-page:last-child{break-after:auto;page-break-after:auto;}
             .ege-exam-header{height:9mm;flex:0 0 9mm;display:flex;justify-content:space-between;align-items:center;border-bottom:.45pt solid #8e9ba6;margin:0 0 3mm;font-size:10.1pt;letter-spacing:.08pt;color:#263640;}
             .ege-exam-header span{font-size:8.3pt;letter-spacing:.7pt;text-transform:uppercase;color:#707e8a;}
-            .ege-exam-variant-banner{display:block;break-after:avoid;page-break-after:avoid;text-align:left;font-size:15.4pt;font-weight:700;letter-spacing:.1pt;color:#152d3d;line-height:1.25;margin:0 0 5mm;padding:0 0 2.1mm;border-bottom:.5pt solid #d4dce2;}
-            .ege-exam-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:9mm;flex:1 1 auto;min-height:0;align-items:stretch;}
+            .ege-exam-variant-banner{display:block;break-after:avoid;page-break-after:avoid;text-align:left;font-size:15.4pt;font-weight:700;letter-spacing:.1pt;color:#152d3d;line-height:1.25;margin:0 0 2.5mm;padding:0 0 1.5mm;border-bottom:.5pt solid #d4dce2;}
+            .ege-exam-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:9mm;flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;}
             .ege-exam-column{height:100%;min-height:0;min-width:0;overflow:hidden;}
             .ege-exam-column-content{display:flow-root;min-width:0;}
             .ege-exam-footer{position:absolute;left:0;right:0;bottom:2mm;height:7mm;min-height:7mm;border-top:.4pt solid #d8dee4;display:flex;align-items:center;justify-content:space-between;font-size:8.7pt;color:#334657;gap:3mm;background:white;}
             .ege-exam-brand{white-space:nowrap;}
             .ege-exam-footer a{color:#1f4b66;text-decoration:underline;text-decoration-color:#9aafbd;text-underline-offset:1pt;pointer-events:auto;}
             .ege-exam-teacher{flex:1 1 auto;text-align:center;overflow-wrap:anywhere;}
-            .ege-exam-unit{break-inside:avoid;page-break-inside:avoid;display:flow-root;margin-bottom:2.7mm;}
+            .ege-exam-unit{break-inside:avoid;page-break-inside:avoid;display:flow-root;margin-bottom:1.8mm;}
             .ege-exam-task{font:var(--ege-task-font,10.6pt)/1.24 "Times New Roman",Times,serif;max-width:100%;overflow-wrap:break-word;}
             .ege-exam-task .task-print-flex{display:flex;align-items:flex-start;gap:2mm;min-width:0;}
             .ege-exam-task .task-print-num{font-size:11pt;font-weight:700;flex:0 0 7mm;width:7mm;white-space:nowrap;}
@@ -464,7 +417,7 @@
             .ege-exam-task .task-print-answer{font-size:8.6pt;margin:.8mm 0 0!important;color:#444!important;}
             .ege-exam-task .task-print-img{flex:0 0 28%;width:28%;max-width:40mm;min-width:0;display:block;overflow:visible;}
             .ege-exam-task .task-print-img img,.ege-exam-task .task-print-img svg{display:block;width:100%;height:auto;max-width:100%;max-height:var(--ege-img-height,32mm);object-fit:contain;overflow:visible;}
-            .ege-exam-task .task-print-text img,.ege-exam-task .task-print-text svg{display:block;max-width:100%!important;max-height:var(--ege-img-height,32mm)!important;width:auto!important;height:auto!important;object-fit:contain;margin:.8mm auto;overflow:visible;}
+            .ege-exam-task .task-print-text img,.ege-exam-task .task-print-text svg:not(mjx-container svg){display:block;max-width:100%!important;max-height:var(--ege-img-height,32mm)!important;width:auto!important;height:auto!important;object-fit:contain;margin:.8mm auto;overflow:visible;}
             .ege-exam-task img,.ege-exam-task svg{max-width:100%;}
             .ege-exam-task .sticker-print{position:static!important;transform:none!important;flex:0 0 18mm!important;width:18mm!important;max-width:18mm!important;min-width:0!important;margin:0!important;}
             .ege-exam-task .sticker-print img{width:100%;max-height:17mm;object-fit:contain;}
@@ -476,7 +429,7 @@
             .ege-exam-grid{position:relative;display:block;box-sizing:border-box;min-width:0;overflow:hidden;border:1px solid #9bc2df;border-radius:2px;margin:2.2mm 0 0 7mm;background:white;}
             .ege-exam-grid > svg.ege-grid-art{position:absolute;inset:0;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;overflow:hidden!important;}
             
-            .ege-exam-grid-answer{height:17.8mm;}
+            .ege-exam-grid-answer{height:15.2mm;}
             .ege-keys-content{flex:1 1 auto;min-height:0;padding:3mm 10mm 0;overflow:hidden;}
             .ege-keys-content h1{text-align:center;font-size:14pt;margin:0 0 2mm;}
             .ege-keys-content p{text-align:center;font-size:10pt;margin:0 0 3mm;}
