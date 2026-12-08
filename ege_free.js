@@ -77,6 +77,48 @@
         const missed=statuses.filter(x=>x.status==='wrong'||x.status==='empty');if(missed.length){const h=document.createElement('h3');h.textContent='Рекомендуем повторить';h.style.marginTop='16px';results.append(h);const ul=document.createElement('ul');ul.className='diag-topics';for(const {n,status} of missed){const li=document.createElement('li');li.textContent='№ '+n+' — '+topics[n]+(status==='empty'?' (нет ответа)':' (ошибка)');ul.append(li);}results.append(ul);}else if(total){const p=document.createElement('p');p.textContent='Все проверяемые задания решены верно!';results.append(p);}
         if(lists.manual.length){const note=document.createElement('p');note.textContent='Вторая часть проверяется по полному решению. Автоматическая оценка не выставляется.';results.append(note);}results.hidden=false;results.scrollIntoView({behavior:'smooth',block:'nearest'});}
     // Build a static, printable copy of the current variant. Never export the interactive controls.
+    function preparePrintFigures(node){
+        for(const svg of node.querySelectorAll('svg')){
+            const box=svg.viewBox.baseVal;
+            const width=box.width || parseFloat(svg.getAttribute('width'));
+            const height=box.height || parseFloat(svg.getAttribute('height'));
+            if(!(width>0 && height>0))continue;
+            // Give the standalone image its own viewport. Percentage widths and
+            // page margins inside the serialized SVG can clip html2canvas output.
+            const copy=svg.cloneNode(true);
+            for(const prop of ['width','height','max-width','max-height','margin','display'])copy.style.removeProperty(prop);
+            copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
+            copy.setAttribute('width',width);copy.setAttribute('height',height);
+            if(!copy.hasAttribute('viewBox'))copy.setAttribute('viewBox','0 0 '+width+' '+height);
+            const img=document.createElement('img');
+            img.className='free-print-figure';
+            img.alt=svg.getAttribute('aria-label')||'';
+            img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+            const sideDiagram=svg.closest('.task-diagram');
+            const scale=Math.min(1,(sideDiagram?166:450)/width,(sideDiagram?145:235)/height);
+            img.style.cssText='display:block;margin:4px auto;width:'+width*scale+'px!important;max-width:100%!important;height:auto!important;max-height:none!important';
+            svg.replaceWith(img);
+        }
+    }
+    function appendPrintTask(blocks,node){
+        const text=node.querySelector('.task-text');
+        const body=text?.querySelector(':scope > .statement:only-child')||text;
+        // Allow a break between the illustration and the matching exercise.
+        // Keep the introduction with its figure and the question with its table.
+        const figure=body && Array.from(body.children).find(child=>
+            child.matches('.free-print-figure')||child.querySelector('.free-print-figure'));
+        const next=figure?.nextElementSibling;
+        if(!next || !next.nextElementSibling || node.querySelector('.task-diagram')){
+            blocks.push(node.outerHTML);return;
+        }
+        const continuation=node.cloneNode(true);
+        const copy=continuation.querySelector('.task-text');
+        const copyBody=body===text?copy:copy.querySelector(':scope > .statement');
+        copyBody.replaceChildren();
+        while(figure.nextSibling)copyBody.append(figure.nextSibling);
+        continuation.querySelector('.task-number').textContent='';
+        blocks.push(node.outerHTML,continuation.outerHTML);
+    }
     function printableHTML(keys){
         const blocks=[];
         const root=keys?answersList:tasksEl;
@@ -107,7 +149,8 @@
             });
             node.querySelectorAll('.free-draft,.manual-answer,.answer-entry,.print-answer,button,input,textarea').forEach(x=>x.remove());
             if(!node.matches('h3'))node.classList.add('task-print-block');
-            blocks.push(node.outerHTML);
+            preparePrintFigures(node);
+            appendPrintTask(blocks,node);
         }
         const styles=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
         const qr=styles.match(/data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+/);
@@ -118,6 +161,13 @@
             main.print-page{margin:0;max-width:none}.print-header{text-align:center;font-size:15pt;font-weight:600;border-bottom:1px solid #aaa;padding-bottom:3mm;margin-bottom:3mm}
             .answer-row{display:flex;gap:3mm;align-items:baseline;padding:2mm 0;border-bottom:1px solid #ddd;font:11pt/1.35 Arial,sans-serif;color:#111}.answer-num{min-width:7mm;color:#111}.answer-value{color:#111;min-width:0}
             .task-print-block{break-inside:avoid}.task-text mjx-container,.answer-value mjx-container{overflow:visible!important}.task-text mjx-container svg,.answer-value mjx-container svg{max-width:none}
+            @media print{
+                body[data-free-pdf] .task{margin:0;padding:1.6mm 0}
+                body[data-free-pdf] .task-text{font:11pt/1.28 Arial,sans-serif}
+                body[data-free-pdf] .task-text p{margin:1mm 0!important;line-height:1.28!important}
+                body[data-free-pdf] .task-diagram{padding:0;margin:0}
+                body[data-free-pdf] .task-text td,body[data-free-pdf] .task-text th{padding:1mm 1.5mm!important}
+            }
             </style></head><body data-free-pdf="1"><main class="print-page"><header class="print-header">ЕГЭ. Базовая математика — `+(keys?'ответы к варианту':'вариант')+'</header>'+blocks.join('')+'</main>'+footer+'</body></html>';
     }
     async function exportPdf(keys){
