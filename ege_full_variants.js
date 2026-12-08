@@ -249,6 +249,41 @@
         return currentPrintHTML ? [captureEntry()] : [];
     }
 
+    function preparePrintGraphs(task) {
+        const copy = task.querySelector('.task-copy');
+        if (!copy) return;
+        for (const svg of copy.querySelectorAll('svg[viewBox]')) {
+            if (svg.closest('mjx-container')) continue;
+            const box = svg.viewBox.baseVal;
+            if (!(box.width > 0 && box.height > 0)) continue;
+            // Keep the original viewBox origin, including nonzero bank coordinates.
+            const art = svg.cloneNode(true);
+            art.removeAttribute('style');
+            art.setAttribute('xmlns','http://www.w3.org/2000/svg');
+            art.setAttribute('width',String(box.width));
+            art.setAttribute('height',String(box.height));
+            const image = document.createElement('img');
+            image.className = 'ege-print-graph';
+            image.alt = svg.getAttribute('aria-label') || 'График';
+            image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(art));
+            svg.replaceWith(image);
+        }
+        const headings = [...copy.querySelectorAll('p')];
+        const title = headings.find(p => p.textContent.trim() === 'ГРАФИКИ');
+        const graph = title?.nextElementSibling;
+        const coefficients = graph?.nextElementSibling;
+        if (!graph?.querySelector('.ege-print-graph') || coefficients?.textContent.trim() !== 'УГЛОВЫЕ КОЭФФИЦИЕНТЫ') return;
+        const columns = document.createElement('div');
+        columns.className = 'ege-graph-match';
+        const left = document.createElement('div'), right = document.createElement('div');
+        title.before(columns);
+        const options = [];
+        for (let p = coefficients.nextElementSibling; p && /^[1-4]\)/.test(p.textContent.trim()); p=p.nextElementSibling) options.push(p);
+        columns.append(left,right);
+        left.append(title,graph);
+        right.append(coefficients,...options);
+    }
+
     function buildPrintVariant(entry, index, withFields) {
         const source = document.createElement('div');
         source.innerHTML = entry.printHTML || '';
@@ -285,6 +320,7 @@
         const tasks = taskNodes.map((task, i) => {
             const taskNumber = Number(entry.tasks && entry.tasks[i] &&
                 String(entry.tasks[i].taskTid || '').replace(/\D/g, '')) || i + 1;
+            if (taskNumber === 7) preparePrintGraphs(task);
             const second = false;
             const fields = withFields ? makeGrid(taskNumber, false) : '';
             return {
@@ -424,6 +460,12 @@
             .ege-exam-task .task-print-img img,.ege-exam-task .task-print-img svg{display:block;width:100%;height:auto;max-width:100%;max-height:var(--ege-img-height,32mm);object-fit:contain;overflow:visible;}
             .ege-exam-task .task-print-text img,.ege-exam-task .task-print-text svg:not(mjx-container svg){display:block;max-width:100%!important;max-height:var(--ege-img-height,32mm)!important;width:auto!important;height:auto!important;object-fit:contain;margin:.8mm auto;overflow:visible;}
             .ege-exam-task img,.ege-exam-task svg{max-width:100%;}
+            .ege-compact .task-copy p{margin:0 0 1mm!important;line-height:1.24!important;}
+            .ege-compact .ege-exam-task .task-print-text img.ege-print-graph{max-height:47mm!important;max-width:100%!important;}
+            .ege-graph-match{display:flex;align-items:flex-start;gap:3mm;margin:1.5mm 0;}
+            .ege-graph-match>div:first-child{width:55%;min-width:0;}
+            .ege-graph-match>div:last-child{flex:1;min-width:0;}
+            .ege-graph-match>div:first-child>div{margin:1mm 0!important;overflow:visible!important;}
             .ege-exam-task .sticker-print{position:static!important;transform:none!important;flex:0 0 18mm!important;width:18mm!important;max-width:18mm!important;min-width:0!important;margin:0!important;}
             .ege-exam-task .sticker-print img{width:100%;max-height:17mm;object-fit:contain;}
             .ege-exam-task .sticker-print div{font-size:6.5pt!important;line-height:1.04!important;}
