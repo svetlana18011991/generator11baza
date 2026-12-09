@@ -76,8 +76,163 @@
         return Object.fromEntries(Object.entries(picks || {}).map(([key, pick]) => [key, {...pick}]));
     }
 
+    // Each block distributes whole rounds of tasks plus a distinct remainder.
+    // Prioritise least-used prototypes and tasks, tracking usage across the batch.
+    function selectedBlocks() {
+        const blocks = [];
+        for (const tid of getUniqueTaskIds()) {
+            const count = Number(document.getElementById('count-' + tid)?.value) || 0;
+            if (!count) continue;
+            const choices = [], seen = new Set();
+            getPrototypeData(tid, 'main').prototypes.forEach((proto, protoIndex) => {
+                if (!document.getElementById(getPrototypeCheckboxId(tid, protoIndex, 'main'))?.checked) return;
+                proto.tasks.forEach((task, taskIndex) => {
+                    const identity = JSON.stringify([task.text, task.svg_code || proto.svg_code || '', task.answer]);
+                    if (seen.has(identity)) return;
+                    seen.add(identity);
+                    choices.push({tid, kind:'main', protoIndex, taskIndex, taskKey:String(task.id ?? task.text ?? taskIndex)});
+                });
+            });
+            if (!choices.length) throw Error('Отметьте хотя бы один прототип в задании №' + tid.slice(4) + '.');
+            if (!Number.isSafeInteger(count) || count < 1) throw Error('Укажите целое количество задач.');
+            blocks.push({count, choices, usage:new Map(), protoUsage:new Map()});
+        }
+        if (!blocks.length) throw Error('Сначала выберите задания и их количество.');
+        return blocks;
+    }
+
+    function planSignature(plan) {
+        return JSON.stringify(plan.map(p => [p.tid,p.protoIndex,p.taskIndex].join('/')).sort());
+    }
+
+    function diverseRound(block, length, usage, protoUsage) {
+        const remaining = shuffleArray([...block.choices]);
+        const picks = [];
+        while (picks.length < length) {
+            let best = 0;
+            for (let i=1; i<remaining.length; i++) {
+                const a = remaining[i], b = remaining[best];
+                const taskDiff = (usage.get(a)||0) - (usage.get(b)||0);
+                const protoDiff = (protoUsage.get(a.protoIndex)||0) - (protoUsage.get(b.protoIndex)||0);
+                if (taskDiff < 0 || (!taskDiff && protoDiff < 0)) best = i;
+            }
+            const [pick] = remaining.splice(best,1);
+            picks.push(pick);
+            usage.set(pick,(usage.get(pick)||0)+1);
+            protoUsage.set(pick.protoIndex,(protoUsage.get(pick.protoIndex)||0)+1);
+        }
+        return picks;
+    }
+
+    function randomBlockPlan(block) {
+        const plan = [], usage = new Map(block.usage), protoUsage = new Map(block.protoUsage);
+        while (plan.length < block.count) {
+            plan.push(...diverseRound(block,Math.min(block.count-plan.length,block.choices.length),usage,protoUsage));
+        }
+        return plan;
+    }
+
+    // Exhaustive fallback for small pools, including selections larger than a pool.
+    function* blockCombinations(block) {
+        const pool = block.choices, size = pool.length;
+        const remainder = block.count % size, base = [];
+        for (let i=0; i<Math.floor(block.count/size); i++) base.push(...pool);
+        const indices = Array.from({length:remainder},(_,i)=>i);
+        while (true) {
+            yield base.concat(indices.map(i=>pool[i]));
+            let j = remainder-1;
+            while (j>=0 && indices[j] === size-remainder+j) j--;
+            if (j<0) return;
+            indices[j]++;
+            for (let i=j+1; i<remainder; i++) indices[i]=indices[i-1]+1;
+        }
+    }
+
+    function* selectionCombinations(blocks,index=0,prefix=[]) {
+        if (index===blocks.length) {yield prefix; return;}
+        for (const part of blockCombinations(blocks[index]))
+            yield* selectionCombinations(blocks,index+1,prefix.concat(part));
+    }
+
+    function makeSelectionPlans(blocks,count) {
+        const plans=[], seen=new Set(), fallback=selectionCombinations(blocks);
+        const ordered=document.getElementById('toggle-ordered-tasks')?.checked;
+        while (plans.length<count) {
+            let plan, key;
+            for (let attempt=0; attempt<12; attempt++) {
+                plan=blocks.flatMap(randomBlockPlan);
+                key=planSignature(plan);
+                if (!seen.has(key)) break;
+            }
+            while (seen.has(key)) {
+                const next=fallback.next();
+                if (next.done) return plans;
+                plan=next.value; key=planSignature(plan);
+            }
+            seen.add(key);
+            let start=0;
+            const arranged=[];
+            for (const block of blocks) {
+                const part=plan.slice(start,start+block.count);
+                for (const pick of part) {
+                    block.usage.set(pick,(block.usage.get(pick)||0)+1);
+                    block.protoUsage.set(pick.protoIndex,(block.protoUsage.get(pick.protoIndex)||0)+1);
+                }
+                if (ordered) part.sort((a,b)=>a.protoIndex-b.protoIndex || a.taskIndex-b.taskIndex);
+                arranged.push(...part);
+                start+=block.count;
+            }
+            plans.push(arranged);
+        }
+        return plans;
+    }
+
+    let selectionBlocks=[];
+    const generationControls=document.getElementById('generation-controls');
+    if (generationControls) {
+        const row=document.createElement('div');
+        row.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px';
+        row.innerHTML='<label for="ege-selection-count">Количество вариантов</label> <input id="ege-selection-count" type="number" min="1" max="40" step="1" value="5" style="width:5em;padding:8px;font:inherit"><button type="button" class="btn-generate" style="width:auto;flex:1 1 200px">Создать варианты по выборке</button>';
+        row.querySelector('button').addEventListener('click',event=>window.safeGenerateVariant(event,'selection'));
+        generationControls.append(row);
+    }
+
+    const singleVariantTitle=window.getCurrentVariantTitle;
+    window.getCurrentVariantTitle=function () {
+        return window.egeGenerationMode==='selection' ? 'Вариант №'+(window.egeActiveVariantIndex+1) : singleVariantTitle();
+    };
+
+    function renderSelectionEntry(entry,index) {
+        window.egeActiveVariantIndex=index;
+        generateVariant({manualPlan:entry.plan});
+        showBatchSwitcher();
+    }
+
+    const replaceSingleTask=window.replacePreviewTask;
+    window.replacePreviewTask=function(tid,index,operation) {
+        if (window.egeGenerationMode!=='selection') return replaceSingleTask(tid,index,operation);
+        const plan=window.manualVariantPlan.slice(), old=plan[index];
+        const block=selectionBlocks.find(b=>b.choices[0].tid===tid);
+        if (!old || !block) return;
+        const used=new Set(plan.map(p=>planSignature([p])));
+        const otherVariants=new Set(window.egeVariantBatch.filter((_,i)=>i!==window.egeActiveVariantIndex).map(e=>planSignature(e.plan)));
+        const candidates=shuffleArray([...block.choices]).filter(p=>operation==='type'
+            ? p.protoIndex!==old.protoIndex : p.protoIndex===old.protoIndex && p.taskIndex!==old.taskIndex);
+        candidates.sort((a,b)=>Number(used.has(planSignature([a])))-Number(used.has(planSignature([b]))));
+        for (const pick of candidates) {
+            plan[index]=pick;
+            if (!otherVariants.has(planSignature(plan))) {
+                generateVariant({manualPlan:plan});
+                syncActiveEntry();
+                return;
+            }
+        }
+        alert('В этой выборке нет подходящей замены, которая сохранит различие вариантов.');
+    };
+
     function captureEntry() {
         return {
+            plan: window.egeGenerationMode === 'selection' ? window.manualVariantPlan.map(p=>({...p})) : undefined,
             picks: copyPicks(window.randomVariantPicks),
             number: Number(window.randomVariantNumber) || 1,
             printHTML: currentPrintHTML,
@@ -100,13 +255,13 @@
             '<select id="ege-active-variant" onchange="egeSelectVariant(Number(this.value))">' +
             batch.map((_, i) => `<option value="${i}" ${i === active ? 'selected' : ''}>Вариант №${i + 1}</option>`).join('') +
             '</select><div class="ege-switch-note">Файл для печати (PDF) включает все ' + batch.length +
-            ' вариантов подряд. Интерактивный файл, игра и презентация создаются для выбранного варианта.</div>';
+            ' вариантов подряд. Для интерактива, ссылки ученику, игры или презентации выберите номер в этом списке.</div>';
     }
 
     function syncActiveEntry() {
         if (batchInProgress) return;
         const batch = window.egeVariantBatch;
-        if (!Array.isArray(batch) || !batch.length || !window.randomVariantMode) return;
+        if (!Array.isArray(batch) || !batch.length || (!window.randomVariantMode && window.egeGenerationMode !== 'selection')) return;
         const i = window.egeActiveVariantIndex || 0;
         if (!batch[i]) return;
         batch[i] = captureEntry();
@@ -117,6 +272,10 @@
         const batch = window.egeVariantBatch || [];
         if (!Number.isInteger(index) || index < 0 || !batch[index] || batchInProgress) return;
         syncActiveEntry();
+        if (window.egeGenerationMode === 'selection') {
+            renderSelectionEntry(batch[index],index);
+            return;
+        }
         window.egeActiveVariantIndex = index;
         window.randomVariantMode = true;
         window.randomVariantPicks = copyPicks(batch[index].picks);
@@ -143,14 +302,25 @@
             alert('Сначала отметьте нужные задания. Для полного варианта 1–21 воспользуйтесь верхней панелью.');
             return;
         }
-        const count = full ? window.egeNormalizeVariantCount() : 1;
+        const selection=requestedMode==='selection';
+        let plans=null, requested=1;
+        if (selection) {
+            const input=document.getElementById('ege-selection-count');
+            if (!input.reportValidity() || !input.value) {input.focus(); return;}
+            requested=Number(input.value);
+            try {
+                selectionBlocks=selectedBlocks();
+                plans=makeSelectionPlans(selectionBlocks,requested);
+            } catch (error) {showGenerationError(error); return;}
+        }
+        const count = selection ? plans.length : full ? window.egeNormalizeVariantCount() : 1;
         const button = event && event.currentTarget ? event.currentTarget :
             document.querySelector(full ? '.ege-fast-btn' : '#generation-controls .btn-generate');
         const originalLabel = button ? button.textContent : '';
         if (button) {button.disabled = true; button.textContent = `Генерирую 1 из ${count}…`;}
         window.egeVariantBatch = [];
         window.egeActiveVariantIndex = 0;
-        window.egeGenerationMode = full ? 'full' : 'manual';
+        window.egeGenerationMode = selection ? 'selection' : full ? 'full' : 'manual';
         showBatchSwitcher();
         batchInProgress = true;
         const decks = createPrototypeDecks();
@@ -168,6 +338,27 @@
         function makeNext() {
             generationTimer = null;
             try {
+                if (selection) {
+                    window.egeActiveVariantIndex=current;
+                    generateVariant({manualPlan:plans[current],silent:true});
+                    if (window.currentGeneratedTasks.length!==plans[current].length)
+                        throw Error('Не удалось собрать все задания выборки.');
+                    window.egeVariantBatch.push(captureEntry());
+                    if (++current<count) {
+                        if (button) button.textContent='Генерирую '+(current+1)+' из '+count+'…';
+                        generationTimer=setTimeout(makeNext,0);
+                    } else {
+                        renderSelectionEntry(window.egeVariantBatch[0],0);
+                        finish();
+                        if (count<requested) {
+                            const board=document.getElementById('info-board');
+                            board.style.display='block';
+                            board.textContent='Разных вариантов по этой выборке: '+count+' из запрошенных '+requested+'. Для большего количества отметьте ещё прототипы.';
+                        }
+                        document.getElementById('btn-group')?.scrollIntoView({behavior:'smooth',block:'start'});
+                    }
+                    return;
+                }
                 if (!full) {
                     generateVariant({useRandomPicks:false});
                     if (!window.currentGeneratedTasks || !window.currentGeneratedTasks.length)
@@ -502,6 +693,51 @@
             })();<\/script></body></html>`;
     }
 
+    function selectionDocument(withFields,keys) {
+        syncActiveEntry();
+        const teacher=document.getElementById('toggle-signature')?.checked
+            ? document.getElementById('teacher-name')?.value.trim() : '';
+        const signature=teacher ? '<small>'+escapeHtml(teacher)+'</small>' : '';
+        const pages=window.egeVariantBatch.map((entry,i)=>{
+            const header='<header class="print-header"><h1>'+ (keys?'Ответы · ':'')+'Вариант №'+(i+1)+'</h1>'+signature+'</header>';
+            const source=document.createElement('div');
+            if (keys) {
+                entry.tasks.forEach((task,n)=>{
+                    const line=document.createElement('div');
+                    line.className='task-print-block key';
+                    line.textContent=(n+1)+'.  '+task.answer;
+                    source.append(line);
+                });
+            } else {
+                source.innerHTML=entry.printHTML;
+                for (const task of source.querySelectorAll('.task-print-block')) {
+                    preparePrintGraphs(task);
+                    if (withFields) {
+                        const field=document.createElement('div');
+                        field.className='selection-grid';
+                        task.append(field);
+                    }
+                }
+            }
+            return '<main class="print-page selection-print">'+header+source.innerHTML+'</main>';
+        });
+        const base=escapeHtml(new URL('./',location.href).href);
+        return `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><base href="${base}">
+            <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],processEscapes:true,macros:{tg:'\\\\operatorname{tg}',ctg:'\\\\operatorname{ctg}',arctg:'\\\\operatorname{arctg}',arcctg:'\\\\operatorname{arcctg}'}}};<\/script>
+            <script src="mathjax-tex-mml-svg.js"><\/script>
+            <style>@page{size:A4 portrait}*{box-sizing:border-box}body{margin:0;color:#171717;font:12pt/1.3 "Times New Roman",serif}
+            .print-header h1{font-size:17pt;margin:0 0 3mm;border-bottom:1px solid #879cb0;padding-bottom:2mm}
+            h3{font-size:12pt;margin:3mm 0 2mm!important;padding:1.5mm 2mm!important}
+            .task-print-block{margin:0 0 3mm}.task-print-flex{display:flex;align-items:flex-start;gap:2mm}
+            .task-print-num{font-weight:bold;flex:none}.task-print-num::after{content:"."}
+            .task-print-text{flex:1;min-width:0}.task-copy p{margin:0 0 1.5mm}.task-print-answer{font-size:10pt}
+            .task-print-img{width:26%;flex:none}.task-copy img,.task-print-img :is(img,svg){display:block;max-width:100%;max-height:58mm;width:auto;height:auto;margin:1mm auto}
+            .sticker-print img{max-height:16mm}.task-copy table{border-collapse:collapse;max-width:100%;width:100%;font-size:10pt}
+            .task-copy td,.task-copy th{border:1px solid #abb8c0;padding:1mm;overflow-wrap:anywhere}
+            .selection-grid{height:25mm;border:1px solid #aebcc6;margin:2mm 0;background-image:linear-gradient(to right,#c0cbd2 1px,transparent 1px),linear-gradient(to bottom,#c0cbd2 1px,transparent 1px);background-size:5mm 5mm}
+            .key{margin:0 0 1mm}</style></head><body>${pages.join('')}</body></html>`;
+    }
+
     function printDownload(html, filename) { return window.egeDownloadReadyPrintPdf(html, filename.replace(/\.html$/i,'.pdf')); }
 
     const originalSelectiveDownloadPrintPDF = window.downloadPrintPDF;
@@ -511,11 +747,12 @@
         const overlay = document.createElement('div');
         overlay.id = 'ege-print-dialog';
         overlay.style.cssText = 'position:fixed;inset:0;z-index:2147482000;background:#07111bc0;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
+        const batchSelection = window.egeGenerationMode === 'selection';
         const selective = window.egeGenerationMode !== 'full' || !window.egeVariantBatch.length;
         overlay.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="ege-print-title" style="background:white;color:#192b3c;width:min(510px,96vw);padding:25px;border:2px solid #ffb347;border-radius:14px;box-shadow:0 15px 55px #0006;font:15px/1.4 Arial,sans-serif;">
             <h2 id="ege-print-title" style="font-size:22px;margin:0 0 9px;color:#263849;">Как подготовить варианты к печати?</h2>
             <p style="margin:0 0 18px;color:#526474">${selective
-                ? 'Выборочная сборка: прежний вертикальный A4 и исходное расположение заданий. С полями и без полей — одинаковый макет.'
+                ? 'Выборочная сборка: книжный A4.' + (batchSelection ? ' Все варианты войдут в один PDF, каждый с новой страницы.' : '')
                 : 'Быстрые полные варианты: горизонтальный формат A4, две колонки, печать всей пачки.'}</p>
             <button data-ege-print="compact" style="display:block;width:100%;text-align:left;cursor:pointer;border:1px solid #ffcc80;border-radius:9px;background:#fff7e9;padding:13px 15px;margin-bottom:10px;font:inherit"><b>${selective ? 'Исходный вариант — без полей' : 'Компактный PDF — без полей для решения'}</b><small style="display:block;color:#666;margin-top:5px">${selective ? 'Прежняя выборочная печать без изменения ориентации и оформления.' : 'Компактная печать полных вариантов ЕГЭ.'}</small></button>
             <button data-ege-print="fields" style="display:block;width:100%;text-align:left;cursor:pointer;border:1px solid #b6cde0;border-radius:9px;background:#f4f9fe;padding:13px 15px;font:inherit"><b>С полями для решения</b><small style="display:block;color:#666;margin-top:5px">${selective ? 'Тот же вертикальный макет выборочной сборки: под выбранными заданиями добавляются квадратные клетчатые поля.' : 'Для всех 21 заданий поля распределяются автоматически по двухколоночному макету.'}</small></button>
@@ -542,6 +779,9 @@
             alert('Сначала сгенерируйте вариант!'); return;
         }
         if (mode !== 'compact' && mode !== 'fields') {choosePrintMode(); return;}
+        if (window.egeGenerationMode==='selection') {
+            return printDownload(selectionDocument(mode==='fields',false),'ЕГЭ_варианты_по_выборке.pdf');
+        }
         // Ручная/выборочная сборка: неизменный исходный портретный шаблон.
         // Вторая кнопка лишь добавляет поля, но не переключает на макет пачки.
         if (window.egeGenerationMode !== 'full' || !window.egeVariantBatch.length) {
@@ -558,6 +798,7 @@
     // пользоваться исходной функцией скачивания ответов.
     const originalDownloadAnswers = window.downloadAnswers;
     window.downloadAnswers = function () {
+        if (window.egeGenerationMode==='selection') return printDownload(selectionDocument(false,true),'ЕГЭ_ответы_по_выборке.pdf');
         if (window.egeGenerationMode !== 'full' || !window.egeVariantBatch.length) {
             return originalDownloadAnswers();
         }
