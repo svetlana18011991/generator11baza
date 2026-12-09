@@ -312,6 +312,13 @@
       }
       await waitAssets(doc);
       fitCompactVariants(doc);
+      // Preserve the optional QR code while replacing the legacy attribution.
+      const legacyFooter = doc.querySelector('#print-footer-fixed');
+      if (legacyFooter) {
+        const qr = legacyFooter.querySelector('img');
+        if (qr) legacyFooter.replaceChildren(qr);
+        else legacyFooter.remove();
+      }
       let pages = [...doc.querySelectorAll('.ege-exam-page')];
       let landscape = pages.length > 0;
       const fullExam = landscape;
@@ -327,17 +334,6 @@
       if (!pages.length) {
         const variants = [...doc.querySelectorAll('main.selection-print')];
         pages = variants.length ? variants.flatMap(main => paginatePlain(doc,main)) : paginatePlain(doc);
-      }
-      const fixedFooter = doc.querySelector('#print-footer-fixed');
-      if (fixedFooter && pages[0]?.classList.contains('ege-selective-sheet')) {
-        for (const page of pages) {
-          page.style.position = 'relative';
-          const footer = fixedFooter.cloneNode(true);
-          footer.removeAttribute('id');
-          footer.style.cssText = 'position:absolute;bottom:21mm;left:0;right:0;text-align:center;font:15px Caveat,cursive;color:rgba(0,0,0,.42);height:7mm;line-height:7mm;';
-          page.appendChild(footer);
-        }
-        fixedFooter.remove();
       }
       if (!pages.length) throw new Error('Нет страниц для PDF');
       // The source paginator runs before all final font/image metrics settle.
@@ -395,6 +391,20 @@
           }
           if (area.scrollHeight > area.clientHeight + 5 || area.scrollWidth > area.clientWidth + 5)
             throw new Error('Не удалось разместить задание целиком без обрезки.');
+        }
+      }
+      for (const page of pages) {
+        const existing = page.querySelector('.ege-exam-brand');
+        const brand = doc.createElement('a');
+        brand.href = 'https://shkatulka.sistema-math.ru/';
+        brand.textContent = 'Шкатулка математических интерактивов · shkatulka.sistema-math.ru';
+        brand.style.cssText = 'font:8pt Arial,sans-serif!important;color:#aaa!important;text-decoration:none!important;white-space:nowrap;';
+        if (existing) {
+          existing.replaceChildren(brand);
+        } else {
+          if (doc.defaultView.getComputedStyle(page).position === 'static') page.style.position = 'relative';
+          brand.style.cssText += 'position:absolute;bottom:5mm;left:0;right:0;width:max-content;margin:auto;';
+          page.appendChild(brand);
         }
       }
       const paperW = landscape ? 297 : 210;
