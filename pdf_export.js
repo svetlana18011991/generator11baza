@@ -51,8 +51,7 @@
       '\n.ege-exam-page,.ege-selective-sheet{box-shadow:none!important;}\n';
     doc.head.appendChild(css);
   }
-  function paginatePlain(doc) {
-    const main = doc.querySelector('main.print-page');
+  function paginatePlain(doc, main = doc.querySelector('main.print-page')) {
     const origin = main || doc.body;
     const header = main ? main.querySelector('header.print-header') : doc.querySelector('h2');
     const footer = doc.querySelector('#print-footer-fixed');
@@ -325,7 +324,10 @@
         }
         landscape = true;
       }
-      if (!pages.length) pages = paginatePlain(doc);
+      if (!pages.length) {
+        const variants = [...doc.querySelectorAll('main.selection-print')];
+        pages = variants.length ? variants.flatMap(main => paginatePlain(doc,main)) : paginatePlain(doc);
+      }
       const fixedFooter = doc.querySelector('#print-footer-fixed');
       if (fixedFooter && pages[0]?.classList.contains('ege-selective-sheet')) {
         for (const page of pages) {
