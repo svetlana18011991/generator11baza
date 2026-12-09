@@ -651,6 +651,9 @@
             .ege-exam-task .task-print-img img,.ege-exam-task .task-print-img svg{display:block;width:100%;height:auto;max-width:100%;max-height:var(--ege-img-height,32mm);object-fit:contain;overflow:visible;}
             .ege-exam-task .task-print-text img,.ege-exam-task .task-print-text svg:not(mjx-container svg){display:block;max-width:100%!important;max-height:var(--ege-img-height,32mm)!important;width:auto!important;height:auto!important;object-fit:contain;margin:.8mm auto;overflow:visible;}
             .ege-exam-task img,.ege-exam-task svg{max-width:100%;}
+            .ege-with-fields .task-copy p{margin:0 0 1mm!important;line-height:1.24!important;}
+            .ege-with-fields .task-copy .ege-source-table{margin:1mm 0 1.5mm!important;line-height:1.15!important;}
+            .ege-with-fields .ege-source-table :is(th,td){padding:.55mm 1mm!important;}
             .ege-compact .task-copy p{margin:0 0 1mm!important;line-height:1.24!important;}
             .ege-compact .ege-exam-task .task-print-text img.ege-print-graph{max-height:47mm!important;max-width:100%!important;}
             .ege-graph-match{display:flex;align-items:flex-start;gap:3mm;margin:1.5mm 0;}
