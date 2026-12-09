@@ -1,0 +1,443 @@
+/* Direct PDF export for EGE printable HTML. Independent of Edge print headers/footers.
+   Libraries load on demand. PDF export does not fall back to HTML. */
+(function () {
+  'use strict';
+  const libraryBase = new URL('.', document.currentScript ? document.currentScript.src : document.baseURI);
+  const CDNS = [
+    ['html2canvas', new URL('html2canvas.min.js', libraryBase).href],
+    ['jspdf', new URL('jspdf.umd.min.js', libraryBase).href]
+  ];
+  const loaded = new Map();
+  function ensureLibrary(key, url) {
+    if (key === 'html2canvas' && typeof window.html2canvas === 'function') return Promise.resolve();
+    if (key === 'jspdf' && window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    if (loaded.has(key)) return loaded.get(key);
+    const promise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = url; script.async = true;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('Не удалось загрузить библиотеку PDF: ' + key));
+      document.head.appendChild(script);
+    });
+    loaded.set(key, promise);
+    promise.catch(() => loaded.delete(key));
+    return promise;
+  }
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  async function waitAssets(doc) {
+    await Promise.race([doc.fonts ? doc.fonts.ready : Promise.resolve(), pause(8000)]);
+    await Promise.all([...doc.images].map(img => img.complete ? Promise.resolve() :
+      Promise.race([new Promise(resolve => { img.addEventListener('load', resolve, {once:true}); img.addEventListener('error', resolve, {once:true}); }), pause(6500)])));
+    const broken = [...doc.images].filter(img => img.src && (!img.complete || !img.naturalWidth));
+    if (broken.length) throw new Error('Изображения не загрузились: ' + broken.slice(0, 2).map(i => i.getAttribute('src')).join(', '));
+  }
+  function forcePrintRules(doc) {
+    // html2canvas captures screen media. Append the original print rules as screen rules.
+    const collected = [];
+    function read(rules, active) {
+      for (const rule of rules) {
+        if (rule.type === 4) { // CSSMediaRule
+          const media = rule.conditionText || rule.media.mediaText || '';
+          const isPrint = /(?:^|[,\s])print(?:$|[,\s])/i.test(media);
+          read(rule.cssRules, active || isPrint);
+        } else if (active && rule.type === 1) collected.push(rule.cssText);
+      }
+    }
+    [...doc.styleSheets].forEach(sheet => {
+      try { read(sheet.cssRules, false); } catch (_) { /* cross-origin library styles */ }
+    });
+    const css = doc.createElement('style');
+    css.textContent = collected.join('\n') + '\nhtml,body{margin:0!important;padding:0!important;background:#fff!important;}' +
+      '\n.ege-exam-page,.ege-selective-sheet{box-shadow:none!important;}\n';
+    doc.head.appendChild(css);
+  }
+  function paginatePlain(doc) {
+    const main = doc.querySelector('main.print-page');
+    const origin = main || doc.body;
+    const header = main ? main.querySelector('header.print-header') : doc.querySelector('h2');
+    const footer = doc.querySelector('#print-footer-fixed');
+    const all = main ? [...main.querySelectorAll('h3, .task-print-block')] :
+      [...doc.body.children].filter(el => !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName));
+    const holder = doc.createElement('div');
+    holder.style.cssText = 'margin:0;padding:0;width:210mm;background:#fff;';
+    origin.replaceWith(holder);
+    let page, content;
+    function newPage(first) {
+      page = doc.createElement('section'); page.className = 'ege-direct-pdf-sheet';
+      page.style.cssText = 'position:relative;width:210mm;height:297mm;padding:12mm 12mm 16mm;box-sizing:border-box;background:white;overflow:hidden;';
+      content = doc.createElement('div');
+      content.style.cssText = 'height:269mm;overflow:hidden;box-sizing:border-box;display:flow-root;';
+      page.appendChild(content);
+      if (footer) {
+        const ownFooter = footer.cloneNode(true); ownFooter.removeAttribute('id');
+        ownFooter.style.cssText = 'position:absolute;bottom:5mm;left:12mm;right:12mm;text-align:center;font:12px serif;color:#777;';
+        page.appendChild(ownFooter);
+      }
+      holder.appendChild(page);
+      if (first && header) content.appendChild(header);
+    }
+    newPage(true);
+    const units = [];
+    let pending = [];
+    for (const el of all.filter(el => el !== header)) {
+      if (el.matches('h3')) { pending.push(el); continue; }
+      const unit = doc.createElement('div');
+      pending.forEach(node => unit.appendChild(node)); pending = [];
+      unit.appendChild(el); units.push(unit);
+    }
+    if (pending.length) { const unit = doc.createElement('div'); pending.forEach(node => unit.appendChild(node)); units.push(unit); }
+    for (let i = 0; i < units.length; i++) {
+      const elem = units[i];
+      const clone = elem;
+      content.appendChild(clone);
+      if (content.scrollHeight > content.clientHeight + 3 && content.children.length > 1) {
+        clone.remove(); newPage(false); content.appendChild(clone);
+      }
+      if (content.scrollHeight > content.clientHeight + 5 && !doc.body.dataset.freePdf) {
+        throw new Error('Задание не помещается на одну страницу PDF. Уменьшите количество заданий или выберите другой формат.');
+      }
+    }
+    const sheets = [...holder.querySelectorAll('.ege-direct-pdf-sheet')];
+    if (doc.body.dataset.freePdf && holder.querySelector('.task') && (sheets.length > 4 || sheets.some(sheet => sheet.firstElementChild.scrollHeight > sheet.firstElementChild.clientHeight + 3))) {
+      const areas = sheets.slice(0,4).map(sheet => sheet.firstElementChild);
+      const items = sheets.flatMap(sheet => Array.from(sheet.firstElementChild.children));
+      if (items[0] === header && items[1]) {items[1].prepend(header); items.shift();}
+      balancePrintAreas(items,areas);
+      sheets.splice(4).forEach(sheet => sheet.remove());
+      for (const area of areas) area.classList.add('ege-free-fit-area');
+    }
+    if (!sheets.length) throw new Error('Пустой документ');
+    if (footer) footer.remove();
+    return sheets;
+  }
+  // Partition consecutive tasks by measured height. Each new column starts
+  // with a complete task, and the tallest column is as short as possible.
+  function balancePrintAreas(items, areas) {
+    const heights = items.map(el => {
+      const style = el.ownerDocument.defaultView.getComputedStyle(el);
+      return el.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
+    });
+    let low = Math.max(...heights), high = heights.reduce((a,b) => a+b, 0);
+    function groups(limit) {
+      const result = [[]];
+      let used = 0;
+      items.forEach((item,i) => {
+        if (used && used + heights[i] > limit) { result.push([]); used = 0; }
+        result[result.length-1].push(item);
+        used += heights[i];
+      });
+      return result;
+    }
+    for (let i=0; i<24; i++) {
+      const mid = (low+high)/2;
+      if (groups(mid).length > areas.length) low = mid;
+      else high = mid;
+    }
+    areas.forEach(area => area.replaceChildren());
+    groups(high).forEach((group,i) => areas[i].append(...group));
+  }
+
+  function fitCompactVariants(doc) {
+    for (const first of doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]')) {
+      if (!first.isConnected || first.dataset.fitted) continue;
+      const pages = Array.from(doc.querySelectorAll('.ege-exam-page[data-variant="'+first.dataset.variant+'"]'));
+      // Three landscape task sheets leave the fourth sheet for the answer key.
+      const keep = pages.slice(0,3);
+      const areas = keep.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content')));
+      const items = pages.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content > *')));
+      // Keep the variant heading attached to task 1.
+      const heading = items[0];
+      if (heading?.matches('.ege-exam-variant-banner') && items[1]) {
+        items[1].prepend(heading);
+        items.shift();
+      }
+      // Reflow whole tasks at one common print size across the variant.
+      for (const task of items.flatMap(item => Array.from(item.querySelectorAll('.ege-exam-task')))) {
+        task.style.removeProperty('--ege-task-font');
+        task.style.removeProperty('--ege-img-height');
+      }
+      const sizes = areas.map(area => ({
+        width: area.parentElement.clientWidth, height: area.parentElement.clientHeight
+      }));
+      function layout(scale) {
+        areas.forEach((area,i) => {
+          area.style.width = (sizes[i].width / scale) + 'px';
+          area.style.transformOrigin = 'top left';
+          area.style.transform = 'scale(' + scale + ')';
+        });
+        // Measure the tasks at the target width, including any from removed sheets.
+        areas[0].append(...items);
+        balancePrintAreas(items,areas);
+        return areas.every((area,i) =>
+          area.scrollWidth * scale <= sizes[i].width + 1 &&
+          area.scrollHeight * scale <= sizes[i].height - 2);
+      }
+      if (!layout(1)) {
+        let low = 0.5, high = 1;
+        while (!layout(low) && low > 0.1) low /= 2;
+        if (!layout(low)) throw new Error('Не удалось разместить вариант целиком.');
+        for (let i=0; i<10; i++) {
+          const mid = (low + high) / 2;
+          if (layout(mid)) low = mid;
+          else high = mid;
+        }
+        layout(low);
+      }
+      keep.forEach(page => {page.dataset.fitted='true';});
+      pages.slice(3).forEach(page => page.remove());
+    }
+  }
+
+  function statusView() {
+    const div = document.createElement('div');
+    div.setAttribute('role','status');
+    div.style.cssText = 'position:fixed;z-index:2147483646;right:14px;bottom:14px;background:#193c58;color:#fff;padding:12px 17px;border-radius:8px;font:14px Arial,sans-serif;box-shadow:0 3px 14px #0005;';
+    div.textContent = 'Готовлю PDF…'; document.body.appendChild(div);
+    return div;
+  }
+  let cached = null;
+  let downloading = false;
+  function getJob(html) {
+    if (cached?.html === html) return cached;
+    if (cached) cached.controller.abort();
+    const job = {html, controller:new AbortController(), indicator:null};
+    cached = job;
+    job.promise = renderPdf(html,job).catch(error => {
+      if (cached === job) cached=null;
+      throw error;
+    });
+    return job;
+  }
+
+  window.egePreparePrintPdf = function(html) {
+    if (!downloading) getJob(html).promise.catch(() => {});
+  };
+
+  window.egeDownloadReadyPrintPdf = async function(html,filename) {
+    if (downloading) return false;
+    downloading=true;
+    const job=getJob(html);
+    job.indicator=statusView();
+    try {
+      const blob=await job.promise;
+      const link=document.createElement('a');
+      const url=URL.createObjectURL(blob);
+      link.href=url;
+      link.download=filename.replace(/\.html?$/i,'.pdf');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      return true;
+    } catch (error) {
+      console.error('Прямой экспорт PDF',error);
+      alert('Не удалось создать PDF: '+(error.message || error));
+      return false;
+    } finally {
+      job.indicator.remove();
+      job.indicator=null;
+      downloading=false;
+    }
+  };
+
+  async function renderPdf(html,job) {
+    const signal=job.controller.signal;
+    let frame = null;
+    try {
+      await Promise.all(CDNS.map(([key, url]) => ensureLibrary(key, url)));
+      signal.throwIfAborted();
+      if (!window.jspdf || !window.jspdf.jsPDF || !window.html2canvas)
+        throw new Error('Библиотеки PDF не загрузились');
+      // Override the generated document's automatic browser printing before its scripts run.
+      const inject = '<script>window.print=function(){window.__egePDFReady=true;};<\\/script>'.replace('<\\/script>', '</script>');
+      // Render print math using path-based SVG, not CHTML webfont glyphs.
+      // The local bundle is already shared with the free generator.
+      html = html.replace(/https?:\/\/[^"'\s<>]+\/tex-mml-chtml\.js(?:\?[^"'\s<>]*)?/gi, new URL('mathjax-tex-mml-svg.js?v=3.2.2', libraryBase).href);
+      html = html.replace(/chtml\s*:\s*\{adaptiveCSS\s*:\s*false\}/g,"svg:{fontCache:'local'}");
+      // Set SVG cache even for templates without an explicit output configuration.
+      const mathConfig = '<script>if(window.MathJax&&!window.MathJax.startup?.promise){window.MathJax.svg=Object.assign({},window.MathJax.svg,{fontCache:"local"});}</'+'script>';
+      html = html.replace(/(<script\b[^>]*\bsrc=["'][^"']*mathjax-tex-mml-svg\.js[^"']*["'][^>]*>)/gi,mathConfig+'$1');
+      const prepared = html.replace(/<\/head\s*>/i, inject + '<script>document.addEventListener("DOMContentLoaded",function(){(' + forcePrintRules.toString() + ')(document);});</' + 'script></head>');
+      frame = document.createElement('iframe');
+      frame.title = 'Подготовка PDF';
+      frame.setAttribute('aria-hidden', 'true');
+      frame.style.cssText = 'position:fixed;left:-1600px;top:0;width:1200px;height:900px;border:0;pointer-events:none;opacity:0;';
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('Не удалось открыть печатный макет')), 45000);
+        frame.onload = () => {clearTimeout(timer); resolve();};
+        frame.srcdoc = prepared;
+        document.body.appendChild(frame);
+      });
+      const doc = frame.contentDocument;
+      if (!doc) throw new Error('Недоступен печатный документ');
+      if (/window\.print\s*\(/.test(html)) {
+        const deadline = Date.now() + 45000;
+        while (frame.contentWindow && !frame.contentWindow.__egePDFReady && Date.now() < deadline) {
+          signal.throwIfAborted();
+          await pause(30);
+        }
+        if (!frame.contentWindow || !frame.contentWindow.__egePDFReady)
+          throw new Error('Не завершена компоновка печатного варианта. PDF не сохранён, чтобы не потерять задания.');
+      }
+      if (html.includes('mathjax-tex-mml-svg.js') && !frame.contentWindow.MathJax?.startup?.promise) throw new Error('Не загрузился MathJax. Проверьте интернет.');
+      if (frame.contentWindow.MathJax?.startup?.promise) await frame.contentWindow.MathJax.startup.promise;
+      forcePrintRules(doc);
+      // Freeze math into independent SVG images before rasterizing. Preserve
+      // the original container and baseline geometry to keep the paginator valid.
+      const mathImages=[];
+      // Assistive MathML is invisible in normal browser rendering, but may
+      // be painted by canvas capture. This print-only document needs no duplicate layer.
+      doc.querySelectorAll('mjx-assistive-mml, .MJX_Assistive_MathML').forEach(node=>node.remove());
+      for(const container of doc.querySelectorAll('mjx-container')) {
+        const svg=container.querySelector('svg');
+        if(!svg) {
+          if(container.querySelector('mjx-math'))throw new Error('Формула не преобразована в SVG. PDF не сохранён.');
+          continue;
+        }
+        const r=svg.getBoundingClientRect();
+        if(!r.width||!r.height)continue;
+        const copy=svg.cloneNode(true);
+        const color=doc.defaultView.getComputedStyle(svg).color;
+        copy.setAttribute('xmlns','http://www.w3.org/2000/svg');
+        copy.setAttribute('width',String(r.width));copy.setAttribute('height',String(r.height));
+        copy.style.cssText='color:'+color+';overflow:visible;';
+        // MathJax paths use currentColor and local glyph references.
+        const img=doc.createElement('img');
+        img.alt='';img.className='ege-pdf-math';
+        img.style.cssText='display:inline-block!important;width:'+r.width+'px!important;height:'+r.height+'px!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;vertical-align:'+doc.defaultView.getComputedStyle(svg).verticalAlign+'!important;object-fit:contain!important;';
+        img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(copy));
+        const display=container.getAttribute('display')==='true';
+        if(display){img.style.setProperty('display','block','important');img.style.setProperty('margin','0 auto','important');const wrap=doc.createElement('div');wrap.style.cssText='display:block;text-align:center;margin:.65em 0;line-height:0;';wrap.append(img);container.replaceWith(wrap);}
+        else container.replaceWith(img);
+        mathImages.push(img);
+      }
+      await waitAssets(doc);
+      fitCompactVariants(doc);
+      let pages = [...doc.querySelectorAll('.ege-exam-page')];
+      let landscape = pages.length > 0;
+      const fullExam = landscape;
+      if (!pages.length) pages = [...doc.querySelectorAll('.ege-selective-sheet')];
+      if (!pages.length && /@page\s*\{[^}]*landscape/i.test(html) && doc.querySelector('body > section')) {
+        // Separate landscape answer sheets: preserve their original 297mm tables.
+        pages = [...doc.querySelectorAll('body > section')];
+        for (const section of pages) {
+          section.style.cssText += ';width:297mm!important;height:210mm!important;padding:12mm 16mm!important;background:#fff!important;box-sizing:border-box!important;margin:0!important;';
+        }
+        landscape = true;
+      }
+      if (!pages.length) pages = paginatePlain(doc);
+      const fixedFooter = doc.querySelector('#print-footer-fixed');
+      if (fixedFooter && pages[0]?.classList.contains('ege-selective-sheet')) {
+        for (const page of pages) {
+          page.style.position = 'relative';
+          const footer = fixedFooter.cloneNode(true);
+          footer.removeAttribute('id');
+          footer.style.cssText = 'position:absolute;bottom:21mm;left:0;right:0;text-align:center;font:15px Caveat,cursive;color:rgba(0,0,0,.42);height:7mm;line-height:7mm;';
+          page.appendChild(footer);
+        }
+        fixedFooter.remove();
+      }
+      if (!pages.length) throw new Error('Нет страниц для PDF');
+      // The source paginator runs before all final font/image metrics settle.
+      // Fit only overflowing print columns, keeping the complete content together.
+      // CSS zoom changes layout dimensions as well as painting; unlike a transform
+      // it lets us verify that nothing remains outside the printable area.
+      for (const page of pages) {
+        if (page.dataset.fitted) continue;
+        for (const area of page.querySelectorAll('.ege-exam-column,.ege-selective-sheet-content,.ege-free-fit-area')) {
+          if (area.scrollHeight <= area.clientHeight + 5 && area.scrollWidth <= area.clientWidth + 5) continue;
+          const win = doc.defaultView;
+          const style = win.getComputedStyle(area);
+          const px = name => parseFloat(style[name]) || 0;
+          const availableW = area.clientWidth - px('paddingLeft') - px('paddingRight');
+          const availableH = area.clientHeight - px('paddingTop') - px('paddingBottom');
+          if (availableW <= 0 || availableH <= 0) throw new Error('Не удалось измерить область печати.');
+          let inner = area.querySelector(':scope > .ege-exam-column-content');
+          if (!inner) {
+            inner = doc.createElement('div');
+            inner.style.display = 'flow-root';
+            while (area.firstChild) inner.appendChild(area.firstChild);
+            area.appendChild(inner);
+          }
+          if (area.classList.contains('ege-free-fit-area')) {
+            // Reflow at the wider logical width before scaling the finished block.
+            // A transform scales glyphs and their spacing together during capture.
+            inner.style.transformOrigin = 'top left';
+            function place(scale) {
+              inner.style.width = (availableW/scale) + 'px';
+              inner.style.transform = 'scale('+scale+')';
+              return inner.scrollWidth*scale <= availableW+1 &&
+                Math.max(inner.offsetHeight,inner.scrollHeight)*scale <= availableH-2;
+            }
+            let low=1, high=1;
+            while (!place(low)) low/=2;
+            for (let i=0; i<10; i++) {
+              const mid=(high+low)/2;
+              if (place(mid)) low=mid;
+              else high=mid;
+            }
+            place(low);
+            continue;
+          }
+          inner.style.setProperty('width', availableW + 'px', 'important');
+          inner.style.setProperty('max-width', 'none', 'important');
+          inner.style.setProperty('min-width', '0', 'important');
+          inner.style.setProperty('box-sizing', 'border-box', 'important');
+          const naturalH = Math.max(inner.scrollHeight, inner.getBoundingClientRect().height);
+          const naturalW = Math.max(inner.scrollWidth, availableW);
+          let scale = Math.min(1, (availableH - 3) / Math.max(1,naturalH), (availableW - 2) / Math.max(1,naturalW));
+          for (let attempt=0; attempt<12; attempt++) {
+            inner.style.setProperty('zoom', String(scale), 'important');
+            if (area.scrollHeight <= area.clientHeight + 2 && area.scrollWidth <= area.clientWidth + 2) break;
+            scale *= .96;
+          }
+          if (area.scrollHeight > area.clientHeight + 5 || area.scrollWidth > area.clientWidth + 5)
+            throw new Error('Не удалось разместить задание целиком без обрезки.');
+        }
+      }
+      const paperW = landscape ? 297 : 210;
+      const paperH = landscape ? 210 : 297;
+      const pdf = new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation: landscape?'landscape':'portrait',compress:true});
+      // html2canvas clones the entire owner document for every capture.
+      // Detach already-paginated sheets so each clone contains only one sheet.
+      // Preserve the original parent and sibling positions using placeholders.
+      const slots = pages.map(page => {
+        const slot = doc.createComment('pdf-page-slot');
+        page.replaceWith(slot);
+        return slot;
+      });
+      const started = performance.now();
+      for (let n = 0; n < pages.length; n++) {
+        slots[n].parentNode.insertBefore(pages[n], slots[n]);
+        signal.throwIfAborted();
+        if (job.indicator) job.indicator.textContent = 'Готовлю PDF: страница ' + (n + 1) + ' из ' + pages.length;
+        if (n) pdf.addPage('a4', landscape?'landscape':'portrait');
+        const canvas = await window.html2canvas(pages[n], {
+          backgroundColor:'#ffffff', scale:2.4, useCORS:true, allowTaint:false,
+          logging:false, scrollX:0, scrollY:0, windowWidth:1200, windowHeight:900
+        });
+        // Each canvas is one paper page, not a long raster split across page boundaries.
+        const x = fullExam ? 10 : 0, y = fullExam ? 9 : 0;
+        const w = fullExam ? 277 : paperW, h = fullExam ? 181 : paperH;
+        // Encode now. Background iframe canvases can otherwise wait for an
+        // idle JPEG encoding slot for each sheet, even after painting finishes.
+        const jpeg = canvas.toDataURL('image/jpeg',0.93);
+        pdf.addImage(jpeg, 'JPEG', x, y, w, h, undefined, 'FAST');
+        const bounds = pages[n].getBoundingClientRect();
+        for (const link of pages[n].querySelectorAll('a[href]')) {
+          if (!/^https?:\/\//i.test(link.href)) continue;
+          for (const rect of link.getClientRects()) {
+            if (rect.width && rect.height) pdf.link(x+(rect.left-bounds.left)*w/bounds.width,y+(rect.top-bounds.top)*h/bounds.height,rect.width*w/bounds.width,rect.height*h/bounds.height,{url:link.href});
+          }
+        }
+        canvas.width = 0; canvas.height = 0;
+        pages[n].remove();
+        await pause(0);
+      }
+      console.info('[ЕГЭ PDF] Отрисовка '+pages.length+' стр.: '+Math.round(performance.now()-started)+' мс');
+      return pdf.output('blob');
+    } finally {
+      if (frame) frame.remove();
+    }
+  }
+})();
