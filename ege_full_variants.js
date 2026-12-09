@@ -320,7 +320,7 @@
         const tasks = taskNodes.map((task, i) => {
             const taskNumber = Number(entry.tasks && entry.tasks[i] &&
                 String(entry.tasks[i].taskTid || '').replace(/\D/g, '')) || i + 1;
-            if (taskNumber === 7) preparePrintGraphs(task);
+            if (taskNumber === 7 || taskNumber === 21) preparePrintGraphs(task);
             const second = false;
             const fields = withFields ? makeGrid(taskNumber, false) : '';
             return {

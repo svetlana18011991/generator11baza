@@ -151,7 +151,38 @@
         items[1].prepend(heading);
         items.shift();
       }
-      balancePrintAreas(items,areas);
+      // Reflow whole tasks at one common print size across the variant.
+      for (const task of items.flatMap(item => Array.from(item.querySelectorAll('.ege-exam-task')))) {
+        task.style.removeProperty('--ege-task-font');
+        task.style.removeProperty('--ege-img-height');
+      }
+      const sizes = areas.map(area => ({
+        width: area.parentElement.clientWidth, height: area.parentElement.clientHeight
+      }));
+      function layout(scale) {
+        areas.forEach((area,i) => {
+          area.style.width = (sizes[i].width / scale) + 'px';
+          area.style.transformOrigin = 'top left';
+          area.style.transform = 'scale(' + scale + ')';
+        });
+        // Measure the tasks at the target width, including any from removed sheets.
+        areas[0].append(...items);
+        balancePrintAreas(items,areas);
+        return areas.every((area,i) =>
+          area.scrollWidth * scale <= sizes[i].width + 1 &&
+          area.scrollHeight * scale <= sizes[i].height - 2);
+      }
+      if (!layout(1)) {
+        let low = 0.5, high = 1;
+        while (!layout(low) && low > 0.1) low /= 2;
+        if (!layout(low)) throw new Error('Не удалось разместить вариант целиком.');
+        for (let i=0; i<10; i++) {
+          const mid = (low + high) / 2;
+          if (layout(mid)) low = mid;
+          else high = mid;
+        }
+        layout(low);
+      }
       keep.forEach(page => {page.dataset.fitted='true';});
       pages.slice(3).forEach(page => page.remove());
     }
@@ -312,6 +343,7 @@
       // CSS zoom changes layout dimensions as well as painting; unlike a transform
       // it lets us verify that nothing remains outside the printable area.
       for (const page of pages) {
+        if (page.dataset.fitted) continue;
         for (const area of page.querySelectorAll('.ege-exam-column,.ege-selective-sheet-content,.ege-free-fit-area')) {
           if (area.scrollHeight <= area.clientHeight + 5 && area.scrollWidth <= area.clientWidth + 5) continue;
           const win = doc.defaultView;
@@ -327,7 +359,7 @@
             while (area.firstChild) inner.appendChild(area.firstChild);
             area.appendChild(inner);
           }
-          if (page.dataset.fitted || area.classList.contains('ege-free-fit-area')) {
+          if (area.classList.contains('ege-free-fit-area')) {
             // Reflow at the wider logical width before scaling the finished block.
             // A transform scales glyphs and their spacing together during capture.
             inner.style.transformOrigin = 'top left';
