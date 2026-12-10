@@ -1,5 +1,5 @@
 (function(){'use strict';
-var PASSWORD_HASH = 532287797;
+var PASSWORD_HASH = 3984224005;
     var SESSION_STORAGE_KEY = 'generator_access_ok_ege_base_v1';
     var REMEMBER_STORAGE_KEY = 'generator_access_remember_ege_base_v1';
     var REMEMBER_DAYS = 30;
