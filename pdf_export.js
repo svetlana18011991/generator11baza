@@ -109,80 +109,103 @@
     if (footer) footer.remove();
     return sheets;
   }
-  // Partition consecutive tasks by measured height. Each new column starts
-  // with a complete task, and the tallest column is as short as possible.
-  function balancePrintAreas(items, areas) {
-    const heights = items.map(el => {
-      const style = el.ownerDocument.defaultView.getComputedStyle(el);
-      return el.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom);
-    });
-    let low = Math.max(...heights), high = heights.reduce((a,b) => a+b, 0);
-    function groups(limit) {
-      const result = [[]];
-      let used = 0;
-      items.forEach((item,i) => {
-        if (used && used + heights[i] > limit) { result.push([]); used = 0; }
-        result[result.length-1].push(item);
-        used += heights[i];
-      });
-      return result;
-    }
-    for (let i=0; i<24; i++) {
-      const mid = (low+high)/2;
-      if (groups(mid).length > areas.length) low = mid;
-      else high = mid;
-    }
-    areas.forEach(area => area.replaceChildren());
-    groups(high).forEach((group,i) => areas[i].append(...group));
-  }
-
+  // Fill consecutive columns, preserving whole tasks and at most three sheets.
   function fitCompactVariants(doc) {
-    for (const first of doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]')) {
-      if (!first.isConnected || first.dataset.fitted) continue;
-      const pages = Array.from(doc.querySelectorAll('.ege-exam-page[data-variant="'+first.dataset.variant+'"]'));
-      // Three landscape task sheets leave the fourth sheet for the answer key.
-      const keep = pages.slice(0,3);
-      const areas = keep.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content')));
+    const roots = Array.from(doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]'));
+    const seen = new Set();
+    for (const first of roots) {
+      if (!first.isConnected || seen.has(first.dataset.variant)) continue;
+      seen.add(first.dataset.variant);
+      const pages = roots.filter(page => page.dataset.variant === first.dataset.variant);
       const items = pages.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content > *')));
-      // Keep the variant heading attached to task 1.
       const heading = items[0];
       if (heading?.matches('.ege-exam-variant-banner') && items[1]) {
         items[1].prepend(heading);
         items.shift();
       }
-      // Reflow whole tasks at one common print size across the variant.
-      for (const task of items.flatMap(item => Array.from(item.querySelectorAll('.ege-exam-task')))) {
-        task.style.removeProperty('--ege-task-font');
-        task.style.removeProperty('--ege-img-height');
+      if (!items.length) continue;
+      const taskCount = items.reduce((n,item) => n + item.querySelectorAll('.ege-exam-task').length,0);
+      for (const item of items) {
+        for (const task of item.querySelectorAll('.ege-exam-task')) {
+          task.style.removeProperty('--ege-task-font');
+          task.style.removeProperty('--ege-img-height');
+        }
       }
+      const keep = pages.slice(0,3);
+      while (keep.length < 3) {
+        const clone = first.cloneNode(true);
+        clone.querySelectorAll('.ege-exam-column-content').forEach(area => area.replaceChildren());
+        keep[keep.length-1].after(clone);
+        keep.push(clone);
+      }
+      const areas = keep.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content')));
       const sizes = areas.map(area => ({
         width: area.parentElement.clientWidth, height: area.parentElement.clientHeight
       }));
-      function layout(scale) {
+      if (sizes.some(size => size.width <= 0 || size.height <= 0))
+        throw new Error('Не удалось измерить колонки варианта.');
+      const spacing = items.map(item => ({
+        item, margin: item.style.getPropertyValue('margin-bottom'),
+        priority: item.style.getPropertyPriority('margin-bottom'),
+        paragraphs: Array.from(item.querySelectorAll('.task-print-text p')).map(p => ({
+          p, margin: p.style.getPropertyValue('margin-bottom'),
+          priority: p.style.getPropertyPriority('margin-bottom')
+        }))
+      }));
+      function margin(node, value, priority) {
+        if (value) node.style.setProperty('margin-bottom',value,priority);
+        else node.style.removeProperty('margin-bottom');
+      }
+      function layout(scale, tight) {
         areas.forEach((area,i) => {
+          area.replaceChildren();
           area.style.width = (sizes[i].width / scale) + 'px';
           area.style.transformOrigin = 'top left';
           area.style.transform = 'scale(' + scale + ')';
         });
-        // Measure the tasks at the target width, including any from removed sheets.
-        areas[0].append(...items);
-        balancePrintAreas(items,areas);
-        return areas.every((area,i) =>
-          area.scrollWidth * scale <= sizes[i].width + 1 &&
-          area.scrollHeight * scale <= sizes[i].height - 2);
+        for (const s of spacing) {
+          margin(s.item,tight?'0.7mm':s.margin,tight?'important':s.priority);
+          for (const p of s.paragraphs)
+            margin(p.p,tight?'0.35mm':p.margin,tight?'important':p.priority);
+        }
+        let column = 0;
+        const fits = i => areas[i].scrollWidth * scale <= sizes[i].width + 1 &&
+          Math.max(areas[i].offsetHeight, areas[i].scrollHeight) * scale <= sizes[i].height - 2;
+        for (const item of items) {
+          areas[column].append(item);
+          if (fits(column)) continue;
+          item.remove();
+          if (!areas[column].children.length || ++column >= areas.length) return 0;
+          areas[column].append(item);
+          if (!fits(column)) return 0;
+        }
+        return Math.ceil((column+1)/2);
       }
-      if (!layout(1)) {
+      let used = layout(1,false);
+      if (!used || used > 1) {
+        const compact = layout(1,true);
+        if (compact && (!used || compact < used)) used = compact;
+        else if (used) used = layout(1,false);
+      }
+      if (!used) {
         let low = 0.5, high = 1;
-        while (!layout(low) && low > 0.1) low /= 2;
-        if (!layout(low)) throw new Error('Не удалось разместить вариант целиком.');
-        for (let i=0; i<10; i++) {
-          const mid = (low + high) / 2;
-          if (layout(mid)) low = mid;
+        while (!layout(low,true) && low > 0.05) low /= 2;
+        if (!layout(low,true)) throw new Error('Не удалось разместить вариант целиком на трёх листах.');
+        for (let i=0; i<14; i++) {
+          const mid = (low+high)/2;
+          if (layout(mid,true)) low = mid;
           else high = mid;
         }
-        layout(low);
+        used = layout(low,true);
       }
-      keep.forEach(page => {page.dataset.fitted='true';});
+      if (!used || used > 3 || areas.reduce((n,area)=>n+area.querySelectorAll('.ege-exam-task').length,0) !== taskCount)
+        throw new Error('Нарушена компоновка варианта. PDF не сохранён.');
+      keep.slice(0,used).forEach((page,i) => {
+        page.dataset.fitted = 'true';
+        const label = page.querySelector('.ege-page-no');
+        if (label) label.textContent = 'Лист ' + (i+1);
+      });
+      keep.slice(used).forEach(page => page.remove());
       pages.slice(3).forEach(page => page.remove());
     }
   }
