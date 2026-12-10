@@ -109,104 +109,112 @@
     if (footer) footer.remove();
     return sheets;
   }
-  // Fill consecutive columns, preserving whole tasks and at most three sheets.
-  function fitCompactVariants(doc) {
-    const roots = Array.from(doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]'));
-    const seen = new Set();
-    for (const first of roots) {
-      if (!first.isConnected || seen.has(first.dataset.variant)) continue;
-      seen.add(first.dataset.variant);
-      const pages = roots.filter(page => page.dataset.variant === first.dataset.variant);
-      const items = pages.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content > *')));
-      const heading = items[0];
-      if (heading?.matches('.ege-exam-variant-banner') && items[1]) {
-        items[1].prepend(heading);
-        items.shift();
-      }
-      if (!items.length) continue;
-      const taskCount = items.reduce((n,item) => n + item.querySelectorAll('.ege-exam-task').length,0);
-      for (const item of items) {
-        for (const task of item.querySelectorAll('.ege-exam-task')) {
-          task.style.removeProperty('--ege-task-font');
-          task.style.removeProperty('--ege-img-height');
-        }
-      }
-      const keep = pages.slice(0,3);
-      while (keep.length < 3) {
-        const clone = first.cloneNode(true);
-        clone.querySelectorAll('.ege-exam-column-content').forEach(area => area.replaceChildren());
-        keep[keep.length-1].after(clone);
-        keep.push(clone);
-      }
-      const areas = keep.flatMap(page => Array.from(page.querySelectorAll('.ege-exam-column-content')));
-      const sizes = areas.map(area => ({
-        width: area.parentElement.clientWidth, height: area.parentElement.clientHeight
-      }));
-      if (sizes.some(size => size.width <= 0 || size.height <= 0))
-        throw new Error('Не удалось измерить колонки варианта.');
-      const spacing = items.map(item => ({
-        item, margin: item.style.getPropertyValue('margin-bottom'),
-        priority: item.style.getPropertyPriority('margin-bottom'),
-        paragraphs: Array.from(item.querySelectorAll('.task-print-text p')).map(p => ({
-          p, margin: p.style.getPropertyValue('margin-bottom'),
-          priority: p.style.getPropertyPriority('margin-bottom')
-        }))
-      }));
-      function margin(node, value, priority) {
-        if (value) node.style.setProperty('margin-bottom',value,priority);
-        else node.style.removeProperty('margin-bottom');
-      }
-      function layout(scale, tight) {
-        areas.forEach((area,i) => {
-          area.replaceChildren();
-          area.style.width = (sizes[i].width / scale) + 'px';
-          area.style.transformOrigin = 'top left';
-          area.style.transform = 'scale(' + scale + ')';
-        });
-        for (const s of spacing) {
-          margin(s.item,tight?'0.7mm':s.margin,tight?'important':s.priority);
-          for (const p of s.paragraphs)
-            margin(p.p,tight?'0.35mm':p.margin,tight?'important':p.priority);
-        }
-        let column = 0;
-        const fits = i => areas[i].scrollWidth * scale <= sizes[i].width + 1 &&
-          Math.max(areas[i].offsetHeight, areas[i].scrollHeight) * scale <= sizes[i].height - 2;
-        for (const item of items) {
-          areas[column].append(item);
-          if (fits(column)) continue;
-          item.remove();
-          if (!areas[column].children.length || ++column >= areas.length) return 0;
-          areas[column].append(item);
-          if (!fits(column)) return 0;
-        }
-        return Math.ceil((column+1)/2);
-      }
-      let used = layout(1,false);
-      if (!used || used > 1) {
-        const compact = layout(1,true);
-        if (compact && (!used || compact < used)) used = compact;
-        else if (used) used = layout(1,false);
-      }
-      if (!used) {
-        let low = 0.5, high = 1;
-        while (!layout(low,true) && low > 0.05) low /= 2;
-        if (!layout(low,true)) throw new Error('Не удалось разместить вариант целиком на трёх листах.');
-        for (let i=0; i<14; i++) {
-          const mid = (low+high)/2;
-          if (layout(mid,true)) low = mid;
-          else high = mid;
-        }
-        used = layout(low,true);
-      }
-      if (!used || used > 3 || areas.reduce((n,area)=>n+area.querySelectorAll('.ege-exam-task').length,0) !== taskCount)
-        throw new Error('Нарушена компоновка варианта. PDF не сохранён.');
-      keep.slice(0,used).forEach((page,i) => {
-        page.dataset.fitted = 'true';
-        const label = page.querySelector('.ege-page-no');
-        if (label) label.textContent = 'Лист ' + (i+1);
+  // Used by the independent free-generator layout.
+  function balancePrintAreas(items, areas) {
+    const heights = items.map(el => {
+      const s = el.ownerDocument.defaultView.getComputedStyle(el);
+      return el.getBoundingClientRect().height + (parseFloat(s.marginTop)||0) + (parseFloat(s.marginBottom)||0);
+    });
+    let low = Math.max(...heights), high = heights.reduce((a,b)=>a+b,0);
+    function groups(limit) {
+      const result=[[]]; let used=0;
+      items.forEach((item,i)=>{
+        if(used && used+heights[i]>limit){result.push([]);used=0;}
+        result[result.length-1].push(item);used+=heights[i];
       });
-      keep.slice(used).forEach(page => page.remove());
-      pages.slice(3).forEach(page => page.remove());
+      return result;
+    }
+    for(let i=0;i<24;i++){const mid=(low+high)/2;if(groups(mid).length>areas.length)low=mid;else high=mid;}
+    areas.forEach(area=>area.replaceChildren());
+    groups(high).forEach((group,i)=>areas[i].append(...group));
+  }
+
+  function fitCompactVariants(doc) {
+    const style=doc.createElement('style');
+    style.textContent=`
+      .ege-compact .ege-exam-unit {margin-bottom:1.2mm!important;}
+      .ege-compact .ege-exam-task {font-size:11pt!important;line-height:1.18!important;}
+      .ege-compact .ege-exam-task .task-print-text {font-size:inherit!important;line-height:inherit!important;min-width:0!important;}
+      .ege-compact .ege-exam-task .task-copy {font-size:inherit!important;line-height:inherit!important;}
+      .ege-compact .ege-exam-task .task-copy p {font-size:inherit!important;line-height:inherit!important;margin-bottom:.6mm!important;}
+      .ege-compact .ege-exam-task table {width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;font-size:9.5pt!important;line-height:1.12!important;margin:1mm 0!important;}
+      .ege-compact .ege-exam-task table :is(td,th) {width:auto!important;min-width:0!important;height:auto!important;padding:.65mm 1mm!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:inherit!important;line-height:inherit!important;}
+      .ege-compact .ege-exam-task table :is(td,th) p {font-size:inherit!important;margin:0!important;}
+      .ege-compact .ege-exam-column-content {max-width:none!important;min-width:0!important;}
+    `;
+    doc.head.append(style);
+    const roots=Array.from(doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]'));
+    const seen=new Set();
+    for(const first of roots){
+      if(seen.has(first.dataset.variant))continue;
+      seen.add(first.dataset.variant);
+      const pages=roots.filter(p=>p.dataset.variant===first.dataset.variant);
+      const items=pages.flatMap(p=>Array.from(p.querySelectorAll('.ege-exam-column-content > *')));
+      if(items[0]?.matches('.ege-exam-variant-banner')&&items[1])items[1].prepend(items.shift());
+      if(!items.length)continue;
+      const count=items.reduce((n,x)=>n+x.querySelectorAll('.ege-exam-task').length,0);
+      for(const item of items)for(const task of item.querySelectorAll('.ege-exam-task')){
+        task.style.removeProperty('--ege-task-font');task.style.removeProperty('--ege-img-height');
+      }
+      const keep=pages.slice(0,3);
+      while(keep.length<3){
+        const clone=first.cloneNode(true);
+        clone.querySelectorAll('.ege-exam-column-content').forEach(x=>x.replaceChildren());
+        keep[keep.length-1].after(clone);keep.push(clone);
+      }
+      const areas=keep.flatMap(p=>Array.from(p.querySelectorAll('.ege-exam-column-content')));
+      const sizes=areas.map(a=>({w:a.parentElement.clientWidth,h:a.parentElement.clientHeight}));
+      if(sizes.some(s=>!s.w||!s.h))throw Error('Не удалось измерить колонки.');
+      // Measure untransformed flow at a fixed logical width. Never use
+      // transformed scrollWidth: it can include unrelated overflow geometry.
+      function layout(scale){
+        areas.forEach((a,i)=>{
+          a.replaceChildren();
+          a.style.transform='none';
+          a.style.zoom='1';
+          a.style.width=(sizes[i].w/scale)+'px';
+        });
+        let col=0;
+        function fits(i){
+          const a=areas[i];
+          return a.getBoundingClientRect().height*scale<=sizes[i].h-3;
+        }
+        for(const item of items){
+          areas[col].append(item);
+          if(fits(col))continue;
+          item.remove();
+          if(!areas[col].children.length||++col>=areas.length)return 0;
+          areas[col].append(item);
+          if(!fits(col))return 0;
+        }
+        return Math.ceil((col+1)/2);
+      }
+      let scale=1,used=layout(scale);
+      if(!used){
+        let lo=.5,hi=1;
+        while(!layout(lo)&&lo>.0625)lo/=2;
+        if(!layout(lo))throw Error('Не удалось разместить вариант на трёх листах.');
+        for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(layout(mid))lo=mid;else hi=mid;}
+        scale=lo;used=layout(scale);
+      }
+      if(!used||used>3||areas.reduce((n,a)=>n+a.querySelectorAll('.ege-exam-task').length,0)!==count)
+        throw Error('Нарушена компоновка варианта.');
+      for(let i=0;i<used*2;i++){
+        const a=areas[i];
+        a.style.transformOrigin='top left';
+        a.style.transform='scale('+scale+')';
+        const bounds=a.parentElement.getBoundingClientRect();
+        // Validate painted task bounds and visible content, not scroll metrics.
+        for(const node of a.querySelectorAll('.ege-exam-unit, img, svg, table')){
+          const rect=node.getBoundingClientRect();
+          if(rect.width&&rect.height&&(rect.right>bounds.right+2||rect.bottom>bounds.bottom+2||rect.left<bounds.left-2))
+            throw Error('Задание выходит за границы колонки. PDF не сохранён.');
+        }
+      }
+      keep.slice(0,used).forEach((p,i)=>{
+        p.dataset.fitted='true';const label=p.querySelector('.ege-page-no');if(label)label.textContent='Лист '+(i+1);
+      });
+      keep.slice(used).forEach(p=>p.remove());pages.slice(3).forEach(p=>p.remove());
     }
   }
 
