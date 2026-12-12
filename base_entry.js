@@ -1,7 +1,7 @@
 (function(){
 const by=id=>document.getElementById(id), args=new URLSearchParams(location.search);
 const form=by('passwordGateForm'),choice=by('egeChoicePanel'),input=by('passwordGateInput'),error=by('passwordGateError');
-const purchaseUrl=''; // Ссылка оплаты базового ЕГЭ.
+const purchaseUrl='https://payform.ru/7sdeiO7/'; // Ссылка оплаты базового ЕГЭ.
 if(purchaseUrl){const link=by('egePurchaseLink');link.href=purchaseUrl;link.removeAttribute('aria-disabled');link.textContent='Приобрести доступ';}
 function go(){location.replace('generator.html');}
 function password(){if(baseAccess.hasAccess())return go();choice.hidden=true;form.hidden=false;input.focus();}
