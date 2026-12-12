@@ -764,8 +764,15 @@
         const onKey = ev => {if (ev.key === 'Escape') close();};
         document.addEventListener('keydown', onKey);
         overlay.addEventListener('click', ev => {if (ev.target === overlay || ev.target.closest('[data-ege-cancel]')) close();});
-        if (!selective && window.egeVariantBatch.length>1)
-            window.egePreparePrintPdf?.(buildPrintDocument(getPrintEntries(),false));
+        // Build the default format while the print dialog is open, including manual sets.
+        requestAnimationFrame(() => {
+            if (!overlay.isConnected || !window.egePreparePrintPdf) return;
+            try {
+                if (batchSelection) window.egePreparePrintPdf(selectionDocument(false,false));
+                else if (selective) window.egeWarmManualPdf?.();
+                else window.egePreparePrintPdf(buildPrintDocument(getPrintEntries(),false));
+            } catch (error) { console.warn('Предварительная подготовка PDF', error); }
+        });
         overlay.querySelectorAll('[data-ege-print]').forEach(button => {
             button.addEventListener('click', () => {
                 const mode = button.dataset.egePrint;
