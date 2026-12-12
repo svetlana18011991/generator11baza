@@ -3637,7 +3637,8 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
         host.appendChild(status);
         button.onclick=()=>{try{
             const date=new Date(data.finished).toLocaleString('ru-RU');
-            const rows=data.rows, allRows=rows;
+            const rows=data.rows.map((r,i)=>({num:String(r.taskNum || i+1),status:r.status,topic:r.topic || ''}));
+            const allRows=rows;
         const diagnosticRows=rows.filter(r=>r.status==='wrong'||r.status==='empty');
         const diagnosticLines=diagnosticRows.map(r=>'№ '+r.num+' — '+(r.topic||'Повторить тему задания')+(r.status==='empty'?' (нет ответа)':' (ошибка)'));
             const canvas=document.createElement('canvas');canvas.width=900;
