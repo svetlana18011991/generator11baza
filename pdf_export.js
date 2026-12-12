@@ -150,7 +150,17 @@
       .ege-compact .ege-exam-task table :is(td,th) p {font-size:inherit!important;margin:0!important;}
       .ege-compact .ege-exam-column-content {max-width:none!important;min-width:0!important;}
     `;
+    style.textContent += `
+      .ege-exam-task .task-print-text :is(th,td) > div {min-width:0!important;max-width:100%!important;}
+      .ege-exam-task .task-print-text :is(th,td) > div > :is(svg,img:not(.ege-pdf-math)) {min-width:0!important;flex-shrink:1!important;max-width:100%!important;height:auto!important;}
+      .ege-exam-task .task-print-text {overflow-wrap:anywhere!important;}
+    `;
     doc.head.append(style);
+    // Older templates sometimes joined several inline formulae and all intervening prose.
+    for(const span of doc.querySelectorAll('.ege-exam-task span[style*="nowrap"]')){
+      if(span.querySelectorAll('img.ege-pdf-math').length>1)
+        span.style.setProperty('white-space','normal','important');
+    }
     const roots=Array.from(doc.querySelectorAll('.ege-compact .ege-exam-page[data-variant]'));
     const seen=new Set();
     for(const first of roots){
@@ -197,13 +207,27 @@
         }
         return Math.ceil((col+1)/2);
       }
-      let scale=1,used=layout(scale);
+      // Check the actual content after each candidate layout, including nested graphics.
+      function fit(scale) {
+        const used=layout(scale);
+        if(!used)return 0;
+        for(const a of areas.slice(0,used*2)){
+          const box=a.getBoundingClientRect();
+          if(a.scrollWidth>box.width+1)return 0;
+          for(const node of a.querySelectorAll('.ege-exam-unit, img, svg, table')){
+            const r=node.getBoundingClientRect();
+            if(r.width && r.height && (r.right>box.right+1 || r.left<box.left-1 || r.bottom>box.bottom+1))return 0;
+          }
+        }
+        return used;
+      }
+      let scale=1,used=fit(scale);
       if(!used){
         let lo=.5,hi=1;
-        while(!layout(lo)&&lo>.0625)lo/=2;
-        if(!layout(lo))throw Error('Не удалось разместить вариант на трёх листах.');
-        for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(layout(mid))lo=mid;else hi=mid;}
-        scale=lo;used=layout(scale);
+        while(!fit(lo)&&lo>.0625)lo/=2;
+        if(!fit(lo))throw Error('Не удалось разместить вариант на трёх листах.');
+        for(let i=0;i<14;i++){const mid=(lo+hi)/2;if(fit(mid))lo=mid;else hi=mid;}
+        scale=lo;used=fit(scale);
       }
       if(!used||used>3||areas.reduce((n,a)=>n+a.querySelectorAll('.ege-exam-task').length,0)!==count)
         throw Error('Нарушена компоновка варианта.');
