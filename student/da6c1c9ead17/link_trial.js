@@ -84,6 +84,33 @@
         out.push(themeIndex | (stickerIndex << 3));
         if (versioned) put(data.expires);
         put(data.n); put(timer); str(name); str(bgUrl); put(data.q.length);
+        // Pack small indices using only the bits required by this selection.
+        const compact = versioned && data.q.every(([tid,k,p,t]) =>
+            /^task([1-9]|1[0-9]|2[01])$/.test(tid) && k===0 &&
+            [p,t].every(v=>Number.isInteger(v)&&v>=0&&v<32768));
+        if (compact) {
+            const sequential = data.q.every(([tid],i)=>tid==='task'+(i+1));
+            const width = col => 32-Math.clz32(Math.max(...data.q.map(q=>q[col])));
+            const wp=width(2), wt=width(3), start=out.length;
+            out.push(wp*16+wt);
+            let bits=0, pending=0;
+            function write(v,w) {
+                pending |= v<<bits; bits+=w;
+                while(bits>=8){ out.push(pending&255); pending>>>=8; bits-=8; }
+            }
+            for(const [tid,k,p,t] of data.q){
+                if(!sequential) write(Number(tid.slice(4)),5);
+                write(p,wp);write(t,wt);
+            }
+            if(bits) out.push(pending);
+            if(out.length-start < data.q.length*3){
+                out[1] |= sequential ? 96 : 32;
+                const h=combinedFingerprint(data.q);
+                out.push(h&255,h>>>8&255,h>>>16&255,h>>>24);
+                return '3.'+data.release+'.'+toBase64(Uint8Array.from(out));
+            }
+            out.length=start;
+        }
         for (const entry of data.q) {
             const [tid, kind, pi, ti, fingerprint] = entry;
             const match = /^(task|archive_task)?([1-9][0-9]{0,2})$/.exec(tid);
@@ -131,12 +158,25 @@
             pos += length; return value;
         };
         const flags = byte(), appearance = byte();
-        if ((!versioned && flags & 128) || appearance & 224) throw new Error('Неизвестные настройки варианта.');
+        if ((!versioned && flags & 128) || (appearance & 224) && (!versioned || ![32,96].includes(appearance & 224))) throw new Error('Неизвестные настройки варианта.');
         const expires = versioned ? get() : null;
         const n = get(), timer = get(), name = str(), bg = str(), count = get();
         if (!count || count > MAX_TASKS) throw new Error('Некорректное число заданий.');
         const q = [];
-        for (let i = 0; i < count; i++) {
+        if(appearance & 32){
+            const widths=byte(), wp=widths>>4, wt=widths&15;
+            let pending=0,bits=0;
+            function read(w){
+                while(bits<w){pending|=byte()<<bits;bits+=8;}
+                const v=pending&((1<<w)-1);pending>>>=w;bits-=w;return v;
+            }
+            for(let i=0;i<count;i++){
+                const number=appearance&64 ? i+1 : read(5);
+                if(number<1||number>21) throw Error('Некорректный номер задания.');
+                q.push(['task'+number,0,read(wp),read(wt),null]);
+            }
+            if(pending) throw Error('Повреждён код варианта.');
+        } else for (let i = 0; i < count; i++) {
             const id = get(), type = (id >> 1) & 3, number = Math.floor(id / 8);
             if (type > 2 || number < 1 || number > 999) throw new Error('Некорректный номер задания.');
             const pi = get(), ti = get();
@@ -417,6 +457,12 @@
     } catch (e) {}
     // После загрузки всех JS с банком задач и инициализации элементов управления.
     if (location.hash.startsWith(PREFIX)) {
+        try {
+            const data=decode(location.hash.slice(PREFIX.length));
+            if(data.release && data.q.every(q=>/^task([1-9]|1[0-9]|2[01])$/.test(q[0]))) {
+                window.egeStudentBanks = new Set(data.q.map(q=>q[0]));
+            }
+        } catch (_) { /* openFromLink reports validation errors */ }
         window.addEventListener('load', () => setTimeout(openFromLink, 0), {once:true});
     }
 })();
