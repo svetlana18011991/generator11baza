@@ -23,6 +23,14 @@
     promise.catch(() => loaded.delete(key));
     return promise;
   }
+  const libraries = () => Promise.all(CDNS.map(([key,url])=>ensureLibrary(key,url)));
+  // Start fetching the two local dependencies while a variant is being assembled.
+  function warm(event) {
+    if (event.target.closest?.('.btn-random-variant,.btn-generate,.btn-pdf,[data-ege-print]'))
+      libraries().catch(()=>{});
+  }
+  document.addEventListener('pointerdown',warm,true);
+  document.addEventListener('click',warm,true);
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   async function waitAssets(doc) {
     await Promise.race([doc.fonts ? doc.fonts.ready : Promise.resolve(), pause(8000)]);
@@ -274,10 +282,7 @@
     const signal=job.controller.signal;
     let frame = null;
     try {
-      await Promise.all(CDNS.map(([key, url]) => ensureLibrary(key, url)));
       signal.throwIfAborted();
-      if (!window.jspdf || !window.jspdf.jsPDF || !window.html2canvas)
-        throw new Error('Библиотеки PDF не загрузились');
       // Override the generated document's automatic browser printing before its scripts run.
       const inject = '<script>window.print=function(){window.__egePDFReady=true;};<\\/script>'.replace('<\\/script>', '</script>');
       // Render print math using path-based SVG, not CHTML webfont glyphs.
@@ -292,12 +297,14 @@
       frame.title = 'Подготовка PDF';
       frame.setAttribute('aria-hidden', 'true');
       frame.style.cssText = 'position:fixed;left:-1600px;top:0;width:1200px;height:900px;border:0;pointer-events:none;opacity:0;';
-      await new Promise((resolve, reject) => {
+      await Promise.all([libraries(), new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('Не удалось открыть печатный макет')), 45000);
         frame.onload = () => {clearTimeout(timer); resolve();};
         frame.srcdoc = prepared;
         document.body.appendChild(frame);
-      });
+      })]);
+      signal.throwIfAborted();
+      if (!window.jspdf?.jsPDF || !window.html2canvas) throw new Error('Библиотеки PDF не загрузились');
       const doc = frame.contentDocument;
       if (!doc) throw new Error('Недоступен печатный документ');
       if (/window\.print\s*\(/.test(html)) {
@@ -464,8 +471,8 @@
         const w = fullExam ? 277 : paperW, h = fullExam ? 181 : paperH;
         // Encode now. Background iframe canvases can otherwise wait for an
         // idle JPEG encoding slot for each sheet, even after painting finishes.
-        const jpeg = canvas.toDataURL('image/jpeg',0.93);
-        pdf.addImage(jpeg, 'JPEG', x, y, w, h, undefined, 'FAST');
+        const jpeg = atob(canvas.toDataURL('image/jpeg',0.93).split(',')[1]);
+        pdf.addImage(jpeg, 'JPEG', x, y, w, h, 'sheet-'+n, 'FAST');
         const bounds = pages[n].getBoundingClientRect();
         for (const link of pages[n].querySelectorAll('a[href]')) {
           if (!/^https?:\/\//i.test(link.href)) continue;
