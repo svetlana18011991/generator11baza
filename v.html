@@ -24,7 +24,7 @@
     const manifest=await response.json();
     if(!version){if(Date.now()/1000>=manifest.legacy_until)return expired();version=manifest.legacy;}
     if(!/^[0-9a-f]{12}$/.test(version)||!Object.prototype.hasOwnProperty.call(manifest.versions,version))throw Error('Версия банка недоступна. Попросите учителя прислать новую ссылку.');
-    location.replace(new URL('student/'+version+'/generator.html'+hash,location.href).href);
+    location.replace(new URL('student/'+version+'/generator.html?report=20261213-2'+hash,location.href).href);
   } catch(e){fail('Не удалось открыть вариант',e.message||'Повторите попытку.');}
 })();
 </script></body></html>
