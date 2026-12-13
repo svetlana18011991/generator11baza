@@ -421,7 +421,7 @@ function generatePresentation3() {
     
     let taskSlides = window.currentGeneratedTasks.map((t, i) => `
         <div class="slide task-slide" style="background-image: url('${window.getEmbeddedAssetUrl('s1.png')}')">
-            <div style="position: absolute; top: calc(15% - 55px); left: 70%; transform: translateX(-50%); z-index: 30;">
+            <div class="neon-task-title" style="position: absolute; top: calc(15% - 55px); left: 70%; transform: translateX(-50%); z-index: 30;">
                 <h3 style="font-family: 'Caveat', cursive; font-size: 38px; color: #fff; text-shadow: 0 0 10px #9c27b0, 0 0 20px #9c27b0; margin: 0;">Задание ${i+1}</h3>
             </div>
             
@@ -1016,6 +1016,17 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             .pres-expand-task-btn { font-size: 12px; margin-bottom: 3px; }
         }
 
+        .task-slide.adaptive-expanded .task-right-side.adaptive-card>.adaptive-inner{justify-content:center!important;}
+        .task-slide.adaptive-expanded .task-right-side.adaptive-card>.adaptive-inner .task-text{flex:0 1 auto!important;}
+        .task-slide.adaptive-expanded .adaptive-inner .pres-check-zone{margin-top:clamp(8px,2vh,24px)!important;}
+        .task-slide.adaptive-expanded .adaptive-inner .task-text.adaptive-wide.single-picture .adaptive-columns{grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:3vw;padding:0 3vw;}
+        .task-slide.adaptive-expanded .adaptive-inner .task-text.single-picture .adaptive-visual .adaptive-zoomable{width:100%!important;height:var(--adaptive-media)!important;max-height:var(--adaptive-media)!important;object-fit:contain!important;}
+        .task-slide.adaptive-expanded .adaptive-inner .task-text.single-picture .adaptive-visual .svg-wrapper{height:auto!important;max-width:100%!important;}
+        .task-slide.adaptive-expanded .adaptive-inner .task-text.single-picture .adaptive-copy{line-height:1.36!important;}
+        .task-slide.adaptive-expanded .adaptive-inner .task-text.adaptive-wide.single-picture.more-copy .adaptive-columns{grid-template-columns:minmax(0,30fr) minmax(0,70fr);padding:0 1vw;gap:2vw;}
+        .task-slide.adaptive-expanded .adaptive-inner .task-text.single-picture.more-copy .adaptive-copy{line-height:1.26!important;}
+        .task-slide.adaptive-expanded .neon-task-title{left:50%!important;top:0!important;height:9%!important;display:flex;align-items:center;}
+        .task-slide.adaptive-expanded .neon-task-title h3{font-size:clamp(22px,4vh,38px)!important;}
         .adaptive-columns{display:block;min-width:0;}
         .adaptive-wide .adaptive-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:18px;margin:6px 0;}
         .adaptive-columns>div{min-width:0;}
@@ -1054,9 +1065,9 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         .task-slide.adaptive-expanded .task-right-side.adaptive-card{left:3%!important;right:3%!important;top:9%!important;bottom:7%!important;width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;padding:12px 20px!important;}
         .task-slide.adaptive-expanded .header-plate{top:0!important;left:50%!important;height:9vh!important;width:min(220px,40vw)!important;transform:translateX(-50%)!important;}
         .task-slide.adaptive-expanded .header-plate h3{font-size:clamp(18px,2.5vh,25px)!important;}
-        .task-slide.adaptive-expanded .task-right-side.adaptive-card>.adaptive-inner{justify-content:flex-start!important;}
-        .task-slide.adaptive-expanded .task-right-side.adaptive-card .task-text{flex:1 1 auto!important;}
-        .task-slide.adaptive-expanded .pres-check-zone{margin-top:auto!important;}
+
+
+
         .task-slide.adaptive-expanded .pres-footer{bottom:8px!important;font-size:18px!important;}
         .task-slide.adaptive-expanded .pres-expand-task-btn{margin:0 0 4px;}
         .task-slide.adaptive-draft .task-right-side.adaptive-card{top:10%!important;bottom:11%!important;width:46%!important;height:auto!important;min-height:0!important;max-height:none!important;transform:none!important;padding:10px 12px!important;}
@@ -1294,8 +1305,26 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         function adaptiveKey(e){if(e.key==='Enter'||e.key===' '){const v=e.target.closest('.adaptive-zoomable');if(v){e.preventDefault();e.stopPropagation();adaptiveZoom(v);}}}
         function adaptiveFit(root){
             if(!root.clientHeight)return;
+            root.style.removeProperty('line-height');
+            const slide=root.closest('.task-slide');
+            const expanded=slide.classList.contains('adaptive-expanded');
+            const simple=!root.querySelector('table,.graphmatch,.matching,.e713-matching,.adaptive-multi') && root.querySelectorAll('.adaptive-zoomable').length<=1;
+            const single=simple && !!root.querySelector('.adaptive-visual .adaptive-zoomable');
+            root.classList.toggle('single-picture',single && expanded);
+            root.classList.toggle('more-copy',single && (root.textContent||'').trim().length>420);
             const wide=root.clientWidth>=680;
             root.classList.toggle('adaptive-wide',wide);
+            if(simple && !slide.classList.contains('adaptive-draft') && innerWidth>=850){
+                const available=root.parentElement.clientHeight;
+                const base=parseFloat(root.style.fontSize);
+                const maxFont=Math.max(base,Math.min(42,Math.round(Math.min(innerHeight*.044,innerWidth*(expanded ? .023 : .021)))));
+                if(single && expanded){
+                    const height=Math.round(Math.min(available*.68,innerWidth*.32,540));
+                    root.style.setProperty('--adaptive-media',height+'px');
+                } else root.style.setProperty('--adaptive-media',Math.round(available*.55)+'px');
+                fitTextToBox(root,maxFont,base);
+                if(!isPresTextClipped(root))return;
+            }
             root.style.setProperty('--adaptive-media',Math.max(180,Math.min(440,Math.floor(root.clientHeight*.78)))+'px');
             // Use all available space before falling back to scroll; never squash the aspect ratio.
             let h=parseInt(root.style.getPropertyValue('--adaptive-media'));
