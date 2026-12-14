@@ -3554,75 +3554,6 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
     // Активируем код для превью внутри редактора
     eval(window.CANVAS_LOGIC_SCRIPT);
 
-    function egeStudentReport(data) {
-        const host = document.getElementById('res-box');
-        if (!host || host.querySelector('.ege-student-report')) return;
-        const panel = document.createElement('section');
-        panel.className = 'ege-student-report';
-        panel.style.cssText = 'margin-top:22px;padding:16px;border:1px solid #c7d2e4;border-radius:10px;background:#f7faff;text-align:left;font:16px/1.5 Arial,sans-serif;color:#17355c;overflow-wrap:anywhere';
-        const make = (tag, text, parent) => { const x=document.createElement(tag); x.textContent=text; parent.appendChild(x); return x; };
-        make('p','Шкатулка математических интерактивов',panel).style.cssText='font-weight:600;margin:0 0 8px';
-        make('h3','Передать результат учителю',panel);
-        const note=make('p', 'Отчёт создаётся на вашем устройстве без имени и почты ученика. Генератор не отправляет его автоматически. Поделитесь результатом через доступное приложение или скопируйте отчёт в переписку с учителем.',panel);
-        note.style.fontSize='14px';
-        const duration=String(Math.floor(data.seconds/60)).padStart(2,'0')+':'+String(data.seconds%60).padStart(2,'0');
-        const date=new Date(data.finished).toLocaleString('ru-RU');
-        const rows=data.rows.map((r,i)=>({num:String(r.taskNum||i+1),status:r.status,topic:String(r.topic||'')}));
-        const manual=(data.manualTasks||[]).map(String);
-        const groups=[['correct','Верно'],['wrong','Неверно'],['empty','Не решено']];
-        const list=kind=>rows.filter(r=>r.status===kind).map(r=>r.num).join(', ')||'—';
-        const summaries=groups.map(([kind,label])=>label+': '+list(kind));
-        if(manual.length) summaries.push('Ручная проверка: '+manual.join(', '));
-        const total=`Верно: ${data.correct} из ${rows.length}; неверно: ${data.wrong}; не решено: ${data.empty}`;
-        const second=manual.length?'Вторая часть: '+manual.length+' заданий. Оценка по полному решению учителем.':'';
-        make('p','Номера заданий в выданном варианте:',panel).style.fontWeight='bold';
-        summaries.forEach(line=>make('p',line,panel).style.margin='4px 0');
-        const diagnosticRows=rows.filter(r=>r.status==='wrong'||r.status==='empty');
-        const diagnosticLines=diagnosticRows.map(r=>'№ '+r.num+' — '+(r.topic||'Повторить тему задания')+(r.status==='empty'?' (нет ответа)':' (ошибка)'));
-        const grid=make('div','',panel);grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:6px;margin:12px 0';
-        const diagColors={correct:'#d6efdf',wrong:'#f9dada',empty:'#e3e7ec',manual:'#dbeafe'};
-        const diagMarks={correct:'✓',wrong:'✗',empty:'—',manual:'Р'};
-        rows.concat(manual.map(num=>({num,status:'manual'}))).sort((a,b)=>Number(a.num)-Number(b.num)).forEach(r=>{const cell=make('div',r.num+' '+(diagMarks[r.status]||'?'),grid);cell.style.cssText='text-align:center;padding:7px 2px;border-radius:6px;font-weight:600;background:'+(diagColors[r.status]||'#eee');});
-        if(diagnosticLines.length){make('h3','Рекомендуем повторить',panel).style.margin='14px 0 6px';diagnosticLines.forEach(line=>make('p',line,panel).style.margin='4px 0');}else if(rows.length){make('p','Все проверяемые задания решены верно!',panel);}
-        if(manual.length)make('p','Вторая часть: оценка только по полному решению.',panel).style.fontSize='14px';
-        const actions=make('div','',panel); actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:14px';
-        const status=make('p','',panel); status.setAttribute('role','status'); status.setAttribute('aria-live','polite');status.style.fontSize='14px';
-        const labels={correct:'верно',wrong:'неверно',empty:'не решено',manual:'ручная проверка'};
-        const allRows=rows.concat(manual.map(num=>({num,status:'manual'}))).sort((a,b)=>Number(a.num)-Number(b.num));
-        const details=allRows.map(r=>'№ '+r.num+' — '+(labels[r.status]||'не проверено'));
-        // Shared reports deliberately omit raw student inputs, which could contain personal data.
-        const header=['Шкатулка математических интерактивов','Результат самостоятельной работы',data.title,'Дата: '+date,'Время выполнения: '+duration,total,second].filter(Boolean);
-        const report=header.concat(['','Номера заданий в варианте:'],summaries,['','По заданиям:'],details,diagnosticLines.length?['','Рекомендуем повторить:',...diagnosticLines]:[]).join('\n');
-        const button=(text,fn)=>{const b=make('button',text,actions);b.type='button';b.style.cssText='padding:10px 14px;border:1px solid #235b8b;border-radius:7px;background:#235b8b;color:white;font:600 14px Arial,sans-serif;cursor:pointer';b.addEventListener('click',fn);return b;};
-        const copyReport=async()=>{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(report);status.textContent='Отчёт скопирован. Вставьте его в сообщение учителю.';return true;}catch(e){let area=panel.querySelector('textarea');if(!area){area=document.createElement('textarea');area.readOnly=true;area.style.cssText='width:100%;box-sizing:border-box;min-height:130px;margin-top:10px';panel.appendChild(area);}area.value=report;area.focus();area.select();try{if(document.execCommand('copy')){status.textContent='Отчёт скопирован.';return true;}}catch(e){}status.textContent='Выделите текст отчёта и скопируйте вручную.';return false;}};
-        if (typeof navigator.share === 'function') button('Поделиться результатами',async()=>{
-            try {
-                await navigator.share({title:'Результат самостоятельной работы',text:report});
-                status.textContent='Меню отправки закрыто. Убедитесь, что сообщение отправлено учителю.';
-            } catch (error) {
-                if (error && error.name === 'AbortError') {
-                    status.textContent='Отправка отменена. Можно скопировать отчёт или скачать карточку.';
-                    return;
-                }
-                const copied=await copyReport();
-                status.textContent=copied?'Меню отправки недоступно. Отчёт скопирован — вставьте его в сообщение учителю.':'Не удалось открыть меню отправки. Скопируйте текст отчёта вручную.';
-            }
-        });
-        button('Скопировать отчёт',copyReport);
-        button('Скачать карточку PNG',()=>{try{
-            const canvas=document.createElement('canvas');canvas.width=900;
-            const cols=7, gridRows=Math.ceil(allRows.length/cols);canvas.height=390+gridRows*66+(diagnosticLines.length?42+diagnosticLines.length*32:0);
-            const ctx=canvas.getContext('2d');ctx.fillStyle='#f4f7fb';ctx.fillRect(0,0,canvas.width,canvas.height);
-            ctx.fillStyle='#16365c';ctx.font='bold 25px Arial';ctx.fillText('Шкатулка математических интерактивов',36,38,828);ctx.font='bold 34px Arial';ctx.fillText('Результат работы',36,94);ctx.font='24px Arial';ctx.fillText(data.title,36,132,828);ctx.font='20px Arial';ctx.fillText(date+'  ·  Время: '+duration,36,166,828);
-            ctx.fillStyle='#187343';ctx.font='bold 48px Arial';ctx.fillText(data.correct+' / '+rows.length,36,225);ctx.fillStyle='#16365c';ctx.font='21px Arial';ctx.fillText('Неверно: '+data.wrong+'     Не решено: '+data.empty,36,261,828);ctx.font='18px Arial';if(second)ctx.fillText(second,36,292,828);
-            ctx.fillText('Номера заданий в варианте',36,322);ctx.fillText('+ верно     − неверно     · не решено     Р ручная проверка',36,350,828);
-            const colors={correct:'#d6efdf',wrong:'#f9dada',empty:'#e3e7ec',manual:'#dbeafe'};const marks={correct:'+',wrong:'−',empty:'·',manual:'Р'};
-            allRows.forEach((row,i)=>{const x=36+i%cols*119,y=366+Math.floor(i/cols)*66;ctx.fillStyle=colors[row.status]||'#e3e7ec';ctx.fillRect(x,y,110,54);ctx.fillStyle='#16365c';ctx.font='bold 22px Arial';ctx.fillText('№ '+row.num+'  '+(marks[row.status]||'?'),x+8,y+33,94);});
-            if(diagnosticLines.length){const y=390+gridRows*66;ctx.font='bold 23px Arial';ctx.fillText('Рекомендуем повторить',36,y,828);ctx.font='20px Arial';diagnosticLines.forEach((line,i)=>ctx.fillText(line,36,y+32*(i+1),828));}
-            const a=document.createElement('a');a.download='Результат_работы.png';a.href=canvas.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();status.textContent='Карточка подготовлена. Если скачивание не началось, используйте копирование отчёта.';
-        }catch(e){status.textContent='Не удалось создать карточку. Скопируйте отчёт.';}});
-        host.appendChild(panel);
-    }
     function egeLinkReport(data) {
         const host = document.getElementById('res-box');
         const duration = (data.seconds >= 3600 ? Math.floor(data.seconds/3600)+' ч ' : '') +
@@ -3751,7 +3682,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
         const EGE_REPORT_STARTED = Date.now();
         const EGE_REPORT_TOPICS = ${JSON.stringify(window.currentGeneratedTasks.map(t => t.prototypeTitle || '')).replace(/</g,'\\u003c')};
         const EGE_REPORT_TITLE = ${JSON.stringify(String(variantTitle)).replace(/</g,'\\u003c')};
-        ${window.__EGE_LINK_STUDENT_VIEWER === true ? egeLinkReport.toString().replace('function egeLinkReport(', 'function egeStudentReport(') : egeStudentReport.toString()}
+        ${egeLinkReport.toString()}
         let timerInterval; let timeLimit = ${timerValue} * 60; let timeSpent = 0; let isCountdown = timeLimit > 0;
 
         function setFeedback(taskNum, status, correctAns) {
@@ -3897,7 +3828,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
             document.getElementById('res-box').style.display = 'block';
             document.getElementById('btn-check').style.display = 'none';
             
-            egeStudentReport({title:EGE_REPORT_TITLE, finished, seconds:Math.max(0,Math.floor((finished-EGE_REPORT_STARTED)/1000)), correct:c, wrong:ic, empty:e, manualTasks:[], rows:taskStatistics});
+            egeLinkReport({title:EGE_REPORT_TITLE, finished, seconds:Math.max(0,Math.floor((finished-EGE_REPORT_STARTED)/1000)), correct:c, wrong:ic, empty:e, manualTasks:[], rows:taskStatistics});
             // Открываем все доступные разборы в конце
             document.querySelectorAll('.btn-help').forEach(btn => btn.style.display = 'inline-flex');
         }
