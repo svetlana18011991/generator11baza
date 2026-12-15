@@ -202,7 +202,6 @@
             if (!input.reportValidity()) return;
             window.safeGenerateVariant(event,input.valueAsNumber===1?'manual':'selection');
         });
-        generationControls.querySelector(':scope > button.btn-generate')?.remove();
         generationControls.prepend(row);
     }
 

@@ -1166,8 +1166,8 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
             <p>В генераторе доступны все 21 задание базового ЕГЭ по математике. Выберите один из трёх способов сборки.</p>
             <ul>
                 <li><strong>Полный вариант ЕГЭ.</strong> В верхнем блоке укажите количество вариантов от 1 до 40 и нажмите «Сгенерировать полные варианты». В каждом будет по одному заданию каждого номера с 1 по 21.</li>
-                <li><strong>Один набор для тренировки.</strong> Задайте количество задач напротив нужных номеров. Чтобы выбрать конкретные типы, нажмите «Настроить». Внизу нажмите «Сгенерировать выбранные задания».</li>
-                <li><strong>Несколько вариантов по одной выборке.</strong> Настройте номера, типы и количество задач. В нижнем поле «Количество вариантов» укажите число от 1 до 40 и нажмите «Создать варианты по выборке».</li>
+                <li><strong>Свой вариант.</strong> Укажите количество задач напротив нужных номеров. Чтобы выбрать конкретные типы, нажмите «Настроить». Внизу оставьте 1 в поле «Количество вариантов» и нажмите «Создать варианты по выборке».</li>
+                <li><strong>Несколько вариантов по одной выборке.</strong> Настройте номера, типы и количество задач. В нижнем поле «Количество вариантов» укажите число от 2 до 40 и нажмите «Создать варианты по выборке».</li>
             </ul>
             <p>Например, для пяти самостоятельных работ по семь задач выберите четыре задачи № 6 и три задачи № 8. Внизу укажите 5 вариантов. Генератор сначала использует разные типы и задачи. Если уникальных комбинаций меньше, чем вы запросили, он покажет, сколько вариантов удалось собрать.</p>
             <h3>Как проверить и изменить задания</h3>
@@ -1236,7 +1236,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
                 <button type="button" class="btn-random-variant ege-fast-btn" onclick="safeGenerateVariant(event,'full')">🎲 Сгенерировать полные варианты</button>
             </div>
             <div id="base-bank-readiness" class="base-bank-readiness" role="status" aria-live="polite">Проверка банка заданий…</div>
-            <div class="ege-fast-manual-tip">Нужны только отдельные задания? Отметьте их ниже и нажмите «Сгенерировать выбранные задания» под настройками. Количество вариантов наверху действует <b>только для полных вариантов 1–21</b>.</div>
+            <div class="ege-fast-manual-tip">Нужны отдельные задания? Выберите их ниже. Количество вариантов для своей выборки укажите под списком заданий.</div>
         </div>
         
         <div class="task-row">
@@ -1314,6 +1314,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
         </div>
 
 
+        <h2 style="margin:24px 0 12px;font-size:1.35rem">Соберите свой вариант</h2>
         <div id="task-total-panel" class="task-total-panel">
             <div class="task-total-text">📊 Набрано задач: <span id="task-total-count">0</span></div>
             <div class="task-total-actions">
@@ -1326,8 +1327,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
         <div id="dynamic-tasks"></div>
 
         <div id="generation-controls" class="ege-manual-generation">
-            <button type="button" class="btn-generate" onclick="safeGenerateVariant(event,'manual')">Сгенерировать выбранные задания</button>
-            <div class="ege-manual-hint">Собирает только отмеченные задания, в одном экземпляре. <a href="#ege-fast-variant-panel">Полный вариант 1–21 — наверху ↑</a></div>
+            <div class="ege-manual-hint">Для одного варианта оставьте 1. Для нескольких укажите число от 2 до 40. <a href="#ege-fast-variant-panel">Полный вариант 1–21 — наверху ↑</a></div>
         </div>
         <div id="ege-variant-switch" class="ege-variant-switch" aria-live="polite"></div>
         
@@ -4849,7 +4849,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
 
 
 
-<script src="ege_full_variants.js?v=20261213-prepare"></script>
+<script src="ege_full_variants.js?v=20261215-selection"></script>
 <script src="link_trial.js?v=20261213-compact"></script>
 </body>
 </html>
