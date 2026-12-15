@@ -413,12 +413,22 @@ if(window.__EGE_RELEASE.archive){if(!location.hash.startsWith('#student='))locat
         .theme-wrapper { padding: 40px 20px; min-height: 500px; position: relative; }
         .preview-paper { max-width: 800px; margin: 0 auto; background: rgba(255,255,255,0.95); padding: 40px; border-radius: 12px; color: #333; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
 
-        /* Схемы и повёрнутые стикеры не должны обрезаться контейнерами. */
-        #output-section .preview-paper svg,
-        #output-section .generated-task-diagram svg,
-        #output-section [class*="draft-diagram-card-"] svg {
+        /* Схемы и повёрнутые стикеры не должны обрезаться контейнерами.
+           SVG внутри MathJax — это формулы, а не чертежи. */
+        #output-section .preview-paper svg:not(mjx-container svg),
+        #output-section .generated-task-diagram svg:not(mjx-container svg),
+        #output-section [class*="draft-diagram-card-"] svg:not(mjx-container svg) {
             display: block;
             overflow: visible !important;
+        }
+        /* Строчные формулы и обозначения остаются в строке с текстом. */
+        #output-section .preview-paper mjx-container:not([display="true"]) {
+            display: inline-block !important;
+            white-space: nowrap !important;
+            vertical-align: baseline;
+        }
+        #output-section .preview-paper mjx-container > svg {
+            display: inline !important;
         }
         #output-section .generated-task-block,
         #output-section .generated-task-diagram,
@@ -2515,6 +2525,8 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
         if (!root || !root.querySelectorAll) return;
 
         root.querySelectorAll('svg').forEach(svg => {
+            // MathJax сам рассчитывает размеры и базовую линию формул.
+            if (svg.closest('mjx-container')) return;
             if (svg.dataset.safePaddingApplied === '1') {
                 svg.style.overflow = 'visible';
                 return;
