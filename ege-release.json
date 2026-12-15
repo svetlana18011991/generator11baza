@@ -1,5 +1,5 @@
 {
-  "active": "035b846d8f8d",
+  "active": "db2c66ad85dc",
   "legacy": "00a67ccf6340",
   "legacy_until": 0,
   "versions": {
@@ -111,9 +111,6 @@
     "0d816960e524": {
       "retired": 1797313914
     },
-    "db2c66ad85dc": {
-      "retired": 1797353466
-    },
-    "035b846d8f8d": {}
+    "db2c66ad85dc": {}
   }
 }

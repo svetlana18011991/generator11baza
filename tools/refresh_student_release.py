@@ -12,7 +12,7 @@ manifest = json.loads(manifest_file.read_text())
 old = manifest['active']
 versions = manifest['versions']
 template = root / 'student' / old
-files = sorted({p.name for p in template.iterdir() if p.is_file()} | {p.name for p in root.glob('task*.js')} | {p.name for p in root.glob('reference*.js')})
+files = sorted({p.name for p in template.iterdir() if p.is_file()} | {p.name for p in root.glob('task*.js')})
 files.remove('student-release.js')
 files = [name for name in files if (root / name).is_file()]
 digest = hashlib.sha256()
