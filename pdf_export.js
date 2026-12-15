@@ -60,14 +60,14 @@
     doc.head.appendChild(css);
   }
   function paginatePlain(doc, main = doc.querySelector('main.print-page')) {
-    const origin = main || doc.body;
     const header = main ? main.querySelector('header.print-header') : doc.querySelector('h2');
     const footer = doc.querySelector('#print-footer-fixed');
     const all = main ? [...main.querySelectorAll('h3, .task-print-block')] :
       [...doc.body.children].filter(el => !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName));
     const holder = doc.createElement('div');
     holder.style.cssText = 'margin:0;padding:0;width:210mm;background:#fff;';
-    origin.replaceWith(holder);
+    if (main) main.replaceWith(holder);
+    else doc.body.replaceChildren(holder);
     let page, content;
     function newPage(first) {
       page = doc.createElement('section'); page.className = 'ege-direct-pdf-sheet';
