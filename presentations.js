@@ -1081,6 +1081,15 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         .task-slide.adaptive-expanded .adaptive-custom-plate,.task-slide.adaptive-draft .adaptive-custom-plate{top:0!important;left:50%!important;height:8vh!important;min-height:0!important;padding:2px 18px!important;display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;font-size:clamp(18px,2.7vh,26px)!important;}
         .task-slide.adaptive-expanded .adaptive-custom-plate>div,.task-slide.adaptive-draft .adaptive-custom-plate>div{font-size:clamp(18px,2.7vh,26px)!important;}
         @media(max-width:850px){.task-slide.adaptive-draft .task-right-side.adaptive-card:not(.adaptive-left),.task-slide.adaptive-draft .task-right-side.adaptive-left{left:2%!important;right:2%!important;}.task-slide.adaptive-draft .pres-canvas-box{max-height:calc(100% - 85px);}.task-slide .adaptive-custom-plate{top:0!important;height:8vh!important;padding:2px 12px!important;font-size:20px!important;}.task-slide .adaptive-custom-plate>div{font-size:20px!important;}}
+        .short-content{position:relative;text-align:center;line-height:1.45;}
+        .short-content mjx-container{position:relative;}
+        .short-content>div,.short-content>p{box-sizing:border-box;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;text-align:center!important;font-size:inherit!important;}
+        .task-right-side.adaptive-card .task-text{box-sizing:border-box!important;}
+        .task-slide.short-question:not(.adaptive-expanded):not(.adaptive-draft) .task-text{text-align:center!important;padding:8px 4px!important;overflow-wrap:anywhere;}
+        @media(min-width:851px) and (min-height:560px){
+            .task-slide.short-question:not(.adaptive-expanded):not(.adaptive-draft) .task-right-side.adaptive-card{bottom:auto!important;height:auto!important;min-height:clamp(190px,29vh,275px)!important;max-height:65vh!important;padding:clamp(20px,4vh,42px) 20px!important;}
+            .task-slide.short-question:not(.adaptive-expanded):not(.adaptive-draft) .task-right-side.adaptive-card>.adaptive-inner{height:auto!important;max-height:54vh!important;}
+        }
     </style>
 </head>
 <body>
@@ -1317,7 +1326,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             if(simple && !slide.classList.contains('adaptive-draft') && innerWidth>=850){
                 const available=root.parentElement.clientHeight;
                 const base=parseFloat(root.style.fontSize);
-                const maxFont=Math.max(base,Math.min(42,Math.round(Math.min(innerHeight*.044,innerWidth*(expanded ? .023 : .021)))));
+                const maxFont=Math.max(base,Math.min(42,Math.round(Math.min(innerHeight*.044,innerWidth*(slide.classList.contains('short-question') ? .026 : expanded ? .023 : .021)))));
                 if(single && expanded){
                     const height=Math.round(Math.min(available*.68,innerWidth*.32,540));
                     root.style.setProperty('--adaptive-media',height+'px');
@@ -1344,6 +1353,14 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
                 if(draw)new MutationObserver(()=>fitCurrentSlideText()).observe(draw,{attributes:true,attributeFilter:['style']});
             }
             slide.classList.toggle('adaptive-draft',drafting);
+            slide.classList.toggle('short-question',!root.querySelector('.adaptive-zoomable,table,.matching,.graphmatch,.e713-matching,.svg-wrapper') && root.textContent.trim().length<=180);
+            if(slide.classList.contains('short-question') && !root.querySelector(':scope > .short-content')){
+                const content=document.createElement('div');
+                content.className='short-content';
+                content.style.display='flow-root';
+                while(root.firstChild)content.appendChild(root.firstChild);
+                root.appendChild(content);
+            }
             slide.classList.toggle('adaptive-expanded',!drafting && (root.querySelector('.adaptive-columns')!==null || root.querySelector('table')!==null || (root.textContent||'').trim().length>420 || root.querySelectorAll('.adaptive-zoomable').length>1 || card.dataset.manualWide==='1'));
             card.classList.remove('pres-long-task');
             let expand=card.querySelector('.pres-expand-task-btn');
@@ -1351,7 +1368,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             expand.hidden=true;
             root.style.setProperty('font-size',(drafting?17:Math.min(22,Math.max(17,Math.round(innerHeight*.027))))+'px','important');
             adaptiveFit(root);
-            if(isPresTextClipped(root) && !drafting && !slide.classList.contains('adaptive-expanded')){slide.classList.add('adaptive-expanded');adaptiveFit(root);}
+            if((isPresTextClipped(root) || card.firstElementChild.scrollHeight>card.firstElementChild.clientHeight+3) && !drafting && !slide.classList.contains('adaptive-expanded')){slide.classList.add('adaptive-expanded');adaptiveFit(root);}
             if(isPresTextClipped(root)){root.style.setProperty('font-size','16px','important');adaptiveFit(root);}
             expand.hidden=!isPresTextClipped(root);
             expand.textContent=slide.classList.contains('adaptive-expanded')?'↗ Показать условие полностью':'⛶ Развернуть задание';
