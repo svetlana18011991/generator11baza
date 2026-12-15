@@ -1649,7 +1649,7 @@ window.database.task16 = {
       "desc": "Вложенные логарифмы",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите значение выражения \\(\\log_{2}(\\log_{3}81)\\).</p>",
-      "theory_sol": "<p>Сначала вычислим внутренний логарифм.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[\\log_{2}(\\log_{3}81)\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[=\\log_{2}4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[=2\\]</div><p><b>Ответ:</b> 2.</p>",
+      "theory_sol": "<p>Сначала определим, в какую степень нужно возвести 3, чтобы получить 81. Так как \\(3^4=81\\), внутренний логарифм равен 4.</p><p>Теперь найдём \\(\\log_2 4\\). Из равенства \\(2^2=4\\) следует, что \\(\\log_2 4=2\\).</p><p><b>Ответ:</b> 2.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 16.41",
       "source_page": 218,
       "tasks": [
@@ -1690,7 +1690,7 @@ window.database.task16 = {
       "desc": "Логарифм суммы",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите значение выражения \\(\\log_{2}(\\log_{3}9+6)\\).</p>",
-      "theory_sol": "<p>Сначала вычислим внутренний логарифм.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[\\log_{2}(\\log_{3}9+6)\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[=\\log_{2}(2+6)\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[=\\log_{2}8\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75;font-size:1.05em\">\\[=3\\]</div><p><b>Ответ:</b> 3.</p>",
+      "theory_sol": "<p>Так как \\(3^2=9\\), внутренний логарифм \\(\\log_3 9\\) равен 2. Поэтому аргумент внешнего логарифма равен 2 + 6 = 8.</p><p>Теперь нужно найти, в какую степень возвести 2, чтобы получить 8. Так как \\(2^3=8\\), получаем \\(\\log_2 8=3\\).</p><p><b>Ответ:</b> 3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 16.42",
       "source_page": 218,
       "tasks": [

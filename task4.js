@@ -8,7 +8,7 @@ window.database.task4 = {
       "desc": "Закон Гука — удлинение пружины",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Закон Гука можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[F=kx,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐹 — сила (в ньютонах), с которой растягивают пружину, 𝑥 — абсолютное удлинение пружины (в метрах), а 𝑘 — коэффициент упругости (в Н/м). Пользуясь этой формулой, найдите 𝑥 (в метрах), если 𝐹= 38 Н и 𝑘= 2 Н/м.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[x=\\dfrac{F}{k}=\\dfrac{38}{2}=19\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 19.</p>",
+      "theory_sol": "<p>В равенстве F = kx неизвестное x умножено на k. Чтобы найти x, разделим обе части на k = 2.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[x=\\dfrac{F}{k}=\\dfrac{38}{2}=19\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 19.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Закон Гука можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[F=kx,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐹 — сила (в ньютонах), с которой растягивают пружину, 𝑥 — абсолютное удлинение пружины (в метрах), а 𝑘 — коэффициент упругости (в Н/м). Пользуясь этой формулой, найдите 𝑥 (в метрах), если 𝐹= 28 Н и 𝑘= 4 Н/м.</p>",
@@ -42,7 +42,7 @@ window.database.task4 = {
       "desc": "Второй закон Ньютона — масса тела",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Второй закон Ньютона можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[F=ma,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐹 — сила (в ньютонах), действующая на тело, 𝑚 — его масса (в килограммах), 𝑎 — ускорение (в м/с²), с которым движется тело. Найдите 𝑚 (в килограммах), если 𝐹= 188 Н и 𝑎= 47 м/с².</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[m=\\dfrac{F}{a}=\\dfrac{188}{47}=4\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
+      "theory_sol": "<p>Из второго закона Ньютона F = ma выразим массу. Для этого разделим силу на ускорение, которое по условию равно 47 м/с².</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[m=\\dfrac{F}{a}=\\dfrac{188}{47}=4\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Второй закон Ньютона можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[F=ma,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐹 — сила (в ньютонах), действующая на тело, 𝑚 — его масса (в килограммах), 𝑎 — ускорение (в м/с²), с которым движется тело. Найдите 𝑚 (в килограммах), если 𝐹= 153 Н и 𝑎= 17 м/с².</p>",
@@ -76,7 +76,7 @@ window.database.task4 = {
       "desc": "Стоимость колодца из колец",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">В фирме «Родник» стоимость (в рублях) колодца из железобетонных колец рассчитывается по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[C=6000+4100n,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑛 — число колец, установленных при копании колодца. Пользуясь этой формулой, рассчитайте стоимость колодца из 5 колец. Ответ укажите в рублях.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[C=6000+4100\\cdot5=26500\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 26 500.</p>",
+      "theory_sol": "<p>Стоимость складывается из постоянной части 6000 рублей и платы за кольца. За пять колец нужно заплатить 4100 · 5 = 20 500 рублей.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[C=6000+4100\\cdot5=26500\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 26 500.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В фирме «Родник» стоимость (в рублях) колодца из железобетонных колец рассчитывается по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[C=6000+4100n,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑛 — число колец, установленных при копании колодца. Пользуясь этой формулой, рассчитайте стоимость колодца из 4 колец. Ответ укажите в рублях.</p>",
@@ -110,7 +110,7 @@ window.database.task4 = {
       "desc": "Стоимость поездки на такси",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">В фирме «Эх, прокачу!» стоимость поездки на такси длительностью меньше 5 минут составляет 150 рублей. Если поездка длится 5 минут или дольше, то её стоимость (в рублях) рассчитывается по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[C=150+11(t-5),\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑡 — длительность поездки, выраженная в минутах (𝑡≥5). Пользуясь этой формулой, рассчитайте стоимость 9-минутной поездки. Ответ дайте в рублях.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[C=150+11(9-5)=150+44=194\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 194.</p>",
+      "theory_sol": "<p>Поездка длится 9 минут, поэтому применяем формулу для поездок от 5 минут. Дополнительно оплачиваются 9 − 5 = 4 минуты по 11 рублей.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[C=150+11(9-5)=150+44=194\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 194.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">В фирме «Эх, прокачу!» стоимость поездки на такси длительностью меньше 5 минут составляет 150 рублей. Если поездка длится 5 минут или дольше, то её стоимость (в рублях) рассчитывается по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[C=150+11(t-5),\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑡 — длительность поездки, выраженная в минутах (𝑡≥5). Пользуясь этой формулой, рассчитайте стоимость 10-минутной поездки. Ответ дайте в рублях.</p>",
@@ -144,7 +144,7 @@ window.database.task4 = {
       "desc": "Сумма углов многоугольника",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Сумма углов выпуклого многоугольника вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\Sigma=(n-2)\\pi,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑛 — количество его углов. Пользуясь этой формулой, найдите 𝑛, если Σ = 9𝜋.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[9\\pi=(n-2)\\pi\\ \\Rightarrow\\ n=9+2=11\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 11.</p>",
+      "theory_sol": "<p>Сумма углов равна 9π. Приравняем её к выражению (n − 2)π. После деления обеих частей на π получим n − 2 = 9.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[9\\pi=(n-2)\\pi\\ \\Rightarrow\\ n=9+2=11\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 11.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Сумма углов выпуклого многоугольника вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\Sigma=(n-2)\\pi,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑛 — количество его углов. Пользуясь этой формулой, найдите 𝑛, если Σ = 6𝜋.</p>",
@@ -178,7 +178,7 @@ window.database.task4 = {
       "desc": "Потенциальная энергия тела",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Потенциальная энергия тела (в джоулях) в поле тяготения Земли вблизи её поверхности вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[E=mgh,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑚 — масса тела (в килограммах), 𝑔 — ускорение свободного падения (в м/с²), а ℎ— высота (в метрах), на которой находится это тело, относительно поверхности. Пользуясь этой формулой, найдите 𝑚 (в килограммах), если 𝑔= 9,8 м/с², ℎ= 5 м, а 𝐸= 196 Дж.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[m=\\dfrac E{gh}=\\dfrac{196}{9{,}8\\cdot5}=4\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
+      "theory_sol": "<p>В равенстве E = mgh масса умножена на произведение gh. Вычислим его значение 9,8 · 5 = 49 и разделим энергию на 49.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[m=\\dfrac E{gh}=\\dfrac{196}{9{,}8\\cdot5}=4\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Потенциальная энергия тела (в джоулях) в поле тяготения Земли вблизи её поверхности вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[E=mgh,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑚 — масса тела (в килограммах), 𝑔 — ускорение свободного падения (в м/с²), а ℎ— высота (в метрах), на которой находится это тело, относительно поверхности. Пользуясь этой формулой, найдите 𝑚 (в килограммах), если 𝑔= 9,8 м/с², ℎ= 0,5 м, а 𝐸= 49 Дж.</p>",
@@ -212,7 +212,7 @@ window.database.task4 = {
       "desc": "Температура Цельсия → Фаренгейта",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Чтобы перевести температуру из шкалы Цельсия в шкалу Фаренгейта, пользуются формулой</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[t_F=1{,}8t_C+32,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑡𝐶 — температура в градусах по шкале Цельсия, 𝑡𝐹 — температура в градусах по шкале Фаренгейта. Скольким градусам по шкале Фаренгейта соответствует 5 градусов по шкале Цельсия?</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[t_F=1{,}8\\cdot5+32=41\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 41.</p>",
+      "theory_sol": "<p>Переведём 5 градусов Цельсия в градусы Фаренгейта. Сначала умножим 5 на 1,8, затем к полученным 9 прибавим 32.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[t_F=1{,}8\\cdot5+32=41\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 41.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Чтобы перевести температуру из шкалы Цельсия в шкалу Фаренгейта, пользуются формулой</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[t_F=1{,}8t_C+32,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑡𝐶 — температура в градусах по шкале Цельсия, 𝑡𝐹 — температура в градусах по шкале Фаренгейта. Скольким градусам по шкале Фаренгейта соответствует −44 градусов по шкале Цельсия?</p>",
@@ -246,7 +246,7 @@ window.database.task4 = {
       "desc": "Температура Фаренгейта → Цельсия",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Перевести температуру из шкалы Фаренгейта в шкалу Цельсия позволяет формула</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[t_C=\\dfrac{5}{9}(t_F-32),\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑡𝐶 — температура в градусах по шкале Цельсия, 𝑡𝐹 — температура в градусах по шкале Фаренгейта. Скольким градусам по шкале Цельсия соответствует 95 градусов по шкале Фаренгейта?</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[t_C=\\dfrac59(95-32)=\\dfrac59\\cdot63=35\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 35.</p>",
+      "theory_sol": "<p>По формуле перевода в градусы Цельсия сначала вычитаем 32 из 95. Полученную разность 63 делим на 9 и умножаем на 5.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[t_C=\\dfrac59(95-32)=\\dfrac59\\cdot63=35\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 35.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Перевести температуру из шкалы Фаренгейта в шкалу Цельсия позволяет формула</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[t_C=\\dfrac{5}{9}(t_F-32),\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑡𝐶 — температура в градусах по шкале Цельсия, 𝑡𝐹 — температура в градусах по шкале Фаренгейта. Скольким градусам по шкале Цельсия соответствует 50 градусов по шкале Фаренгейта?</p>",
@@ -280,7 +280,7 @@ window.database.task4 = {
       "desc": "Количество теплоты при нагревании",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Количество теплоты (в джоулях), полученное однородным телом при нагревании, вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[Q=cm(t_2-t_1),\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑐 — удельная теплоёмкость (в \\(\\dfrac{\\text{Дж}}{\\text{кг}\\cdot\\text{К}}\\)), 𝑚 — масса тела (в килограммах), 𝑡1 — начальная температура тела (в кельвинах), а 𝑡2 — конечная температура тела (в кельвинах). Пользуясь этой формулой, найдите 𝑄 (в джоулях), если 𝑡2 = 509 К, 𝑐= 400 \\(\\dfrac{\\text{Дж}}{\\text{кг}\\cdot\\text{К}}\\), 𝑚= 2 кг и 𝑡1 = 505 К.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[Q=400\\cdot2\\cdot(509-505)=3200\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 3200.</p>",
+      "theory_sol": "<p>Найдём изменение температуры. Из конечного значения вычтем начальное, получим 509 − 505 = 4. Умножим эту разность на массу и удельную теплоёмкость.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[Q=400\\cdot2\\cdot(509-505)=3200\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 3200.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Количество теплоты (в джоулях), полученное однородным телом при нагревании, вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[Q=cm(t_2-t_1),\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑐 — удельная теплоёмкость (в \\(\\dfrac{\\text{Дж}}{\\text{кг}\\cdot\\text{К}}\\)), 𝑚 — масса тела (в килограммах), 𝑡1 — начальная температура тела (в кельвинах), а 𝑡2 — конечная температура тела (в кельвинах). Пользуясь этой формулой, найдите 𝑄 (в джоулях), если 𝑡2 = 409 К, 𝑐= 450 \\(\\dfrac{\\text{Дж}}{\\text{кг}\\cdot\\text{К}}\\), 𝑚= 4 кг и 𝑡1 = 405 К.</p>",
@@ -314,7 +314,7 @@ window.database.task4 = {
       "desc": "Длина шага и пройденное расстояние",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Зная длину своего шага, человек может приближённо подсчитать пройденное им расстояние 𝑠 по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[s=nl,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑛 — число шагов, 𝑙 — длина шага. Какое расстояние прошёл человек, если 𝑙= 50 см, 𝑛= 1600? Ответ дайте в метрах.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[s=1600\\cdot50=80000\\text{ см}=800\\text{ м}\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 800.</p>",
+      "theory_sol": "<p>Длина шага дана в сантиметрах. Умножив её на число шагов, получим расстояние в сантиметрах. Для перевода в метры разделим его на 100.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[s=1600\\cdot50=80000\\text{ см}=800\\text{ м}\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 800.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Зная длину своего шага, человек может приближённо подсчитать пройденное им расстояние 𝑠 по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[s=nl,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑛 — число шагов, 𝑙 — длина шага. Какое расстояние прошёл человек, если 𝑙= 50 см, 𝑛= 1100? Ответ дайте в метрах.</p>",
@@ -348,7 +348,7 @@ window.database.task4 = {
       "desc": "Эхолокация — расстояние до объекта",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Эхолокация — это способ определения расстояния до объекта при помощи звуковой волны. В морской практике для определения расстояния до объекта в толще воды используют формулу</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[h=\\dfrac{vt}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где ℎ— расстояние до объекта (в метрах), 𝑣 — скорость звука в воде (в м/с), 𝑡 — время между моментом отправления и приёмом отправленного звукового сигнала (в секундах). Найдите расстояние до объекта на дне моря, если после отправления звукового сигнала он был принят через 3 с, скорость звука в морской воде 1500 м/с. Ответ выразите в метрах.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[h=\\dfrac{1500\\cdot3}{2}=2250\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 2250.</p>",
+      "theory_sol": "<p>Звук проходит путь до объекта и обратно. За 3 секунды он проходит 1500 · 3 = 4500 м. Расстояние до объекта равно половине этого пути.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[h=\\dfrac{1500\\cdot3}{2}=2250\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 2250.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Эхолокация — это способ определения расстояния до объекта при помощи звуковой волны. В морской практике для определения расстояния до объекта в толще воды используют формулу</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[h=\\dfrac{vt}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где ℎ— расстояние до объекта (в метрах), 𝑣 — скорость звука в воде (в м/с), 𝑡 — время между моментом отправления и приёмом отправленного звукового сигнала (в секундах). Найдите расстояние до объекта на дне моря, если после отправления звукового сигнала он был принят через 3 с, скорость звука в морской воде 1520 м/с. Ответ выразите в метрах.</p>",
@@ -382,7 +382,7 @@ window.database.task4 = {
       "desc": "Мощность тока — вычисление мощности",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Мощность постоянного тока (в ваттах) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[P=I^2R,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐼 — сила тока (в амперах), 𝑅 — сопротивление (в омах). Пользуясь этой формулой, найдите 𝑃 (в ваттах), если 𝑅= 2 Ом и 𝐼= 8,5 А.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[P=8{,}5^2\\cdot2=144{,}5\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 144,5.</p>",
+      "theory_sol": "<p>В формуле мощности в квадрат возводится сила тока. Сначала вычислим 8,5² = 72,25, затем умножим на сопротивление.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[P=8{,}5^2\\cdot2=144{,}5\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 144,5.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Мощность постоянного тока (в ваттах) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[P=I^2R,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐼 — сила тока (в амперах), 𝑅 — сопротивление (в омах). Пользуясь этой формулой, найдите 𝑃 (в ваттах), если 𝑅= 5 Ом и 𝐼= 7 А.</p>",
@@ -416,7 +416,7 @@ window.database.task4 = {
       "desc": "Мощность тока — сопротивление",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Мощность постоянного тока (в ваттах) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[P=I^2R,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐼 — сила тока (в амперах), 𝑅 — сопротивление (в омах). Пользуясь этой формулой, найдите 𝑅 (в омах), если 𝑃= 180 Вт и 𝐼= 6 А.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[R=\\dfrac{P}{I^2}=\\dfrac{180}{6^2}=5\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 5.</p>",
+      "theory_sol": "<p>Из равенства P = I²R выразим сопротивление. Для этого разделим мощность на квадрат силы тока, то есть на 6² = 36.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[R=\\dfrac{P}{I^2}=\\dfrac{180}{6^2}=5\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 5.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Мощность постоянного тока (в ваттах) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[P=I^2R,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐼 — сила тока (в амперах), 𝑅 — сопротивление (в омах). Пользуясь этой формулой, найдите 𝑅 (в омах), если 𝑃= 6,75 Вт и 𝐼= 1,5 А.</p>",
@@ -450,7 +450,7 @@ window.database.task4 = {
       "desc": "Работа постоянного тока",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Работа постоянного тока (в джоулях) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[A=I^2Rt,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐼 — сила тока (в амперах), 𝑅 — сопротивление (в омах), 𝑡 — время (в секундах). Пользуясь этой формулой, найдите 𝐴 (в джоулях), если 𝑡= 5 с, 𝐼= 2 А и 𝑅= 13 Ом.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[A=2^2\\cdot13\\cdot5=260\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 260.</p>",
+      "theory_sol": "<p>В формуле работы в квадрат возводится только сила тока. Получаем 2² = 4. Умножим это число на сопротивление и время.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[A=2^2\\cdot13\\cdot5=260\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 260.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Работа постоянного тока (в джоулях) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[A=I^2Rt,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐼 — сила тока (в амперах), 𝑅 — сопротивление (в омах), 𝑡 — время (в секундах). Пользуясь этой формулой, найдите 𝐴 (в джоулях), если 𝑡= 2 с, 𝐼= 6 А и 𝑅= 5 Ом.</p>",
@@ -484,7 +484,7 @@ window.database.task4 = {
       "desc": "Центростремительное ускорение",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Ускорение тела (в м/с²) при равномерном движении по окружности можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[a=\\omega^2R,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝜔 — угловая скорость вращения (в с−1), а 𝑅 — радиус окружности (в метрах). Пользуясь этой формулой, найдите 𝑎 (в м/с²), если 𝑅= 4 м и 𝜔= 7 с−1.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=7^2\\cdot4=196\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 196.</p>",
+      "theory_sol": "<p>Квадрат угловой скорости равен 7² = 49. Для вычисления ускорения умножим это число на радиус окружности.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=7^2\\cdot4=196\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 196.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Ускорение тела (в м/с²) при равномерном движении по окружности можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[a=\\omega^2R,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝜔 — угловая скорость вращения (в с−1), а 𝑅 — радиус окружности (в метрах). Пользуясь этой формулой, найдите 𝑎 (в м/с²), если 𝑅= 0,5 м и 𝜔= 12 с−1.</p>",
@@ -518,7 +518,7 @@ window.database.task4 = {
       "desc": "Кинетическая энергия тела",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Кинетическая энергия тела (в джоулях) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[E=\\dfrac{mv^2}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑚 — масса тела (в килограммах), а 𝑣 — его скорость (в м/с). Пользуясь этой формулой, найдите 𝐸 (в джоулях), если 𝑣= 4 м/с и 𝑚= 9 кг.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[E=\\dfrac{9\\cdot4^2}{2}=72\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 72.</p>",
+      "theory_sol": "<p>В формуле кинетической энергии сначала возведём скорость в квадрат. Получаем 4² = 16. Умножим 16 на массу и разделим произведение пополам.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[E=\\dfrac{9\\cdot4^2}{2}=72\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 72.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Кинетическая энергия тела (в джоулях) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[E=\\dfrac{mv^2}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑚 — масса тела (в килограммах), а 𝑣 — его скорость (в м/с). Пользуясь этой формулой, найдите 𝐸 (в джоулях), если 𝑣= 3 м/с и 𝑚= 12 кг.</p>",
@@ -552,7 +552,7 @@ window.database.task4 = {
       "desc": "Энергия заряженного конденсатора",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Энергия заряженного конденсатора 𝑊 (в Дж) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[W=\\dfrac{CU^2}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐶 — ёмкость конденсатора (в Ф), а 𝑈 — разность потенциалов на обкладках конденсатора (в В). Найдите 𝑊 (в Дж), если 𝐶= 10−4 Ф и 𝑈= 14 В.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[W=\\dfrac{10^{-4}\\cdot14^2}{2}=0{,}0098\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,0098.</p>",
+      "theory_sol": "<p>Квадрат напряжения равен 14² = 196. После деления на 2 получаем 98. Осталось умножить 98 на ёмкость 10⁻⁴ = 0,0001.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[W=\\dfrac{10^{-4}\\cdot14^2}{2}=0{,}0098\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,0098.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Энергия заряженного конденсатора 𝑊 (в Дж) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[W=\\dfrac{CU^2}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐶 — ёмкость конденсатора (в Ф), а 𝑈 — разность потенциалов на обкладках конденсатора (в В). Найдите 𝑊 (в Дж), если 𝐶= 10−4 Ф и 𝑈= 8 В.</p>",
@@ -586,7 +586,7 @@ window.database.task4 = {
       "desc": "Мощность тока через напряжение",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Мощность постоянного тока (в ваттах) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[P=\\dfrac{U^2}{R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑈 — напряжение (в вольтах), 𝑅 — сопротивление (в омах). Пользуясь этой формулой, найдите 𝑃 (в ваттах), если 𝑅= 6 Ом и 𝑈= 12 В.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[P=\\dfrac{12^2}{6}=24\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 24.</p>",
+      "theory_sol": "<p>По формуле мощности квадрат напряжения нужно разделить на сопротивление. Числитель равен 12² = 144, знаменатель равен 6.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[P=\\dfrac{12^2}{6}=24\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 24.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Мощность постоянного тока (в ваттах) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[P=\\dfrac{U^2}{R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑈 — напряжение (в вольтах), 𝑅 — сопротивление (в омах). Пользуясь этой формулой, найдите 𝑃 (в ваттах), если 𝑅= 6 Ом и 𝑈= 18 В.</p>",
@@ -620,7 +620,7 @@ window.database.task4 = {
       "desc": "Работа тока через напряжение",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Работа постоянного тока (в джоулях) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[A=\\dfrac{U^2t}{R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑈 — напряжение (в вольтах), 𝑅 — сопротивление (в омах), 𝑡 — время (в секундах). Пользуясь этой формулой, найдите 𝐴 (в джоулях), если 𝑡= 3 с, 𝑈= 10 В и 𝑅= 12 Ом.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[A=\\dfrac{10^2\\cdot3}{12}=25\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 25.</p>",
+      "theory_sol": "<p>Квадрат напряжения равен 10² = 100. Умножим его на время, затем разделим полученные 300 на сопротивление.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[A=\\dfrac{10^2\\cdot3}{12}=25\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 25.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Работа постоянного тока (в джоулях) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[A=\\dfrac{U^2t}{R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑈 — напряжение (в вольтах), 𝑅 — сопротивление (в омах), 𝑡 — время (в секундах). Пользуясь этой формулой, найдите 𝐴 (в джоулях), если 𝑡= 8 с, 𝑈= 6 В и 𝑅= 2 Ом.</p>",
@@ -654,7 +654,7 @@ window.database.task4 = {
       "desc": "Энергия конденсатора через заряд",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Энергия заряженного конденсатора 𝑊 (в Дж) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[W=\\dfrac{q^2}{2C},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐶 — ёмкость конденсатора (в Ф), а 𝑞 — заряд на одной обкладке конденсатора (в Кл). Найдите 𝑊 (в Дж), если 𝐶= 5 · 10−4 Ф и 𝑞= 0,018 Кл.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[W=\\dfrac{0{,}018^2}{2\\cdot 5\\cdot10^{-4}}=0{,}324\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,324.</p>",
+      "theory_sol": "<p>Вычислим отдельно числитель и знаменатель. Квадрат заряда равен 0,018² = 0,000324. Удвоенная ёмкость равна 2 · 5 · 10⁻⁴ = 0,001.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[W=\\dfrac{0{,}018^2}{2\\cdot 5\\cdot10^{-4}}=0{,}324\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,324.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Энергия заряженного конденсатора 𝑊 (в Дж) вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[W=\\dfrac{q^2}{2C},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐶 — ёмкость конденсатора (в Ф), а 𝑞 — заряд на одной обкладке конденсатора (в Кл). Найдите 𝑊 (в Дж), если 𝐶= 10−4 Ф и 𝑞= 0,0012 Кл.</p>",
@@ -688,7 +688,7 @@ window.database.task4 = {
       "desc": "Площадь трапеции",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь трапеции вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{a+b}{2}\\cdot h,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 длины оснований трапеции, ℎ— её высота. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑎= 3, 𝑏= 6 и ℎ= 4.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac{3+6}{2}\\cdot4=18\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 18.</p>",
+      "theory_sol": "<p>Сначала найдём полусумму оснований трапеции. Она равна (3 + 6) : 2 = 4,5. Для вычисления площади умножим её на высоту 4.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac{3+6}{2}\\cdot4=18\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 18.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь трапеции вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{a+b}{2}\\cdot h,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 длины оснований трапеции, ℎ— её высота. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑎= 3, 𝑏= 8 и ℎ= 4.</p>",
@@ -722,7 +722,7 @@ window.database.task4 = {
       "desc": "Площадь треугольника через вписанную окружность",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{(a+b+c)r}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝑟 — радиус окружности, вписанной в этот треугольник. Пользуясь этой формулой, найдите 𝑏, если 𝑎= 8, 𝑐= 12, 𝑆= 15\\(\\sqrt{7}\\) и 𝑟= \\(\\sqrt{7}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[2S=(a+b+c)r\\ \\Rightarrow\\ b=\\dfrac{2\\cdot15\\sqrt7}{\\sqrt7}-8-12=10\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 10.</p>",
+      "theory_sol": "<p>Из формулы площади найдём периметр треугольника. Он равен 2S/r = 30. Чтобы найти сторону b, вычтем из периметра две известные стороны.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[2S=(a+b+c)r\\ \\Rightarrow\\ b=\\dfrac{2\\cdot15\\sqrt7}{\\sqrt7}-8-12=10\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 10.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{(a+b+c)r}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝑟 — радиус окружности, вписанной в этот треугольник. Пользуясь этой формулой, найдите 𝑏, если 𝑎= 7, 𝑐= 8, 𝑆= 10\\(\\sqrt{3}\\) и 𝑟= \\(\\sqrt{3}\\).</p>",
@@ -756,7 +756,7 @@ window.database.task4 = {
       "desc": "Площадь треугольника через описанную окружность",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{abc}{4R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝑅 — радиус окружности, описанной около этого треугольника. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑎= 11, 𝑏= 25, 𝑐= 30 и 𝑅= \\(\\dfrac{125}{8}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac{11\\cdot25\\cdot30}{4\\cdot\\frac{125}{8}}=132\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 132.</p>",
+      "theory_sol": "<p>По формуле площади произведение трёх сторон делим на 4R. Так как R = 125/8, знаменатель равен 125/2. Деление на эту дробь заменим умножением на 2/125.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac{11\\cdot25\\cdot30}{4\\cdot\\frac{125}{8}}=132\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 132.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{abc}{4R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝑅 — радиус окружности, описанной около этого треугольника. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑎= 3, 𝑏= 25, 𝑐= 26 и 𝑅= \\(\\dfrac{325}{24}\\).</p>",
@@ -790,7 +790,7 @@ window.database.task4 = {
       "desc": "Сторона треугольника через описанную окружность",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{abc}{4R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝑅 — радиус окружности, описанной около этого треугольника. Пользуясь этой формулой, найдите 𝑏, если 𝑎= 13, 𝑐= 15, 𝑆= 24 и 𝑅= \\(\\dfrac{65}{8}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[b=\\dfrac{4RS}{ac}=\\dfrac{4\\cdot\\frac{65}{8}\\cdot24}{13\\cdot15}=4\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
+      "theory_sol": "<p>Умножим обе части формулы площади на 4R. Получим 4RS = abc. Чтобы найти b, разделим обе части равенства на произведение известных сторон a и c.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[b=\\dfrac{4RS}{ac}=\\dfrac{4\\cdot\\frac{65}{8}\\cdot24}{13\\cdot15}=4\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{abc}{4R},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝑅 — радиус окружности, описанной около этого треугольника. Пользуясь этой формулой, найдите 𝑏, если 𝑎= 9, 𝑐= 10, 𝑆= 36 и 𝑅= \\(\\dfrac{85}{8}\\).</p>",
@@ -824,7 +824,7 @@ window.database.task4 = {
       "desc": "Объём прямоугольного параллелепипеда",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Объём прямоугольного параллелепипеда вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[V=abc,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — длины трёх его рёбер, выходящих из одной вершины. Пользуясь этой формулой, найдите 𝑎, если 𝑉= 70, 𝑏= 5 и 𝑐= 3,5.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=\\dfrac{V}{bc}=\\dfrac{70}{5\\cdot3{,}5}=4\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
+      "theory_sol": "<p>Объём прямоугольного параллелепипеда равен произведению трёх измерений. Произведение двух известных равно 5 · 3,5 = 17,5. Разделим объём на это число.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=\\dfrac{V}{bc}=\\dfrac{70}{5\\cdot3{,}5}=4\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 4.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Объём прямоугольного параллелепипеда вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[V=abc,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — длины трёх его рёбер, выходящих из одной вершины. Пользуясь этой формулой, найдите 𝑎, если 𝑉= 27, 𝑏= 3 и 𝑐= 4,5.</p>",
@@ -858,7 +858,7 @@ window.database.task4 = {
       "desc": "Площадь поверхности параллелепипеда",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь поверхности прямоугольного параллелепипеда с рёбрами 𝑎, 𝑏 и 𝑐 вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=2(ab+ac+bc)\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите площадь поверхности прямоугольного параллелепипеда с рёбрами 2, 4 и 5.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=2(2\\cdot4+2\\cdot5+4\\cdot5)=76\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 76.</p>",
+      "theory_sol": "<p>У прямоугольного параллелепипеда три пары равных противоположных граней. Площади трёх разных по размерам граней равны 8, 10 и 20. Удвоим их сумму.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=2(2\\cdot4+2\\cdot5+4\\cdot5)=76\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 76.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь поверхности прямоугольного параллелепипеда с рёбрами 𝑎, 𝑏 и 𝑐 вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=2(ab+ac+bc)\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите площадь поверхности прямоугольного параллелепипеда с рёбрами 2, 4 и 8.</p>",
@@ -892,7 +892,7 @@ window.database.task4 = {
       "desc": "Сумма делителей произведения простых чисел",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Если 𝑝1, 𝑝2 и 𝑝3 — различные простые числа, то сумма всех делителей числа 𝑝1·𝑝2·𝑝3 равна</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[(p_1+1)(p_2+1)(p_3+1).\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите сумму всех делителей числа 174 = 2 · 3 · 29.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\sigma=(2+1)(3+1)(29+1)=360\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 360.</p>",
+      "theory_sol": "<p>В разложении 174 = 2 · 3 · 29 каждый простой множитель встречается один раз. В делитель он либо входит, либо нет. Поэтому при раскрытии скобок в произведении (1 + 2)(1 + 3)(1 + 29) каждый делитель встретится ровно один раз.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\sigma=(2+1)(3+1)(29+1)=360\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 360.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Если 𝑝1, 𝑝2 и 𝑝3 — различные простые числа, то сумма всех делителей числа 𝑝1·𝑝2·𝑝3 равна</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[(p_1+1)(p_2+1)(p_3+1).\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите сумму всех делителей числа 42 = 2 · 3 · 7.</p>",
@@ -926,7 +926,7 @@ window.database.task4 = {
       "desc": "Радиус вписанной окружности",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Радиус вписанной в прямоугольный треугольник окружности вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a+b-c}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — катеты, 𝑐 — гипотенуза. Пользуясь этой формулой, найдите 𝑟, 𝑎= 17, 𝑏= 144 и 𝑐= 145.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[r=\\dfrac{17+144-145}{2}=8\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 8.</p>",
+      "theory_sol": "<p>Сложим катеты и вычтем гипотенузу. Получаем 17 + 144 − 145 = 16. По формуле радиус равен половине этой разности.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[r=\\dfrac{17+144-145}{2}=8\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 8.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Радиус вписанной в прямоугольный треугольник окружности вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a+b-c}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — катеты, 𝑐 — гипотенуза. Пользуясь этой формулой, найдите 𝑟, 𝑎= 15, 𝑏= 112 и 𝑐= 113.</p>",
@@ -960,7 +960,7 @@ window.database.task4 = {
       "desc": "Гипотенуза по радиусу вписанной окружности",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Радиус вписанной в прямоугольный треугольник окружности вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a+b-c}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — катеты, 𝑐 — гипотенуза. Пользуясь этой формулой, найдите 𝑐, 𝑎= 12, 𝑏= 35 и 𝑟= 5.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[c=a+b-2r=12+35-2\\cdot5=37\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 37.</p>",
+      "theory_sol": "<p>Умножим формулу радиуса на 2. Получим 2r = a + b − c. Прибавим c к обеим частям равенства и вычтем 2r.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[c=a+b-2r=12+35-2\\cdot5=37\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 37.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Радиус вписанной в прямоугольный треугольник окружности вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a+b-c}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — катеты, 𝑐 — гипотенуза. Пользуясь этой формулой, найдите 𝑐, 𝑎= 6, 𝑏= 8 и 𝑟= 2.</p>",
@@ -994,7 +994,7 @@ window.database.task4 = {
       "desc": "Среднее гармоническое",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Среднее гармоническое трёх чисел 𝑎, 𝑏 и 𝑐 вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[h=\\left(\\dfrac{\\frac1a+\\frac1b+\\frac1c}{3}\\right)^{-1}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите среднее гармоническое чисел \\(\\dfrac{1}{2}\\), \\(\\dfrac{1}{5}\\) и 1.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[h=\\dfrac{3}{\\frac1{1/2}+\\frac1{1/5}+\\frac11}=\\dfrac38=0{,}375\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,375.</p>",
+      "theory_sol": "<p>Найдём числа, обратные данным. Для 1/2 это 2, для 1/5 это 5, для 1 это 1. Их сумма равна 8. По формуле среднего гармонического разделим количество чисел на эту сумму.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[h=\\dfrac{3}{\\frac1{1/2}+\\frac1{1/5}+\\frac11}=\\dfrac38=0{,}375\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,375.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Среднее гармоническое трёх чисел 𝑎, 𝑏 и 𝑐 вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[h=\\left(\\dfrac{\\frac1a+\\frac1b+\\frac1c}{3}\\right)^{-1}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите среднее гармоническое чисел \\(\\dfrac{1}{2}\\), \\(\\dfrac{1}{3}\\) и \\(\\dfrac{1}{10}\\).</p>",
@@ -1028,7 +1028,7 @@ window.database.task4 = {
       "desc": "Среднее геометрическое",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Среднее геометрическое трёх чисел: 𝑎, 𝑏 и 𝑐 — вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[g=\\sqrt[3]{abc}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Вычислите среднее геометрическое чисел 5, 25 и 27.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[g=\\sqrt[3]{5\\cdot25\\cdot27}=\\sqrt[3]{3375}=15\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 15.</p>",
+      "theory_sol": "<p>Представим 5 · 25 как 5³, а 27 как 3³. Тогда под корнем получим 5³ · 3³ = 15³. Кубический корень из этого числа равен 15.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[g=\\sqrt[3]{5\\cdot25\\cdot27}=\\sqrt[3]{3375}=15\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 15.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Среднее геометрическое трёх чисел: 𝑎, 𝑏 и 𝑐 — вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[g=\\sqrt[3]{abc}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Вычислите среднее геометрическое чисел 2, 4 и 27.</p>",
@@ -1062,7 +1062,7 @@ window.database.task4 = {
       "desc": "Скорость свободно падающего тела",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Скорость камня (в м/с), падающего с высоты ℎ (в м), в момент удара о землю можно найти по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[v=\\sqrt{2gh}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите скорость (в м/с), с которой ударится о землю камень, падающий с высоты 22,5 м. Считайте, что ускорение свободного падения 𝑔 равно 9,8 м/с².</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[v=\\sqrt{2\\cdot9{,}8\\cdot22{,}5}=\\sqrt{441}=21\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 21.</p>",
+      "theory_sol": "<p>Сначала вычислим подкоренное выражение. Произведение 2 · 9,8 · 22,5 равно 441. Извлекаем арифметический квадратный корень, так как 21² = 441.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[v=\\sqrt{2\\cdot9{,}8\\cdot22{,}5}=\\sqrt{441}=21\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 21.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Скорость камня (в м/с), падающего с высоты ℎ (в м), в момент удара о землю можно найти по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[v=\\sqrt{2gh}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите скорость (в м/с), с которой ударится о землю камень, падающий с высоты 0,4 м. Считайте, что ускорение свободного падения 𝑔 равно 9,8 м/с².</p>",
@@ -1096,7 +1096,7 @@ window.database.task4 = {
       "desc": "Формула Герона",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника со сторонами 𝑎, 𝑏 и 𝑐 можно найти по формуле Герона</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\sqrt{p(p-a)(p-b)(p-c)},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑝= \\(\\dfrac{a+b+c}{2}\\). Найдите площадь треугольника, если длины его сторон равны 10, 17 и 21.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[p=\\dfrac{10+17+21}{2}=24,\\quad S=\\sqrt{24\\cdot14\\cdot7\\cdot3}=84\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 84.</p>",
+      "theory_sol": "<p>Для формулы Герона найдём полупериметр p = 24. Разности между ним и длинами сторон равны 14, 7 и 3. Их произведение с p равно 7056 = 84².</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[p=\\dfrac{10+17+21}{2}=24,\\quad S=\\sqrt{24\\cdot14\\cdot7\\cdot3}=84\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 84.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника со сторонами 𝑎, 𝑏 и 𝑐 можно найти по формуле Герона</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\sqrt{p(p-a)(p-b)(p-c)},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑝= \\(\\dfrac{a+b+c}{2}\\). Найдите площадь треугольника, если длины его сторон равны 3, 25 и 26.</p>",
@@ -1130,7 +1130,7 @@ window.database.task4 = {
       "desc": "Среднее квадратичное",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Среднее квадратичное трёх чисел: 𝑎, 𝑏 и 𝑐 — вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[q=\\sqrt{\\dfrac{a^2+b^2+c^2}{3}}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Вычислите среднее квадратичное чисел 2, \\(\\sqrt{7}\\) и 17.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[q=\\sqrt{\\dfrac{2^2+(\\sqrt7)^2+17^2}{3}}=10\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 10.</p>",
+      "theory_sol": "<p>Среднее квадратическое находим в три действия. Сложим квадраты чисел, получим 4 + 7 + 289 = 300. Разделим сумму на 3 и извлечём квадратный корень.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[q=\\sqrt{\\dfrac{2^2+(\\sqrt7)^2+17^2}{3}}=10\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 10.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Среднее квадратичное трёх чисел: 𝑎, 𝑏 и 𝑐 — вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[q=\\sqrt{\\dfrac{a^2+b^2+c^2}{3}}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Вычислите среднее квадратичное чисел \\(\\sqrt{2}\\), 3 и 4.</p>",
@@ -1164,7 +1164,7 @@ window.database.task4 = {
       "desc": "Длина медианы треугольника",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Длина медианы 𝑚𝑐, проведённой к стороне 𝑐 треугольника со сторонами 𝑎, 𝑏 и 𝑐, вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[m_c=\\dfrac{\\sqrt{2a^2+2b^2-c^2}}{2}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите длину медианы 𝑚𝑐, если 𝑎= 3, 𝑏= \\(\\sqrt{7}\\) и 𝑐= 4.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[m_c=\\dfrac{\\sqrt{2\\cdot3^2+2\\cdot7-4^2}}{2}=2\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 2.</p>",
+      "theory_sol": "<p>После возведения длин сторон в квадрат под корнем получаем 2 · 9 + 2 · 7 − 16 = 16. Извлечём корень и разделим результат на 2.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[m_c=\\dfrac{\\sqrt{2\\cdot3^2+2\\cdot7-4^2}}{2}=2\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 2.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Длина медианы 𝑚𝑐, проведённой к стороне 𝑐 треугольника со сторонами 𝑎, 𝑏 и 𝑐, вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[m_c=\\dfrac{\\sqrt{2a^2+2b^2-c^2}}{2}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите длину медианы 𝑚𝑐, если 𝑎= 1, 𝑏= \\(\\sqrt{3}\\) и 𝑐= 2.</p>",
@@ -1198,7 +1198,7 @@ window.database.task4 = {
       "desc": "Длина биссектрисы треугольника",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Длина биссектрисы 𝑙𝑐, проведённой к стороне 𝑐 треугольника со сторонами 𝑎, 𝑏 и 𝑐, вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[l_c=\\dfrac{1}{a+b}\\cdot\\sqrt{ab((a+b)^2-c^2)}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите биссектрису 𝑙𝑐, если 𝑎= 2, 𝑏= 8 и 𝑐= 5\\(\\sqrt{3}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[l_c=\\dfrac{\\sqrt{2\\cdot8\\left((2+8)^2-(5\\sqrt3)^2\\right)}}{2+8}=2\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 2.</p>",
+      "theory_sol": "<p>Сумма a + b равна 10, произведение ab равно 16. Квадрат третьей стороны равен 25 · 3 = 75. Под корнем получаем 16 · (100 − 75) = 400. Корень равен 20, его делим на 10.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[l_c=\\dfrac{\\sqrt{2\\cdot8\\left((2+8)^2-(5\\sqrt3)^2\\right)}}{2+8}=2\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 2.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Длина биссектрисы 𝑙𝑐, проведённой к стороне 𝑐 треугольника со сторонами 𝑎, 𝑏 и 𝑐, вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[l_c=\\dfrac{1}{a+b}\\cdot\\sqrt{ab((a+b)^2-c^2)}.\\]</div><p style=\"margin:8px 0;line-height:1.58\">Найдите биссектрису 𝑙𝑐, если 𝑎= 2, 𝑏= 4 и 𝑐= 3\\(\\sqrt{2}\\).</p>",
@@ -1232,7 +1232,7 @@ window.database.task4 = {
       "desc": "Сложные проценты по вкладу",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Для определения итоговой суммы вклада без возможности пополнения и частичного снятия денежных средств в банках используется формула расчёта</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=A\\left(1+\\dfrac p{100}\\right)^n,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐴 — первоначальная сумма вклада (в рублях), 𝑝 — годовая ставка по вкладу (в процентах), 𝑛 — срок размещения вклада (в годах), 𝑆 — итоговая сумма вклада (в рублях). Найдите итоговую сумму вклада, если 𝐴= 40 000, 𝑝= 12 и 𝑛= 2.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=40000\\left(1+\\dfrac{12}{100}\\right)^2=50176\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 50 176.</p>",
+      "theory_sol": "<p>При начислении 12% сумма вклада каждый год умножается на 1,12. Через год на счёте будет 40 000 · 1,12 = 44 800 рублей. Во второй год проценты начисляются на эту сумму.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=40000\\left(1+\\dfrac{12}{100}\\right)^2=50176\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 50 176.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Для определения итоговой суммы вклада без возможности пополнения и частичного снятия денежных средств в банках используется формула расчёта</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=A\\left(1+\\dfrac p{100}\\right)^n,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝐴 — первоначальная сумма вклада (в рублях), 𝑝 — годовая ставка по вкладу (в процентах), 𝑛 — срок размещения вклада (в годах), 𝑆 — итоговая сумма вклада (в рублях). Найдите итоговую сумму вклада, если 𝐴= 10 000, 𝑝= 12 и 𝑛= 2.</p>",
@@ -1266,7 +1266,7 @@ window.database.task4 = {
       "desc": "Площадь треугольника через синус",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}bc\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑏 и 𝑐 — две стороны треугольника, 𝛼 — угол между ними. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑏= 16, 𝑐= 9 и sin 𝛼= \\(\\dfrac{1}{3}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac12\\cdot16\\cdot9\\cdot\\dfrac13=24\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 24.</p>",
+      "theory_sol": "<p>Площадь равна половине произведения двух сторон и синуса угла между ними. Половина произведения сторон равна 16 · 9 : 2 = 72. Умножим 72 на 1/3.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac12\\cdot16\\cdot9\\cdot\\dfrac13=24\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 24.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}bc\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑏 и 𝑐 — две стороны треугольника, 𝛼 — угол между ними. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑏= 12, 𝑐= 15 и sin 𝛼= \\(\\dfrac{1}{3}\\).</p>",
@@ -1300,7 +1300,7 @@ window.database.task4 = {
       "desc": "Синус угла по площади треугольника",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}bc\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑏 и 𝑐 — две стороны треугольника, 𝛼 — угол между ними. Пользуясь этой формулой, найдите величину sin 𝛼, если 𝑏= 6, 𝑐= 20 и 𝑆= 42.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\sin\\alpha=\\dfrac{2S}{bc}=\\dfrac{2\\cdot42}{6\\cdot20}=0{,}7\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,7.</p>",
+      "theory_sol": "<p>Удвоим обе части формулы площади треугольника. Получим 2S = bc · sin α. Разделим обе части на произведение сторон b и c.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\sin\\alpha=\\dfrac{2S}{bc}=\\dfrac{2\\cdot42}{6\\cdot20}=0{,}7\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,7.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь треугольника вычисляется по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}bc\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑏 и 𝑐 — две стороны треугольника, 𝛼 — угол между ними. Пользуясь этой формулой, найдите величину sin 𝛼, если 𝑏= 2, 𝑐= 15 и 𝑆= 3.</p>",
@@ -1334,7 +1334,7 @@ window.database.task4 = {
       "desc": "Теорема синусов — синус угла",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Теорему синусов можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a}{\\sin\\alpha}=\\dfrac{b}{\\sin\\beta},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — две стороны треугольника, 𝛼 и 𝛽 — углы треугольника, лежащие против них соответственно. Пользуясь этой формулой, найдите величину sin 𝛼, если 𝑎= 27, 𝑏= 20 и sin 𝛽= \\(\\dfrac{2}{3}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\sin\\alpha=\\dfrac{a\\sin\\beta}{b}=\\dfrac{27\\cdot\\frac23}{20}=0{,}9\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,9.</p>",
+      "theory_sol": "<p>По теореме синусов a · sin β = b · sin α. Чтобы найти sin α, разделим обе части на b. В числителе получаем 27 · 2/3 = 18.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\sin\\alpha=\\dfrac{a\\sin\\beta}{b}=\\dfrac{27\\cdot\\frac23}{20}=0{,}9\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,9.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Теорему синусов можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a}{\\sin\\alpha}=\\dfrac{b}{\\sin\\beta},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — две стороны треугольника, 𝛼 и 𝛽 — углы треугольника, лежащие против них соответственно. Пользуясь этой формулой, найдите величину sin 𝛼, если 𝑎= 4, 𝑏= 1 и sin 𝛽= \\(\\dfrac{1}{10}\\).</p>",
@@ -1368,7 +1368,7 @@ window.database.task4 = {
       "desc": "Теорема синусов — длина стороны",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Теорему синусов можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a}{\\sin\\alpha}=\\dfrac{b}{\\sin\\beta},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — две стороны треугольника, 𝛼 и 𝛽 — углы треугольника, лежащие против них соответственно. Пользуясь этой формулой, найдите 𝑎, если 𝑏= 12, sin 𝛼= \\(\\dfrac{1}{6}\\) и sin 𝛽= \\(\\dfrac{1}{5}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=\\dfrac{b\\sin\\alpha}{\\sin\\beta}=\\dfrac{12\\cdot\\frac16}{\\frac15}=10\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 10.</p>",
+      "theory_sol": "<p>Из теоремы синусов следует a · sin β = b · sin α. Выразим a делением на sin β. При делении на 1/5 умножаем на 5.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=\\dfrac{b\\sin\\alpha}{\\sin\\beta}=\\dfrac{12\\cdot\\frac16}{\\frac15}=10\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 10.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Теорему синусов можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\dfrac{a}{\\sin\\alpha}=\\dfrac{b}{\\sin\\beta},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 и 𝑏 — две стороны треугольника, 𝛼 и 𝛽 — углы треугольника, лежащие против них соответственно. Пользуясь этой формулой, найдите 𝑎, если 𝑏= 6, sin 𝛼= \\(\\dfrac{1}{12}\\) и sin 𝛽= \\(\\dfrac{1}{8}\\).</p>",
@@ -1402,7 +1402,7 @@ window.database.task4 = {
       "desc": "Теорема косинусов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Теорему косинусов можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\cos\\gamma=\\dfrac{a^2+b^2-c^2}{2ab},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝛾 — угол между сторонами 𝑎 и 𝑏. Пользуясь этой формулой, найдите величину cos 𝛾, если 𝑎= 3, 𝑏= 8 и 𝑐= 7.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\cos\\gamma=\\dfrac{3^2+8^2-7^2}{2\\cdot3\\cdot8}=0{,}5\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,5.</p>",
+      "theory_sol": "<p>По теореме косинусов из суммы квадратов прилежащих сторон вычитаем квадрат противолежащей стороны. Получаем 9 + 64 − 49 = 24. Делим на удвоенное произведение прилежащих сторон.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[\\cos\\gamma=\\dfrac{3^2+8^2-7^2}{2\\cdot3\\cdot8}=0{,}5\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 0,5.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Теорему косинусов можно записать в виде</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[\\cos\\gamma=\\dfrac{a^2+b^2-c^2}{2ab},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎, 𝑏 и 𝑐 — стороны треугольника, а 𝛾 — угол между сторонами 𝑎 и 𝑏. Пользуясь этой формулой, найдите величину cos 𝛾, если 𝑎= 5, 𝑏= 6 и 𝑐= 7.</p>",
@@ -1436,7 +1436,7 @@ window.database.task4 = {
       "desc": "Площадь прямоугольника через диагональ",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь прямоугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{d^2\\sin\\alpha}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑 — длина диагонали, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑑= 6 и sin 𝛼= \\(\\dfrac{1}{3}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac{6^2\\cdot\\frac13}{2}=6\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 6.</p>",
+      "theory_sol": "<p>Диагонали прямоугольника равны. Квадрат длины диагонали равен 36. Умножим его на синус угла между диагоналями и разделим на 2.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac{6^2\\cdot\\frac13}{2}=6\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 6.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь прямоугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{d^2\\sin\\alpha}{2},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑 — длина диагонали, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑑= 3 и sin 𝛼= \\(\\dfrac{2}{3}\\).</p>",
@@ -1470,7 +1470,7 @@ window.database.task4 = {
       "desc": "Площадь четырёхугольника через диагонали",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь четырёхугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}d_1d_2\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑1 и 𝑑2 — длины диагоналей четырёхугольника, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑑1 = 6, 𝑑2 = 14, sin 𝛼= \\(\\dfrac{6}{7}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac12\\cdot6\\cdot14\\cdot\\dfrac67=36\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 36.</p>",
+      "theory_sol": "<p>Половина произведения длин диагоналей равно 6 · 14 : 2 = 42. Для вычисления площади умножим 42 на синус угла между диагоналями.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[S=\\dfrac12\\cdot6\\cdot14\\cdot\\dfrac67=36\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 36.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь четырёхугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}d_1d_2\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑1 и 𝑑2 — длины диагоналей четырёхугольника, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите площадь 𝑆, если 𝑑1 = 4, 𝑑2 = 3, sin 𝛼= \\(\\dfrac{5}{6}\\).</p>",
@@ -1504,7 +1504,7 @@ window.database.task4 = {
       "desc": "Нахождение диагонали четырёхугольника",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь четырёхугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}d_1d_2\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑1 и 𝑑2 — длины диагоналей четырёхугольника, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите длину диагонали 𝑑2, если 𝑑1 = 6, sin 𝛼= \\(\\dfrac{3}{7}\\), а 𝑆= 18.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[d_2=\\dfrac{2S}{d_1\\sin\\alpha}=\\dfrac{2\\cdot18}{6\\cdot\\frac37}=14\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 14.</p>",
+      "theory_sol": "<p>Удвоенная площадь равна произведению диагоналей и синуса угла между ними. Чтобы найти вторую диагональ, разделим 2S на произведение первой диагонали и синуса угла.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[d_2=\\dfrac{2S}{d_1\\sin\\alpha}=\\dfrac{2\\cdot18}{6\\cdot\\frac37}=14\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 14.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь четырёхугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}d_1d_2\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑1 и 𝑑2 — длины диагоналей четырёхугольника, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите длину диагонали 𝑑2, если 𝑑1 = 4, sin 𝛼= \\(\\dfrac{5}{7}\\), а 𝑆= 10.</p>",
@@ -1538,7 +1538,7 @@ window.database.task4 = {
       "desc": "Нахождение другой диагонали четырёхугольника",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Площадь четырёхугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}d_1d_2\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑1 и 𝑑2 — длины диагоналей четырёхугольника, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите длину диагонали 𝑑1, если 𝑑2 = 14, sin 𝛼= \\(\\dfrac{3}{14}\\), а 𝑆= 3.</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[d_1=\\dfrac{2S}{d_2\\sin\\alpha}=\\dfrac{2\\cdot3}{14\\cdot\\frac3{14}}=2\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 2.</p>",
+      "theory_sol": "<p>Выразим первую диагональ из формулы площади. Для этого разделим удвоенную площадь на произведение второй диагонали и синуса угла. Это произведение равно 14 · 3/14 = 3.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[d_1=\\dfrac{2S}{d_2\\sin\\alpha}=\\dfrac{2\\cdot3}{14\\cdot\\frac3{14}}=2\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 2.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Площадь четырёхугольника можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[S=\\dfrac{1}{2}d_1d_2\\sin\\alpha,\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑑1 и 𝑑2 — длины диагоналей четырёхугольника, 𝛼 — угол между диагоналями. Пользуясь этой формулой, найдите длину диагонали 𝑑1, если 𝑑2 = 7, sin 𝛼= \\(\\dfrac{2}{7}\\), а 𝑆= 4.</p>",
@@ -1572,7 +1572,7 @@ window.database.task4 = {
       "desc": "Радиус описанной окружности",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Радиус окружности, описанной около треугольника, можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[R=\\dfrac{a}{2\\sin\\alpha},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 — сторона, 𝛼 — противолежащий ей угол треугольника. Пользуясь этой формулой, найдите радиус 𝑅, если 𝑎= 6 и sin 𝛼= \\(\\dfrac{1}{7}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[R=\\dfrac{6}{2\\cdot\\frac17}=21\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 21.</p>",
+      "theory_sol": "<p>По теореме синусов a = 2R · sin α. Разделим сторону на удвоенный синус противолежащего угла. Деление на 2/7 равносильно умножению на 7/2.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[R=\\dfrac{6}{2\\cdot\\frac17}=21\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 21.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Радиус окружности, описанной около треугольника, можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[R=\\dfrac{a}{2\\sin\\alpha},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 — сторона, 𝛼 — противолежащий ей угол треугольника. Пользуясь этой формулой, найдите радиус 𝑅, если 𝑎= 8 и sin 𝛼= \\(\\dfrac{1}{5}\\).</p>",
@@ -1606,7 +1606,7 @@ window.database.task4 = {
       "desc": "Сторона через радиус описанной окружности",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Радиус окружности, описанной около треугольника, можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[R=\\dfrac{a}{2\\sin\\alpha},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 — сторона, 𝛼 — противолежащий ей угол треугольника. Пользуясь этой формулой, найдите 𝑎, если 𝑅= 15 и sin 𝛼= \\(\\dfrac{4}{5}\\).</p>",
-      "theory_sol": "<p>Запишем формулу и выразим искомую величину. Подставим значения, указанные в условии:</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=2R\\sin\\alpha=2\\cdot15\\cdot\\dfrac45=24\\]</div><p>Полученное значение записываем в единицах, указанных в вопросе.</p><p style=\"margin-top:12px;font-weight:700\">Ответ: 24.</p>",
+      "theory_sol": "<p>По теореме синусов отношение стороны к синусу противолежащего угла равно диаметру описанной окружности. Диаметр равен 2 · 15 = 30. Умножим его на синус угла.</p><div style=\"margin:12px 0;text-align:center;font-size:1.1em\">\\[a=2R\\sin\\alpha=2\\cdot15\\cdot\\dfrac45=24\\]</div><p style=\"margin-top:12px;font-weight:700\">Ответ: 24.</p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Радиус окружности, описанной около треугольника, можно вычислить по формуле</p><div class=\"formula-source\" style=\"text-align:center;margin:12px 0;font-size:1.09em\">\\[R=\\dfrac{a}{2\\sin\\alpha},\\]</div><p style=\"margin:8px 0;line-height:1.58\">где 𝑎 — сторона, 𝛼 — противолежащий ей угол треугольника. Пользуясь этой формулой, найдите 𝑎, если 𝑅= 9 и sin 𝛼= \\(\\dfrac{1}{3}\\).</p>",

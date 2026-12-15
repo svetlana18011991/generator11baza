@@ -9,7 +9,7 @@ window.database.task17 = {
       "desc": "Линейное уравнение",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(-5+2x=-3x+6\\).</p>",
-      "theory_sol": "<p>Перенесём слагаемые с неизвестным в левую часть, числа — в правую.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[2x+3x=6+5\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[5x=11\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=\\dfrac{11}{5}=2{,}2\\]</div><p><b>Ответ:</b> 2,2.</p>",
+      "theory_sol": "<p>Прибавим к обеим частям 3x и 5. Тогда все слагаемые с x окажутся слева, а числа — справа. Затем разделим обе части на коэффициент при x.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[2x+3x=6+5\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[5x=11\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=\\dfrac{11}{5}=2{,}2\\]</div><p><b>Ответ:</b> 2,2.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.1",
       "source_page": 221,
       "tasks": [
@@ -50,7 +50,7 @@ window.database.task17 = {
       "desc": "Линейное уравнение со скобками",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(9x+2(1-6x)=-x-6\\).</p>",
-      "theory_sol": "<p>Раскроем скобки, приведём подобные слагаемые.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[9x+2-12x=-x-6\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-3x+x=-6-2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-2x=-8\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=4\\]</div><p><b>Ответ:</b> 4.</p>",
+      "theory_sol": "<p>Умножим на 2 каждое слагаемое в скобках. После раскрытия скобок получаем 9x + 2 − 12x = −x − 6. Приведём подобные слагаемые.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[9x+2-12x=-x-6\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-3x+x=-6-2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-2x=-8\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=4\\]</div><p><b>Ответ:</b> 4.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.2",
       "source_page": 221,
       "tasks": [
@@ -91,7 +91,7 @@ window.database.task17 = {
       "desc": "Равенство квадратов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\((x-5)^{2}=(x-7)^{2}\\).</p>",
-      "theory_sol": "<p>Раскроем скобки и приведём подобные слагаемые.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-10x+25=x^{2}-14x+49\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x=24\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=6\\]</div><p><b>Ответ:</b> 6.</p>",
+      "theory_sol": "<p>Применим формулу квадрата разности к обеим частям. После раскрытия скобок из обеих частей можно вычесть x². Останется линейное уравнение.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-10x+25=x^{2}-14x+49\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x=24\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=6\\]</div><p><b>Ответ:</b> 6.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.3",
       "source_page": 221,
       "tasks": [
@@ -132,7 +132,7 @@ window.database.task17 = {
       "desc": "Разность квадратов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\((x-5)^{2}-x^{2}=0\\).</p>",
-      "theory_sol": "<p>Раскроем скобки.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-10x+25-x^{2}=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-10x=-25\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=2{,}5\\]</div><p><b>Ответ:</b> 2,5.</p>",
+      "theory_sol": "<p>По формуле квадрата разности (x − 5)² = x² − 10x + 25. После вычитания x² останется −10x + 25. Перенесём 25 вправо и разделим обе части на −10.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-10x+25-x^{2}=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-10x=-25\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=2{,}5\\]</div><p><b>Ответ:</b> 2,5.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.4",
       "source_page": 221,
       "tasks": [
@@ -173,7 +173,7 @@ window.database.task17 = {
       "desc": "Неполное квадратное уравнение: больший корень",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Решите уравнение \\(x^{2}=16\\). Если уравнение имеет более одного корня, в ответе укажите больший из них.</p>",
-      "theory_sol": "<p>Найдём оба корня уравнения.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=-4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=4\\]</div><p>Больший корень равен 4.</p><p><b>Ответ:</b> 4.</p>",
+      "theory_sol": "<p>Квадрат равен 16 у двух противоположных чисел, так как 4² = 16 и (−4)² = 16. Сравним оба корня.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=-4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=4\\]</div><p>Больший корень равен 4.</p><p><b>Ответ:</b> 4.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.5",
       "source_page": 221,
       "tasks": [
@@ -214,7 +214,7 @@ window.database.task17 = {
       "desc": "Неполное квадратное уравнение: меньший корень",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Решите уравнение \\(x^{2}=9\\). Если уравнение имеет более одного корня, в ответе укажите меньший из них.</p>",
-      "theory_sol": "<p>Найдём оба корня уравнения.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=-3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=3\\]</div><p>Меньший корень равен −3.</p><p><b>Ответ:</b> -3.</p>",
+      "theory_sol": "<p>Квадрат равен 9 у двух противоположных чисел, так как 3² = 9 и (−3)² = 9. Сравним оба корня.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=-3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=3\\]</div><p>Меньший корень равен −3.</p><p><b>Ответ:</b> -3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.6",
       "source_page": 221,
       "tasks": [
@@ -255,7 +255,7 @@ window.database.task17 = {
       "desc": "Уравнение вида x² = ax: больший корень",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Решите уравнение \\(x^{2}=3x\\). Если уравнение имеет более одного корня, в ответе укажите больший из них.</p>",
-      "theory_sol": "<p>Перенесём все слагаемые в левую часть и вынесем общий множитель.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-3x=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x(x-3)=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=3\\]</div><p>Больший корень равен 3.</p><p><b>Ответ:</b> 3.</p>",
+      "theory_sol": "<p>Перенесём 3x влево и вынесем x за скобки. Произведение равно нулю, когда хотя бы один множитель равен нулю. Деление на x привело бы к потере корня 0.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-3x=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x(x-3)=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=3\\]</div><p>Больший корень равен 3.</p><p><b>Ответ:</b> 3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.7",
       "source_page": 222,
       "tasks": [
@@ -296,7 +296,7 @@ window.database.task17 = {
       "desc": "Уравнение вида x² = ax: меньший корень",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Решите уравнение \\(x^{2}=-4x\\). Если уравнение имеет более одного корня, в ответе укажите меньший из них.</p>",
-      "theory_sol": "<p>Перенесём все слагаемые в левую часть и вынесем общий множитель.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}+4x=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x(x+4)=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=-4\\]</div><p>Меньший корень равен −4.</p><p><b>Ответ:</b> -4.</p>",
+      "theory_sol": "<p>Прибавим к обеим частям 4x и вынесем x за скобки. Приравняем к нулю каждый множитель. Так мы сохраним оба корня, включая нулевой.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}+4x=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x(x+4)=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=-4\\]</div><p>Меньший корень равен −4.</p><p><b>Ответ:</b> -4.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.8",
       "source_page": 222,
       "tasks": [
@@ -337,7 +337,7 @@ window.database.task17 = {
       "desc": "Квадратное уравнение: больший корень",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Решите уравнение \\(x^{2}+8=6x\\). Если уравнение имеет больше одного корня, в ответе укажите больший из них.</p>",
-      "theory_sol": "<p>Приведём уравнение к стандартному виду.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-6x+8=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[D=(-6)^{2}-4\\cdot 1\\cdot 8=4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=\\dfrac{6-\\sqrt{4}}{2}=2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=\\dfrac{6+\\sqrt{4}}{2}=4\\]</div><p>Больший корень равен 4.</p><p><b>Ответ:</b> 4.</p>",
+      "theory_sol": "<p>Перенесём 6x в левую часть. Получим квадратное уравнение с коэффициентами a = 1, b = −6, c = 8. Вычислим дискриминант D = b² − 4ac. Если он положителен, сравним два корня.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-6x+8=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[D=(-6)^{2}-4\\cdot 1\\cdot 8=4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=\\dfrac{6-\\sqrt{4}}{2}=2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=\\dfrac{6+\\sqrt{4}}{2}=4\\]</div><p>Больший корень равен 4.</p><p><b>Ответ:</b> 4.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.9",
       "source_page": 222,
       "tasks": [
@@ -378,7 +378,7 @@ window.database.task17 = {
       "desc": "Квадратное уравнение: меньший корень",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Решите уравнение \\(x^{2}-9x=-18\\). Если уравнение имеет больше одного корня, в ответе укажите меньший из них.</p>",
-      "theory_sol": "<p>Приведём уравнение к стандартному виду.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-9x+18=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[D=(-9)^{2}-4\\cdot 1\\cdot 18=9\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=\\dfrac{9-\\sqrt{9}}{2}=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=\\dfrac{9+\\sqrt{9}}{2}=6\\]</div><p>Меньший корень равен 3.</p><p><b>Ответ:</b> 3.</p>",
+      "theory_sol": "<p>Прибавим к обеим частям 18. Получим квадратное уравнение с коэффициентами a = 1, b = −9, c = 18. Найдём дискриминант D = b² − 4ac и сравним корни.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x^{2}-9x+18=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[D=(-9)^{2}-4\\cdot 1\\cdot 18=9\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{1}=\\dfrac{9-\\sqrt{9}}{2}=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x_{2}=\\dfrac{9+\\sqrt{9}}{2}=6\\]</div><p>Меньший корень равен 3.</p><p><b>Ответ:</b> 3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.10",
       "source_page": 222,
       "tasks": [
@@ -419,7 +419,7 @@ window.database.task17 = {
       "desc": "Уравнение с квадратным корнем",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(\\sqrt{16-4x}=6\\).</p>",
-      "theory_sol": "<p>ОДЗ: 16−4x ≥ 0, то есть x ≤ 4. Правая часть неотрицательна. Возведём обе части в квадрат.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[16-4x=36\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-4x=20\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=-5\\]</div><p>Полученный корень удовлетворяет ОДЗ. Проверка:</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\sqrt{16-4\\cdot (-5)}=6\\]</div><p><b>Ответ:</b> -5.</p>",
+      "theory_sol": "<p>Подкоренное выражение должно быть неотрицательным. Из 16 − 4x ≥ 0 получаем x ≤ 4. Обе части уравнения неотрицательны, поэтому можно возвести их в квадрат.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[16-4x=36\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-4x=20\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=-5\\]</div><p>Полученный корень удовлетворяет ОДЗ. Проверка:</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\sqrt{16-4\\cdot (-5)}=6\\]</div><p><b>Ответ:</b> -5.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.11",
       "source_page": 222,
       "tasks": [
@@ -460,7 +460,7 @@ window.database.task17 = {
       "desc": "Корень в знаменателе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(\\dfrac{1}{\\sqrt{x}}=\\dfrac{1}{8}\\).</p>",
-      "theory_sol": "<p>ОДЗ: x &gt; 0. Приравняем знаменатели положительных дробей с одинаковыми числителями.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\sqrt{x}=8\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=64\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 64.</p>",
+      "theory_sol": "<p>Корень стоит в знаменателе, значит, он должен существовать и отличаться от нуля. Поэтому x &gt; 0. Умножим обе части на произведение знаменателей и возведём полученное равенство в квадрат.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\sqrt{x}=8\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=64\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 64.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.12",
       "source_page": 223,
       "tasks": [
@@ -501,7 +501,7 @@ window.database.task17 = {
       "desc": "Показательное уравнение с одинаковыми основаниями",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(4^{5x-1}=4^{4x+1}\\).</p>",
-      "theory_sol": "<p>Основания степеней одинаковы и отличны от 1, поэтому приравняем показатели.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[5x-1=4x+1\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=2\\]</div><p><b>Ответ:</b> 2.</p>",
+      "theory_sol": "<p>Обе части — степени числа 4. Функция y = 4ˣ строго возрастает, поэтому равным значениям соответствуют равные показатели. Вычтем 4x из обеих частей полученного уравнения.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[5x-1=4x+1\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=2\\]</div><p><b>Ответ:</b> 2.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.13",
       "source_page": 223,
       "tasks": [
@@ -542,7 +542,7 @@ window.database.task17 = {
       "desc": "Приведение к одинаковому основанию",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(4^{x-6}=64\\).</p>",
-      "theory_sol": "<p>Представим 64 в виде степени числа 4.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4^{x-6}=4^{3}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x-6=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=9\\]</div><p><b>Ответ:</b> 9.</p>",
+      "theory_sol": "<p>Представим 64 в виде произведения 4 · 4 · 4 = 4³. Так как функция y = 4ˣ строго возрастает, приравняем показатели степеней.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4^{x-6}=4^{3}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x-6=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=9\\]</div><p><b>Ответ:</b> 9.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.14",
       "source_page": 223,
       "tasks": [
@@ -583,7 +583,7 @@ window.database.task17 = {
       "desc": "Показательное уравнение с дробным основанием",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\((\\dfrac{1}{2})^{1-x}=4\\).</p>",
-      "theory_sol": "<p>Представим правую часть в виде степени числа 1/2.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[(\\dfrac{1}{2})^{1-x}=(\\dfrac{1}{2})^{-2}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[1-x=-2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=3\\]</div><p><b>Ответ:</b> 3.</p>",
+      "theory_sol": "<p>Представим 4 в виде степени с основанием 1/2. Так как (1/2)² = 1/4, получаем (1/2)⁻² = 4. Функция с основанием 1/2 строго убывает, поэтому равным значениям соответствуют равные показатели. Получаем 1 − x = −2.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[(\\dfrac{1}{2})^{1-x}=(\\dfrac{1}{2})^{-2}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[1-x=-2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=3\\]</div><p><b>Ответ:</b> 3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.15",
       "source_page": 223,
       "tasks": [
@@ -624,7 +624,7 @@ window.database.task17 = {
       "desc": "Степени с различными основаниями",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(2^{4-2x}=(\\dfrac{1}{8})^{2x+3}\\).</p>",
-      "theory_sol": "<p>Представим обе части в виде степеней числа 2.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[2^{4-2x}=2^{-3(2x+3)}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4-2x=-6x-9\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x=-13\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=-\\dfrac{13}{4}=-3{,}25\\]</div><p><b>Ответ:</b> -3,25.</p>",
+      "theory_sol": "<p>Запишем 1/8 как 2⁻³. При возведении степени в степень умножим весь показатель 2x + 3 на −3. Сравним показатели полученных степеней двойки.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[2^{4-2x}=2^{-3(2x+3)}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4-2x=-6x-9\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x=-13\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=-\\dfrac{13}{4}=-3{,}25\\]</div><p><b>Ответ:</b> -3,25.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.16",
       "source_page": 223,
       "tasks": [
@@ -665,7 +665,7 @@ window.database.task17 = {
       "desc": "Произведение степеней",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(3^{2x-6}\\cdot 3^{7-x}=81\\).</p>",
-      "theory_sol": "<p>При умножении степеней с одинаковыми основаниями показатели складываются.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[3^{2x-6+7-x}=3^{4}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x+1=4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=3\\]</div><p><b>Ответ:</b> 3.</p>",
+      "theory_sol": "<p>При умножении степеней с основанием 3 складываем показатели. Получаем (2x − 6) + (7 − x) = x + 1. Так как 81 = 3⁴, показатель должен равняться 4.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[3^{2x-6+7-x}=3^{4}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x+1=4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=3\\]</div><p><b>Ответ:</b> 3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.17",
       "source_page": 223,
       "tasks": [
@@ -706,7 +706,7 @@ window.database.task17 = {
       "desc": "Частное степеней",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(4^{4x-4}:4^{3x-1}=1\\).</p>",
-      "theory_sol": "<p>При делении степеней с одинаковыми основаниями показатели вычитаются.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4^{4x-4-(3x-1)}=4^{0}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x-3=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=3\\]</div><p><b>Ответ:</b> 3.</p>",
+      "theory_sol": "<p>При делении степеней вычтем весь показатель делителя. Получим (4x − 4) − (3x − 1) = x − 3. Единицу запишем как 4⁰ и приравняем показатели.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4^{4x-4-(3x-1)}=4^{0}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x-3=0\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=3\\]</div><p><b>Ответ:</b> 3.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.18",
       "source_page": 224,
       "tasks": [
@@ -747,7 +747,7 @@ window.database.task17 = {
       "desc": "Произведение степеней с дробным основанием",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\((\\dfrac{1}{4})^{4x+1}\\cdot (\\dfrac{1}{4})^{5-2x}=\\dfrac{1}{16}\\).</p>",
-      "theory_sol": "<p>Сложим показатели степеней в левой части, правую часть запишем в виде степени с тем же основанием.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[(\\dfrac{1}{4})^{4x+1+5-2x}=(\\dfrac{1}{4})^{2}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[2x+6=2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=-2\\]</div><p><b>Ответ:</b> -2.</p>",
+      "theory_sol": "<p>При умножении степеней с одинаковыми основаниями складываем показатели. Справа 1/16 = (1/4)². Так как основание положительно и отлично от единицы, равным степеням соответствуют равные показатели.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[(\\dfrac{1}{4})^{4x+1+5-2x}=(\\dfrac{1}{4})^{2}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[2x+6=2\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=-2\\]</div><p><b>Ответ:</b> -2.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.19",
       "source_page": 224,
       "tasks": [
@@ -788,7 +788,7 @@ window.database.task17 = {
       "desc": "Частное степеней с дробным основанием",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\((\\dfrac{1}{3})^{7x+4}:(\\dfrac{1}{3})^{-5x+3}=\\dfrac{1}{81}\\).</p>",
-      "theory_sol": "<p>Вычтем показатели степеней в левой части.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[(\\dfrac{1}{3})^{7x+4-(-5x+3)}=(\\dfrac{1}{3})^{4}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[12x+1=4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=\\dfrac{3}{12}=0{,}25\\]</div><p><b>Ответ:</b> 0,25.</p>",
+      "theory_sol": "<p>Вычитаем показатель делителя вместе со знаком. Получаем (7x + 4) − (−5x + 3) = 12x + 1. Справа 1/81 = (1/3)⁴. Приравняем показатели.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[(\\dfrac{1}{3})^{7x+4-(-5x+3)}=(\\dfrac{1}{3})^{4}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[12x+1=4\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=\\dfrac{3}{12}=0{,}25\\]</div><p><b>Ответ:</b> 0,25.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.20",
       "source_page": 224,
       "tasks": [
@@ -829,7 +829,7 @@ window.database.task17 = {
       "desc": "Вынесение степени за скобки",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(3^{x}+6\\cdot 3^{x}=21\\).</p>",
-      "theory_sol": "<p>Вынесем общий множитель за скобки.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[3^{x}(1+6)=21\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[3^{x}=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=1\\]</div><p><b>Ответ:</b> 1.</p>",
+      "theory_sol": "<p>В обоих слагаемых есть множитель 3ˣ. Вынесем его за скобки. Получим 7 · 3ˣ = 21. Разделив обе части на 7, сравним полученную степень с 3¹.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[3^{x}(1+6)=21\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[3^{x}=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=1\\]</div><p><b>Ответ:</b> 1.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.21",
       "source_page": 224,
       "tasks": [
@@ -870,7 +870,7 @@ window.database.task17 = {
       "desc": "Равенство логарифмов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(\\log_{17}(29-6x)=\\log_{17}5\\).</p>",
-      "theory_sol": "<p>ОДЗ: 29−6x &gt; 0. Логарифмы с одинаковыми основаниями равны, значит, их аргументы равны.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[29-6x=5\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-6x=-24\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=4\\]</div><p>Проверка аргумента: 29−6·4 = 5 &gt; 0.</p><p><b>Ответ:</b> 4.</p>",
+      "theory_sol": "<p>Аргумент логарифма должен быть положительным, поэтому 29 − 6x &gt; 0. Логарифмы с одним основанием равны только при равных аргументах. После решения проверим знак аргумента.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[29-6x=5\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[-6x=-24\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=4\\]</div><p>Проверка аргумента: 29−6·4 = 5 &gt; 0.</p><p><b>Ответ:</b> 4.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.22",
       "source_page": 224,
       "tasks": [
@@ -911,7 +911,7 @@ window.database.task17 = {
       "desc": "Определение логарифма",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(\\log_{2}(4x-20)=3\\).</p>",
-      "theory_sol": "<p>ОДЗ: 4x−20 &gt; 0, то есть x &gt; 5. По определению логарифма:</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x-20=2^{3}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x=28\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=7\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 7.</p>",
+      "theory_sol": "<p>Для существования логарифма требуется 4x − 20 &gt; 0, то есть x &gt; 5. Логарифм по основанию 2 равен 3, если его аргумент равен 2³ = 8.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x-20=2^{3}\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[4x=28\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=7\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 7.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.23",
       "source_page": 224,
       "tasks": [
@@ -952,7 +952,7 @@ window.database.task17 = {
       "desc": "Сумма логарифмов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(\\log_{2}(x-1)+\\log_{2}6=\\log_{2}18\\).</p>",
-      "theory_sol": "<p>ОДЗ: x &gt; 1. Сумму логарифмов с одинаковыми основаниями представим логарифмом произведения.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\log_{2}(6(x-1))=\\log_{2}18\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[6(x-1)=18\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x-1=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=4\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 4.</p>",
+      "theory_sol": "<p>Сначала потребуем x − 1 &gt; 0, то есть x &gt; 1. Сумма логарифмов с одинаковым основанием равна логарифму произведения аргументов. После объединения приравняем аргументы.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\log_{2}(6(x-1))=\\log_{2}18\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[6(x-1)=18\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x-1=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=4\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 4.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.24",
       "source_page": 225,
       "tasks": [
@@ -993,7 +993,7 @@ window.database.task17 = {
       "desc": "Разность логарифмов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.65\">Найдите корень уравнения \\(\\log_{4}(5x+10)-\\log_{4}5=\\log_{4}3\\).</p>",
-      "theory_sol": "<p>ОДЗ: 5x+10 &gt; 0, то есть x &gt; −2. Разность логарифмов с одинаковыми основаниями представим логарифмом частного.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\log_{4}\\dfrac{5x+10}{5}=\\log_{4}3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\dfrac{5x+10}{5}=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[5x+10=15\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=1\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 1.</p>",
+      "theory_sol": "<p>Необходимо 5x + 10 &gt; 0, то есть x &gt; −2. Разность логарифмов с одинаковым основанием равна логарифму частного аргументов. После объединения приравняем аргументы.</p><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\log_{4}\\dfrac{5x+10}{5}=\\log_{4}3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[\\dfrac{5x+10}{5}=3\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[5x+10=15\\]</div><div style=\"margin:8px 0;text-align:center;line-height:1.75\">\\[x=1\\]</div><p>Корень удовлетворяет ОДЗ.</p><p><b>Ответ:</b> 1.</p>",
       "source": "Открытый банк ЕГЭ (18.05.2026), прототип 17.25",
       "source_page": 225,
       "tasks": [

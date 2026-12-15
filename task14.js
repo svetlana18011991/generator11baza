@@ -8,7 +8,7 @@ window.database.task14 = {
       "desc": "Сложение смешанных и обыкновенных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2\\dfrac{5}{14}+5+\\dfrac{8}{7}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2\\dfrac{5}{14}+5+\\dfrac{8}{7}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[7+\\dfrac{5}{14}+\\dfrac{16}{14}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[7+\\dfrac{21}{14}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=8{,}5\\]</div><p><b>Ответ: 8,5.</b></p>",
+      "theory_sol": "<p>Сложим целые части 2 и 5. Для сложения дробных частей приведём 8/7 к знаменателю 14, умножив числитель и знаменатель на 2.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2\\dfrac{5}{14}+5+\\dfrac{8}{7}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=7+\\dfrac{5}{14}+\\dfrac{16}{14}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=7+\\dfrac{21}{14}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=8{,}5\\]</div><p><b>Ответ: 8,5.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2\\dfrac{1}{9}+1+3\\dfrac{7}{18}\\).</p>",
@@ -47,7 +47,7 @@ window.database.task14 = {
       "desc": "Сумма и произведение дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{7}{18}+\\dfrac{5}{2}\\cdot \\dfrac{4}{9}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{18}+\\dfrac{5}{2}\\cdot \\dfrac{4}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{18}+\\dfrac{10}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{18}+\\dfrac{20}{18}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}5\\]</div><p><b>Ответ: 1,5.</b></p>",
+      "theory_sol": "<p>Умножение выполняем раньше сложения. В произведении сократим 4 и 2. Для сложения приведём полученную дробь 10/9 к знаменателю 18.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{18}+\\dfrac{5}{2}\\cdot \\dfrac{4}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{7}{18}+\\dfrac{10}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{7}{18}+\\dfrac{20}{18}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}5\\]</div><p><b>Ответ: 1,5.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{7}{12}+\\dfrac{5}{14}\\cdot \\dfrac{7}{6}\\).</p>",
@@ -86,7 +86,7 @@ window.database.task14 = {
       "desc": "Сумма и частное дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{3}{10}+\\dfrac{7}{6}:\\dfrac{5}{3}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{3}{10}+\\dfrac{7}{6}:\\dfrac{5}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{3}{10}+\\dfrac{7}{6}\\cdot \\dfrac{3}{5}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{3}{10}+\\dfrac{7}{10}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1\\]</div><p><b>Ответ: 1.</b></p>",
+      "theory_sol": "<p>Сначала заменим деление на 5/3 умножением на 3/5. В произведении сократим 3 и 6. Получим 7/10, к которым нужно прибавить 3/10.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{3}{10}+\\dfrac{7}{6}:\\dfrac{5}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{3}{10}+\\dfrac{7}{6}\\cdot \\dfrac{3}{5}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{3}{10}+\\dfrac{7}{10}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1\\]</div><p><b>Ответ: 1.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{5}{6}+\\dfrac{7}{12}:\\dfrac{7}{2}\\).</p>",
@@ -125,7 +125,7 @@ window.database.task14 = {
       "desc": "Произведение и разность дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{8}{3}\\cdot \\dfrac{4}{3}-\\dfrac{5}{9}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{8}{3}\\cdot \\dfrac{4}{3}-\\dfrac{5}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{32}{9}-\\dfrac{5}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{27}{9}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>Умножим числители и знаменатели первых двух дробей. Получим 32/9. У вычитаемой дроби тот же знаменатель, поэтому вычтем числители.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{8}{3}\\cdot \\dfrac{4}{3}-\\dfrac{5}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{32}{9}-\\dfrac{5}{9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{27}{9}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{8}{3}\\cdot \\dfrac{11}{5}-\\dfrac{13}{15}\\).</p>",
@@ -164,7 +164,7 @@ window.database.task14 = {
       "desc": "Умножение и деление дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{16}{5}\\cdot \\dfrac{13}{8}:\\dfrac{26}{15}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{16}{5}\\cdot \\dfrac{13}{8}:\\dfrac{26}{15}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{16}{5}\\cdot \\dfrac{13}{8}\\cdot \\dfrac{15}{26}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>Заменим деление на 26/15 умножением на 15/26. До умножения сократим 16 и 8, 13 и 26, 15 и 5.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{16}{5}\\cdot \\dfrac{13}{8}:\\dfrac{26}{15}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{16}{5}\\cdot \\dfrac{13}{8}\\cdot \\dfrac{15}{26}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{18}{7}\\cdot \\dfrac{14}{3}:\\dfrac{4}{5}\\).</p>",
@@ -203,7 +203,7 @@ window.database.task14 = {
       "desc": "Деление и умножение дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{32}{5}:\\dfrac{26}{25}\\cdot \\dfrac{13}{8}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{32}{5}:\\dfrac{26}{25}\\cdot \\dfrac{13}{8}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{32}{5}\\cdot \\dfrac{25}{26}\\cdot \\dfrac{13}{8}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=10\\]</div><p><b>Ответ: 10.</b></p>",
+      "theory_sol": "<p>Умножение и деление имеют одинаковый приоритет. Заменим деление на 26/25 умножением на 25/26. Теперь можно сократить общие множители.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{32}{5}:\\dfrac{26}{25}\\cdot \\dfrac{13}{8}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{32}{5}\\cdot \\dfrac{25}{26}\\cdot \\dfrac{13}{8}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=10\\]</div><p><b>Ответ: 10.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{16}{15}:\\dfrac{4}{25}\\cdot \\dfrac{9}{5}\\).</p>",
@@ -242,7 +242,7 @@ window.database.task14 = {
       "desc": "Частное и разность дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{5}{2}:\\dfrac{4}{5}-\\dfrac{1}{8}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{5}{2}:\\dfrac{4}{5}-\\dfrac{1}{8}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{5}{2}\\cdot \\dfrac{5}{4}-\\dfrac{1}{8}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{25}{8}-\\dfrac{1}{8}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>Сначала делим на 4/5, то есть умножаем на 5/4. Получаем 25/8. Остаётся вычесть 1/8.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{5}{2}:\\dfrac{4}{5}-\\dfrac{1}{8}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{5}{2}\\cdot \\dfrac{5}{4}-\\dfrac{1}{8}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{25}{8}-\\dfrac{1}{8}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{5}{3}:\\dfrac{2}{7}-\\dfrac{11}{6}\\).</p>",
@@ -281,7 +281,7 @@ window.database.task14 = {
       "desc": "Сложение и деление дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{22}{15}+\\dfrac{4}{5}:\\dfrac{3}{2}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{22}{15}+\\dfrac{4}{5}:\\dfrac{3}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{22}{15}+\\dfrac{4}{5}\\cdot \\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{22}{15}+\\dfrac{8}{15}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=2\\]</div><p><b>Ответ: 2.</b></p>",
+      "theory_sol": "<p>Сначала разделим 4/5 на 3/2. Для этого умножим 4/5 на 2/3. Получим 8/15, а у первого слагаемого уже есть знаменатель 15.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{22}{15}+\\dfrac{4}{5}:\\dfrac{3}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{22}{15}+\\dfrac{4}{5}\\cdot \\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{22}{15}+\\dfrac{8}{15}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=2\\]</div><p><b>Ответ: 2.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{5}{6}+\\dfrac{7}{12}:\\dfrac{7}{2}\\).</p>",
@@ -320,7 +320,7 @@ window.database.task14 = {
       "desc": "Дробь с суммой в знаменателе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{2}{1+\\dfrac{1}{9}}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{2}{1+\\dfrac{1}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{2}{\\dfrac{10}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2\\cdot \\dfrac{9}{10}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}8\\]</div><p><b>Ответ: 1,8.</b></p>",
+      "theory_sol": "<p>В знаменателе запишем единицу как 9/9. Сумма равна 10/9. Деление на эту дробь заменим умножением на 9/10.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{2}{1+\\dfrac{1}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{2}{\\dfrac{10}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=2\\cdot \\dfrac{9}{10}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}8\\]</div><p><b>Ответ: 1,8.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1}{\\dfrac{1}{2}+\\dfrac{1}{8}}\\).</p>",
@@ -359,7 +359,7 @@ window.database.task14 = {
       "desc": "Дробь с разностью в знаменателе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1}{\\dfrac{1}{4}-\\dfrac{1}{5}}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1}{\\dfrac{1}{4}-\\dfrac{1}{5}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1}{\\dfrac{5}{20}-\\dfrac{4}{20}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1}{\\dfrac{1}{20}}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=20\\]</div><p><b>Ответ: 20.</b></p>",
+      "theory_sol": "<p>Приведём дроби в знаменателе к общему знаменателю 20. Их разность равна 5/20 − 4/20 = 1/20. Осталось разделить единицу на эту дробь.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1}{\\dfrac{1}{4}-\\dfrac{1}{5}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{1}{\\dfrac{5}{20}-\\dfrac{4}{20}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{1}{\\dfrac{1}{20}}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=20\\]</div><p><b>Ответ: 20.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1}{\\dfrac{1}{9}-\\dfrac{1}{12}}\\).</p>",
@@ -398,7 +398,7 @@ window.database.task14 = {
       "desc": "Умножение суммы дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((\\dfrac{5}{6}+\\dfrac{7}{15})\\cdot \\dfrac{30}{13}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{5}{6}+\\dfrac{7}{15})\\cdot \\dfrac{30}{13}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{25}{30}+\\dfrac{14}{30})\\cdot \\dfrac{30}{13}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{39}{30}\\cdot \\dfrac{30}{13}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>В скобках приведём дроби к знаменателю 30. После сложения получится 39/30. В произведении сократим 30 и разделим 39 на 13.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{5}{6}+\\dfrac{7}{15})\\cdot \\dfrac{30}{13}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=(\\dfrac{25}{30}+\\dfrac{14}{30})\\cdot \\dfrac{30}{13}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{39}{30}\\cdot \\dfrac{30}{13}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((1\\dfrac{5}{6}+\\dfrac{3}{5})\\cdot 24\\).</p>",
@@ -437,7 +437,7 @@ window.database.task14 = {
       "desc": "Умножение разности дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((\\dfrac{5}{12}-\\dfrac{3}{20})\\cdot \\dfrac{45}{2}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{5}{12}-\\dfrac{3}{20})\\cdot \\dfrac{45}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{25}{60}-\\dfrac{9}{60})\\cdot \\dfrac{45}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{4}{15}\\cdot \\dfrac{45}{2}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=6\\]</div><p><b>Ответ: 6.</b></p>",
+      "theory_sol": "<p>Общий знаменатель дробей в скобках равен 60. Вычтем 9/60 из 25/60. Полученную дробь 16/60 удобно сократить перед умножением.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{5}{12}-\\dfrac{3}{20})\\cdot \\dfrac{45}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=(\\dfrac{25}{60}-\\dfrac{9}{60})\\cdot \\dfrac{45}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{4}{15}\\cdot \\dfrac{45}{2}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=6\\]</div><p><b>Ответ: 6.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((\\dfrac{1}{5}-\\dfrac{1}{3})\\cdot 15\\).</p>",
@@ -476,7 +476,7 @@ window.database.task14 = {
       "desc": "Деление на сумму дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{13}{3}:(\\dfrac{1}{3}+\\dfrac{2}{7})\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{13}{3}:(\\dfrac{1}{3}+\\dfrac{2}{7})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{13}{3}:(\\dfrac{7}{21}+\\dfrac{6}{21})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{13}{3}\\cdot \\dfrac{21}{13}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=7\\]</div><p><b>Ответ: 7.</b></p>",
+      "theory_sol": "<p>Сначала выполним сложение в скобках. Получаем 7/21 + 6/21 = 13/21. Чтобы разделить на 13/21, умножим на 21/13.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{13}{3}:(\\dfrac{1}{3}+\\dfrac{2}{7})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{13}{3}:(\\dfrac{7}{21}+\\dfrac{6}{21})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{13}{3}\\cdot \\dfrac{21}{13}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=7\\]</div><p><b>Ответ: 7.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(3\\dfrac{7}{11}:(\\dfrac{2}{11}+2\\dfrac{4}{19})\\).</p>",
@@ -515,7 +515,7 @@ window.database.task14 = {
       "desc": "Деление на разность дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{7}{12}:(\\dfrac{1}{4}-\\dfrac{2}{9})\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{12}:(\\dfrac{1}{4}-\\dfrac{2}{9})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{12}:(\\dfrac{9}{36}-\\dfrac{8}{36})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{12}\\cdot 36\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=21\\]</div><p><b>Ответ: 21.</b></p>",
+      "theory_sol": "<p>В скобках приведём дроби к знаменателю 36. Их разность равна 9/36 − 8/36 = 1/36. Разделить на 1/36 означает умножить на 36.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{12}:(\\dfrac{1}{4}-\\dfrac{2}{9})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{7}{12}:(\\dfrac{9}{36}-\\dfrac{8}{36})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{7}{12}\\cdot 36\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=21\\]</div><p><b>Ответ: 21.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(3\\dfrac{3}{4}:(2\\dfrac{4}{7}-1\\dfrac{1}{12})\\).</p>",
@@ -554,7 +554,7 @@ window.database.task14 = {
       "desc": "Деление суммы дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((\\dfrac{2}{5}+\\dfrac{3}{4}):\\dfrac{23}{20}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{2}{5}+\\dfrac{3}{4}):\\dfrac{23}{20}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{8}{20}+\\dfrac{15}{20}):\\dfrac{23}{20}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{23}{20}:\\dfrac{23}{20}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1\\]</div><p><b>Ответ: 1.</b></p>",
+      "theory_sol": "<p>Для сложения приведём дроби к знаменателю 20. Получим 8/20 + 15/20 = 23/20. Частное двух равных ненулевых чисел равно 1.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{2}{5}+\\dfrac{3}{4}):\\dfrac{23}{20}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=(\\dfrac{8}{20}+\\dfrac{15}{20}):\\dfrac{23}{20}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{23}{20}:\\dfrac{23}{20}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1\\]</div><p><b>Ответ: 1.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((\\dfrac{1}{10}+\\dfrac{5}{13}):\\dfrac{7}{26}\\).</p>",
@@ -593,7 +593,7 @@ window.database.task14 = {
       "desc": "Деление разности дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((2\\dfrac{3}{7}-2):\\dfrac{1}{14}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(2\\dfrac{3}{7}-2):\\dfrac{1}{14}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{3}{7}\\cdot 14\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=6\\]</div><p><b>Ответ: 6.</b></p>",
+      "theory_sol": "<p>Вычитаем целую часть смешанного числа. Остаётся 3/7. Чтобы разделить на 1/14, умножим на 14.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(2\\dfrac{3}{7}-2):\\dfrac{1}{14}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{3}{7}\\cdot 14\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=6\\]</div><p><b>Ответ: 6.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((\\dfrac{5}{6}-\\dfrac{1}{6}):\\dfrac{2}{27}\\).</p>",
@@ -632,7 +632,7 @@ window.database.task14 = {
       "desc": "Умножение выражения в скобках",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(9\\cdot (\\dfrac{7}{36}+\\dfrac{5}{12}-\\dfrac{1}{6})\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[9\\cdot (\\dfrac{7}{36}+\\dfrac{5}{12}-\\dfrac{1}{6})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[9\\cdot (\\dfrac{7}{36}+\\dfrac{15}{36}-\\dfrac{6}{36})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[9\\cdot \\dfrac{16}{36}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=4\\]</div><p><b>Ответ: 4.</b></p>",
+      "theory_sol": "<p>Приведём все дроби в скобках к знаменателю 36. В числителе получим 7 + 15 − 6 = 16. При умножении сократим 9 и 36.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[9\\cdot (\\dfrac{7}{36}+\\dfrac{5}{12}-\\dfrac{1}{6})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=9\\cdot (\\dfrac{7}{36}+\\dfrac{15}{36}-\\dfrac{6}{36})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=9\\cdot \\dfrac{16}{36}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=4\\]</div><p><b>Ответ: 4.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(12\\cdot (\\dfrac{13}{24}-\\dfrac{7}{12}-\\dfrac{1}{6})\\).</p>",
@@ -671,7 +671,7 @@ window.database.task14 = {
       "desc": "Произведение и сумма десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(3{,}5\\cdot 6{,}6+1{,}6\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[3{,}5\\cdot 6{,}6+1{,}6\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[23{,}1+1{,}6\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=24{,}7\\]</div><p><b>Ответ: 24,7.</b></p>",
+      "theory_sol": "<p>Сначала умножим 3,5 на 6,6. В произведении 35 · 66 = 2310 отделим справа две цифры, получим 23,10. Затем прибавим 1,6.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[3{,}5\\cdot 6{,}6+1{,}6\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=23{,}1+1{,}6\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=24{,}7\\]</div><p><b>Ответ: 24,7.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2{,}3\\cdot 2+1{,}1\\).</p>",
@@ -710,7 +710,7 @@ window.database.task14 = {
       "desc": "Произведение и разность десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(4{,}5\\cdot 7{,}2-0{,}5\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[4{,}5\\cdot 7{,}2-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[32{,}4-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=31{,}9\\]</div><p><b>Ответ: 31,9.</b></p>",
+      "theory_sol": "<p>Сначала выполним умножение. В произведении 45 · 72 = 3240 отделим справа две цифры, получим 32,40. Затем вычтем 0,5.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[4{,}5\\cdot 7{,}2-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=32{,}4-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=31{,}9\\]</div><p><b>Ответ: 31,9.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(5{,}5\\cdot 3{,}8-3{,}1\\).</p>",
@@ -749,7 +749,7 @@ window.database.task14 = {
       "desc": "Сумма и частное десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2{,}2+1{,}04:1{,}3\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2{,}2+1{,}04:1{,}3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2{,}2+0{,}8\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>Деление выполняем раньше сложения. Умножим делимое и делитель на 10. Частное не изменится, а делитель станет целым. Получим 10,4 : 13 = 0,8.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2{,}2+1{,}04:1{,}3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=2{,}2+0{,}8\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2{,}4+1{,}56:1{,}3\\).</p>",
@@ -788,7 +788,7 @@ window.database.task14 = {
       "desc": "Частное и разность десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2{,}08:1{,}3-0{,}2\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2{,}08:1{,}3-0{,}2\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}6-0{,}2\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}4\\]</div><p><b>Ответ: 1,4.</b></p>",
+      "theory_sol": "<p>Сначала разделим 2,08 на 1,3. Перенесём запятую в обоих числах на один знак вправо. Получим 20,8 : 13 = 1,6. Затем вычтем 0,2.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2{,}08:1{,}3-0{,}2\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1{,}6-0{,}2\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}4\\]</div><p><b>Ответ: 1,4.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(1{,}32:1{,}2-0{,}8\\).</p>",
@@ -827,7 +827,7 @@ window.database.task14 = {
       "desc": "Умножение и деление десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(4{,}2\\cdot 3{,}5:0{,}7\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[4{,}2\\cdot 3{,}5:0{,}7\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[14{,}7:0{,}7\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=21\\]</div><p><b>Ответ: 21.</b></p>",
+      "theory_sol": "<p>Выполним действия слева направо. После умножения получим 14,7. Для деления на 0,7 умножим оба числа на 10 и разделим 147 на 7.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[4{,}2\\cdot 3{,}5:0{,}7\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=14{,}7:0{,}7\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=21\\]</div><p><b>Ответ: 21.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(4{,}8\\cdot 4{,}5:0{,}6\\).</p>",
@@ -866,7 +866,7 @@ window.database.task14 = {
       "desc": "Деление и умножение десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(1{,}2:0{,}6\\cdot 1{,}5\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}2:0{,}6\\cdot 1{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2\\cdot 1{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>Сначала делим 1,2 на 0,6. Это то же частное, что 12 : 6 = 2. Полученный результат умножим на 1,5.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}2:0{,}6\\cdot 1{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=2\\cdot 1{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(3{,}2:1{,}6\\cdot 3{,}5\\).</p>",
@@ -905,7 +905,7 @@ window.database.task14 = {
       "desc": "Умножение суммы десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((3{,}1+3{,}4)\\cdot 3{,}8\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(3{,}1+3{,}4)\\cdot 3{,}8\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[6{,}5\\cdot 3{,}8\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=24{,}7\\]</div><p><b>Ответ: 24,7.</b></p>",
+      "theory_sol": "<p>Сначала сложим числа в скобках. Полученную сумму 6,5 умножим на 3,8. В произведении 65 · 38 отделим справа две цифры.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(3{,}1+3{,}4)\\cdot 3{,}8\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=6{,}5\\cdot 3{,}8\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=24{,}7\\]</div><p><b>Ответ: 24,7.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((1{,}7+2{,}8)\\cdot 24\\).</p>",
@@ -944,7 +944,7 @@ window.database.task14 = {
       "desc": "Умножение разности десятичных дробей",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((6{,}9-3{,}4)\\cdot 8{,}4\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(6{,}9-3{,}4)\\cdot 8{,}4\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[3{,}5\\cdot 8{,}4\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=29{,}4\\]</div><p><b>Ответ: 29,4.</b></p>",
+      "theory_sol": "<p>В скобках получим 6,9 − 3,4 = 3,5. Умножим 35 на 84 и отделим в произведении две цифры справа.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(6{,}9-3{,}4)\\cdot 8{,}4\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=3{,}5\\cdot 8{,}4\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=29{,}4\\]</div><p><b>Ответ: 29,4.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((6{,}8-2{,}3)\\cdot 22\\).</p>",
@@ -983,7 +983,7 @@ window.database.task14 = {
       "desc": "Сумма в числителе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{0{,}9+0{,}7}{3{,}2}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{0{,}9+0{,}7}{3{,}2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1{,}6}{3{,}2}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}5\\]</div><p><b>Ответ: 0,5.</b></p>",
+      "theory_sol": "<p>Черта дроби заменяет скобки в числителе. Сначала получим 0,9 + 0,7 = 1,6. Это половина знаменателя 3,2.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{0{,}9+0{,}7}{3{,}2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{1{,}6}{3{,}2}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}5\\]</div><p><b>Ответ: 0,5.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1{,}7+0{,}9}{1{,}3}\\).</p>",
@@ -1022,7 +1022,7 @@ window.database.task14 = {
       "desc": "Сумма в знаменателе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{8{,}8}{2{,}3+1{,}7}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{8{,}8}{2{,}3+1{,}7}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{8{,}8}{4}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=2{,}2\\]</div><p><b>Ответ: 2,2.</b></p>",
+      "theory_sol": "<p>Сначала найдём знаменатель. Он равен 2,3 + 1,7 = 4. Разделим 8,8 на 4.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{8{,}8}{2{,}3+1{,}7}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{8{,}8}{4}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=2{,}2\\]</div><p><b>Ответ: 2,2.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{6{,}3}{1{,}2+2{,}3}\\).</p>",
@@ -1061,7 +1061,7 @@ window.database.task14 = {
       "desc": "Разность в числителе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1{,}8-9{,}6}{3{,}9}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1{,}8-9{,}6}{3{,}9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{-7{,}8}{3{,}9}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=-2\\]</div><p><b>Ответ: -2.</b></p>",
+      "theory_sol": "<p>В числителе из меньшего числа вычитаем большее. Получаем −7,8. При делении отрицательного числа на положительное результат отрицателен.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1{,}8-9{,}6}{3{,}9}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{-7{,}8}{3{,}9}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=-2\\]</div><p><b>Ответ: -2.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{2{,}6-2{,}6}{7{,}8}\\).</p>",
@@ -1100,7 +1100,7 @@ window.database.task14 = {
       "desc": "Разность в знаменателе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{2{,}4}{1{,}2-0{,}4}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{2{,}4}{1{,}2-0{,}4}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{2{,}4}{0{,}8}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
+      "theory_sol": "<p>Сначала вычислим знаменатель. Он равен 1,2 − 0,4 = 0,8. Умножив числитель и знаменатель на 10, получим 24/8.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{2{,}4}{1{,}2-0{,}4}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{2{,}4}{0{,}8}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3\\]</div><p><b>Ответ: 3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1{,}6}{2{,}6-1{,}8}\\).</p>",
@@ -1139,7 +1139,7 @@ window.database.task14 = {
       "desc": "Десятичная дробь в числителе",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1{,}5}{1+\\dfrac{1}{9}}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1{,}5}{1+\\dfrac{1}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1{,}5}{\\dfrac{10}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}5\\cdot \\dfrac{9}{10}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}35\\]</div><p><b>Ответ: 1,35.</b></p>",
+      "theory_sol": "<p>Запишем единицу в знаменателе как 9/9. Деление на сумму 10/9 заменим умножением на обратную дробь 9/10.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1{,}5}{1+\\dfrac{1}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{1{,}5}{\\dfrac{10}{9}}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1{,}5\\cdot \\dfrac{9}{10}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}35\\]</div><p><b>Ответ: 1,35.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{0{,}7}{1+\\dfrac{1}{3}}\\).</p>",
@@ -1178,7 +1178,7 @@ window.database.task14 = {
       "desc": "Сложение дробей разных видов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(1\\dfrac{3}{15}+2{,}2+1\\dfrac{1}{5}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1\\dfrac{3}{15}+2{,}2+1\\dfrac{1}{5}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}2+2{,}2+1{,}2\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=4{,}6\\]</div><p><b>Ответ: 4,6.</b></p>",
+      "theory_sol": "<p>Сократим 3/15 до 1/5. Обе дробные части равны 0,2. Теперь удобно сложить десятичные дроби.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1\\dfrac{3}{15}+2{,}2+1\\dfrac{1}{5}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1{,}2+2{,}2+1{,}2\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=4{,}6\\]</div><p><b>Ответ: 4,6.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(5\\dfrac{11}{25}+2{,}2+\\dfrac{8}{5}\\).</p>",
@@ -1217,7 +1217,7 @@ window.database.task14 = {
       "desc": "Вычитание дробей разных видов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{7}{5}-2{,}2-\\dfrac{1}{2}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{5}-2{,}2-\\dfrac{1}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}4-2{,}2-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=-1{,}3\\]</div><p><b>Ответ: -1,3.</b></p>",
+      "theory_sol": "<p>Запишем обыкновенные дроби в десятичной форме. Получим 7/5 = 1,4 и 1/2 = 0,5. Вычитание выполняем слева направо.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{7}{5}-2{,}2-\\dfrac{1}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1{,}4-2{,}2-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=-1{,}3\\]</div><p><b>Ответ: -1,3.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1}{2}-1{,}2-\\dfrac{9}{25}\\).</p>",
@@ -1256,7 +1256,7 @@ window.database.task14 = {
       "desc": "Сумма и произведение дробей разных видов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(1+\\dfrac{1}{7}\\cdot 0{,}77\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1+\\dfrac{1}{7}\\cdot 0{,}77\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1+0{,}11\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}11\\]</div><p><b>Ответ: 1,11.</b></p>",
+      "theory_sol": "<p>Умножить на 1/7 означает разделить на 7. Сначала найдём седьмую часть от 0,77, затем прибавим единицу.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1+\\dfrac{1}{7}\\cdot 0{,}77\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1+0{,}11\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}11\\]</div><p><b>Ответ: 1,11.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(1+\\dfrac{1}{8}\\cdot 0{,}96\\).</p>",
@@ -1295,7 +1295,7 @@ window.database.task14 = {
       "desc": "Разность и произведение дробей разных видов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(2-\\dfrac{1}{5}\\cdot 6{,}5\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2-\\dfrac{1}{5}\\cdot 6{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2-1{,}3\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}7\\]</div><p><b>Ответ: 0,7.</b></p>",
+      "theory_sol": "<p>Сначала найдём пятую часть от 6,5. Для этого разделим 6,5 на 5. Полученное число вычтем из 2.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2-\\dfrac{1}{5}\\cdot 6{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=2-1{,}3\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}7\\]</div><p><b>Ответ: 0,7.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(1-\\dfrac{1}{6}\\cdot 4{,}2\\).</p>",
@@ -1334,7 +1334,7 @@ window.database.task14 = {
       "desc": "Произведение и разность дробей разных видов",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1}{6}\\cdot 9{,}6-1\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1}{6}\\cdot 9{,}6-1\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}6-1\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}6\\]</div><p><b>Ответ: 0,6.</b></p>",
+      "theory_sol": "<p>Умножение на 1/6 заменим делением на 6. Получаем 9,6 : 6 = 1,6. Осталось вычесть единицу.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{1}{6}\\cdot 9{,}6-1\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1{,}6-1\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}6\\]</div><p><b>Ответ: 0,6.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{1}{3}\\cdot 4{,}8-1\\).</p>",
@@ -1373,7 +1373,7 @@ window.database.task14 = {
       "desc": "Частное дробей и десятичная дробь",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{17}{5}:\\dfrac{34}{3}+1{,}3\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{17}{5}:\\dfrac{34}{3}+1{,}3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{17}{5}\\cdot \\dfrac{3}{34}+1{,}3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[0{,}3+1{,}3\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}6\\]</div><p><b>Ответ: 1,6.</b></p>",
+      "theory_sol": "<p>Деление на 34/3 заменим умножением на 3/34. После сокращения 17 и 34 получим 3/10 = 0,3. Затем прибавим 1,3.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{17}{5}:\\dfrac{34}{3}+1{,}3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{17}{5}\\cdot \\dfrac{3}{34}+1{,}3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=0{,}3+1{,}3\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=1{,}6\\]</div><p><b>Ответ: 1,6.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{2}{9}:(-\\dfrac{1}{36})+2{,}5\\).</p>",
@@ -1412,7 +1412,7 @@ window.database.task14 = {
       "desc": "Частное дробей минус десятичная дробь",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{27}{20}:\\dfrac{9}{4}-0{,}5\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{27}{20}:\\dfrac{9}{4}-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{27}{20}\\cdot \\dfrac{4}{9}-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[0{,}6-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}1\\]</div><p><b>Ответ: 0,1.</b></p>",
+      "theory_sol": "<p>Умножим 27/20 на дробь 4/9, обратную делителю. После сокращения получаем 3/5 = 0,6. Затем вычтем 0,5.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{27}{20}:\\dfrac{9}{4}-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{27}{20}\\cdot \\dfrac{4}{9}-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=0{,}6-0{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}1\\]</div><p><b>Ответ: 0,1.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{2}{7}:(-\\dfrac{1}{49})-2{,}3\\).</p>",
@@ -1451,7 +1451,7 @@ window.database.task14 = {
       "desc": "Деление обыкновенной дроби на десятичную и сложение",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{17}{20}:(-0{,}51)+\\dfrac{2}{3}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{17}{20}:(-0{,}51)+\\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{17}{20}\\cdot (-\\dfrac{100}{51})+\\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[-\\dfrac{5}{3}+\\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=-1\\]</div><p><b>Ответ: -1.</b></p>",
+      "theory_sol": "<p>Запишем −0,51 как −51/100. При делении умножим на обратную дробь −100/51. После сокращения 17 и 51, 100 и 20 получим −5/3.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{17}{20}:(-0{,}51)+\\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{17}{20}\\cdot (-\\dfrac{100}{51})+\\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=-\\dfrac{5}{3}+\\dfrac{2}{3}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=-1\\]</div><p><b>Ответ: -1.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{7}{12}:(-0{,}14)+\\dfrac{1}{6}\\).</p>",
@@ -1490,7 +1490,7 @@ window.database.task14 = {
       "desc": "Деление и вычитание смешанного числа",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{9}{2}:0{,}9-4\\dfrac{1}{5}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{9}{2}:0{,}9-4\\dfrac{1}{5}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[5-4{,}2\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}8\\]</div><p><b>Ответ: 0,8.</b></p>",
+      "theory_sol": "<p>Удобно записать 9/2 как 4,5, а смешанное число как 4,2. Сначала вычислим 4,5 : 0,9, затем вычтем 4,2.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{9}{2}:0{,}9-4\\dfrac{1}{5}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=5-4{,}2\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=0{,}8\\]</div><p><b>Ответ: 0,8.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(\\dfrac{5}{12}:0{,}25-\\dfrac{2}{3}\\).</p>",
@@ -1529,7 +1529,7 @@ window.database.task14 = {
       "desc": "Деление десятичной дроби на обыкновенную и сложение",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(0{,}39:\\dfrac{13}{15}+3\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[0{,}39:\\dfrac{13}{15}+3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[0{,}39\\cdot \\dfrac{15}{13}+3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[0{,}45+3\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3{,}45\\]</div><p><b>Ответ: 3,45.</b></p>",
+      "theory_sol": "<p>Запишем 0,39 как 39/100. Деление на 13/15 заменим умножением на 15/13. После сокращения получим 45/100, затем прибавим 3.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[0{,}39:\\dfrac{13}{15}+3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=0{,}39\\cdot \\dfrac{15}{13}+3\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=0{,}45+3\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=3{,}45\\]</div><p><b>Ответ: 3,45.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(0{,}35:\\dfrac{7}{3}+2\\).</p>",
@@ -1568,7 +1568,7 @@ window.database.task14 = {
       "desc": "Умножение суммы смешанных чисел",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((1\\dfrac{2}{7}+6\\dfrac{1}{3})\\cdot 0{,}84\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(1\\dfrac{2}{7}+6\\dfrac{1}{3})\\cdot 0{,}84\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(\\dfrac{9}{7}+\\dfrac{19}{3})\\cdot \\dfrac{21}{25}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[\\dfrac{160}{21}\\cdot \\dfrac{21}{25}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=6{,}4\\]</div><p><b>Ответ: 6,4.</b></p>",
+      "theory_sol": "<p>Преобразуем смешанные числа в неправильные дроби. Для сложения используем общий знаменатель 21. Десятичную дробь 0,84 запишем как 84/100 = 21/25, чтобы сократить 21.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(1\\dfrac{2}{7}+6\\dfrac{1}{3})\\cdot 0{,}84\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=(\\dfrac{9}{7}+\\dfrac{19}{3})\\cdot \\dfrac{21}{25}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=\\dfrac{160}{21}\\cdot \\dfrac{21}{25}\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=6{,}4\\]</div><p><b>Ответ: 6,4.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((1\\dfrac{5}{6}+1\\dfrac{5}{7})\\cdot 4{,}2\\).</p>",
@@ -1607,7 +1607,7 @@ window.database.task14 = {
       "desc": "Умножение разности на смешанное число",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((2\\dfrac{2}{5}-0{,}8)\\cdot 7\\dfrac{1}{2}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(2\\dfrac{2}{5}-0{,}8)\\cdot 7\\dfrac{1}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(2{,}4-0{,}8)\\cdot 7{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[1{,}6\\cdot 7{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=12\\]</div><p><b>Ответ: 12.</b></p>",
+      "theory_sol": "<p>Запишем смешанные числа в десятичной форме. В скобках получим 2,4 − 0,8 = 1,6. Затем умножим на 7,5.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(2\\dfrac{2}{5}-0{,}8)\\cdot 7\\dfrac{1}{2}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=(2{,}4-0{,}8)\\cdot 7{,}5\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=1{,}6\\cdot 7{,}5\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=12\\]</div><p><b>Ответ: 12.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((-\\dfrac{3}{8}-2\\dfrac{1}{3})\\cdot 0{,}48\\).</p>",
@@ -1646,7 +1646,7 @@ window.database.task14 = {
       "desc": "Деление на разность смешанных чисел",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\(43{,}05:(6\\dfrac{1}{12}-\\dfrac{5}{6})\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[43{,}05:(6\\dfrac{1}{12}-\\dfrac{5}{6})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[43{,}05:(\\dfrac{73}{12}-\\dfrac{10}{12})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[43{,}05:5{,}25\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=8{,}2\\]</div><p><b>Ответ: 8,2.</b></p>",
+      "theory_sol": "<p>В скобках приведём дроби к знаменателю 12. Получим 73/12 − 10/12 = 63/12 = 5,25. Для деления можно умножить оба числа на 100.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[43{,}05:(6\\dfrac{1}{12}-\\dfrac{5}{6})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=43{,}05:(\\dfrac{73}{12}-\\dfrac{10}{12})\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=43{,}05:5{,}25\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=8{,}2\\]</div><p><b>Ответ: 8,2.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((-3{,}6):(3\\dfrac{5}{18}-\\dfrac{7}{9})\\).</p>",
@@ -1685,7 +1685,7 @@ window.database.task14 = {
       "desc": "Деление разности на обыкновенную дробь",
       "part": 1,
       "theory_task": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((3\\dfrac{3}{4}-0{,}9):\\dfrac{3}{20}\\).</p>",
-      "theory_sol": "<p>Выполним действия в установленном порядке.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(3\\dfrac{3}{4}-0{,}9):\\dfrac{3}{20}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(3{,}75-0{,}9):0{,}15\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[2{,}85:0{,}15\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=19\\]</div><p><b>Ответ: 19.</b></p>",
+      "theory_sol": "<p>Запишем смешанное число как 3,75. После вычитания получим 2,85. Делитель 3/20 равен 0,15. Умножив делимое и делитель на 100, разделим 285 на 15.</p><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[(3\\dfrac{3}{4}-0{,}9):\\dfrac{3}{20}\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=(3{,}75-0{,}9):0{,}15\\]</div><div style=\"margin:8px 0;text-align:center;font-size:1.07em\">\\[=2{,}85:0{,}15\\]</div><div style=\"margin:8px 0;text-align:center\">\\[=19\\]</div><p><b>Ответ: 19.</b></p>",
       "tasks": [
         {
           "text": "<p style=\"margin:8px 0;line-height:1.58\">Найдите значение выражения \\((2\\dfrac{3}{5}-1{,}6):\\dfrac{1}{50}\\).</p>",
