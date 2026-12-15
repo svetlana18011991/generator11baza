@@ -204,15 +204,14 @@ function buildPresentationControls(task, index, options) {
         </div><div id="pres-status-${index}" class="pres-status" style="margin-top:10px;min-height:28px;font-size:18px;font-weight:bold;text-align:center;"></div>`;
     }
 
-    const answerJs = escapePresJsSingle(task && task.answer);
     return `<div class="pres-check-zone" style="display:flex;gap:12px;justify-content:center;align-items:center;width:100%;flex-wrap:wrap;flex-shrink:0;">
         <input type="text" class="pres-input" placeholder="Ответ..." id="ans-${index}" ${task?.accepts ? 'data-accepts="' + escapePresAttr(JSON.stringify(task.accepts)) + '"' : ''} style="font-size:1.1em;padding:12px 20px;width:180px;border-radius:10px;border:2px solid ${accent};text-align:center;outline:none;">
         <div id="pres-feedback-${index}" class="pres-feedback" style="width:100%;text-align:center;font-weight:bold;min-height:24px;display:none;"></div>
-        ${instantCheck ? `<button class="pres-btn-instant" onclick="checkPresSingle(${index}, '${answerJs}', this, ${showCorrectOnError})" style="background:#e8f5e9;border:1px solid #4CAF50;border-radius:10px;font-size:18px;cursor:pointer;padding:8px 12px;outline:none;box-shadow:0 4px 10px rgba(76,175,80,.2);" title="Проверить">✅</button>` : ''}
         ${showSolutions && task && task.theory && String(task.theory).trim() !== '' ? `<button id="pres-help-${index}" class="btn-settings" style="display:none;background:#e3f2fd;color:#003399;border:1px solid #90caf9;font-size:16px;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:bold;" onclick="event.stopPropagation(); window.openTheoryModalLocal('theory-pres-${index}')" title="Открыть разбор">💡 Разбор</button>` : ''}
-        <button class="pres-btn" onclick="submitTask(${index}, '${answerJs}')" data-correct="${escapePresAttr(task && task.answer)}" style="font-size:1.1em;padding:12px 30px;border-radius:10px;border:none;background:${accent};color:white;cursor:pointer;font-weight:bold;">ОК</button>
+        <button class="pres-btn" onclick="event.stopPropagation(); submitTask(${index}, this)" data-correct="${escapePresAttr(task && task.answer)}" style="font-size:1.1em;padding:12px 30px;border-radius:10px;border:none;background:${accent};color:white;cursor:pointer;font-weight:bold;">${instantCheck ? 'Проверить' : 'ОК'}</button>
+        <button type="button" class="pres-skip" id="pres-skip-${index}" onclick="event.stopPropagation(); submitTask(${index}, this.parentElement.querySelector('.pres-btn'), true)">Пропустить</button>
         ${drawButton}
-    </div><div id="pres-status-${index}" class="pres-status" style="margin-top:10px;min-height:28px;font-size:18px;font-weight:bold;text-align:center;"></div>`;
+    </div><div id="pres-status-${index}" class="pres-status" role="status" style="margin-top:10px;min-height:28px;font-size:18px;font-weight:bold;text-align:center;"></div>`;
 }
 
 function buildPresentationHiddenData(tasks) {
@@ -938,6 +937,8 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         .nav-btns { position: fixed; bottom: 40px; right: 70px; display: flex; gap: 20px; z-index: 100; }
         .nav-btn { background: #333; color: white; border: none; padding: 15px 35px; border-radius: 50px; cursor: pointer; font-size: 1.3em; opacity: 0.85; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
         .nav-btn:hover { opacity: 1; background: ${accentColor}; transform: translateY(-2px); }
+        .pres-skip { background:white;color:#45556b;border:1px solid #98a6ba;border-radius:10px;padding:11px 15px;font:inherit;font-weight:bold;cursor:pointer; }
+        .pres-skip:hover,.row-skipped { background:#f0f3f7;color:#45556b; }
         .pres-btn:hover { filter: brightness(1.1); }
         .results-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 1.05em; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .results-table th, .results-table td { padding: 12px; border-bottom: 1px solid #ddd; text-align: center; }
@@ -1203,7 +1204,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
                     let userAns = input ? normalizeAnswer(input.value) : '';
                     let btn = input ? input.closest('.task-right-side')?.querySelector('.pres-btn') : null;
                     let correctAns = btn ? btn.getAttribute('data-correct') : '';
-                    let timeSpent = Math.round((Date.now() - slideStartTime) / 1000);
+                    let timeSpent = currentSlide === i + 1 ? Math.round((Date.now() - slideStartTime) / 1000) : 0;
                     userResults.push({ taskNum: i + 1, userAns: userAns, correctAns: correctAns, time: timeSpent });
                     answeredMap[i] = true;
                 }
@@ -1456,7 +1457,6 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
         }
 
         function checkPresSingle(idx, correctAns, btn, showCorrectFlag) {
-            event.stopPropagation();
             let input = document.getElementById('ans-'+idx);
             let status = document.getElementById('pres-status-'+idx);
             if (!input) return;
@@ -1483,16 +1483,30 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             }
 
             input.readOnly = true;
-            btn.style.display = 'none';
+            btn.textContent = 'Далее →';
+            document.getElementById('pres-skip-' + idx).hidden = true;
 
             let helpBtn = document.getElementById('pres-help-'+idx);
             if (helpBtn && showSolutions) helpBtn.style.display = 'inline-block';
         }
 
-        function submitTask(idx, correctAns) {
-            event.stopPropagation();
-            let input = document.getElementById('ans-'+idx);
-            let userAns = input ? normalizeAnswer(input.value) : '';
+        function submitTask(idx, btn, skip = false) {
+            if (answeredMap[idx] || resultsRendered || currentSlide !== idx + 1) return;
+            const input = document.getElementById('ans-'+idx);
+            const correctAns = btn.getAttribute('data-correct');
+            if (skip && input.readOnly) return;
+            const userAns = skip ? '' : normalizeAnswer(input.value);
+            if (!skip && !userAns) {
+                const status = document.getElementById('pres-status-'+idx);
+                status.textContent = 'Введите ответ или нажмите «Пропустить».';
+                input.oninput = () => { status.textContent = ''; input.oninput = null; };
+                input.focus();
+                return;
+            }
+            if (instantCheck && !skip && !input.readOnly) {
+                checkPresSingle(idx, correctAns, btn, showCorrectOnError);
+                return;
+            }
             let timeSpent = Math.round((Date.now() - slideStartTime) / 1000);
 
             if (!answeredMap[idx]) {
@@ -1513,7 +1527,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
             let totalTimeBox = document.getElementById('results-total-time');
             let html = '';
             let correctCount = 0;
-            let autoCheckedCount = 0;
+            let autoCheckedCount = 0, skippedCount = 0;
             let selfCheckCount = 0;
 
             userResults
@@ -1521,14 +1535,16 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
                 .forEach((res, idx) => {
                     const isSelfCheck = !!secondPartFlags[res.taskNum - 1];
                     const isCorrect = !isSelfCheck && matchesPresentationAnswer(document.getElementById('ans-' + (res.taskNum - 1)), normalizeAnswer(res.userAns), res.correctAns);
-                    if (isSelfCheck) selfCheckCount++;
+                    const skipped = !isSelfCheck && !normalizeAnswer(res.userAns);
+                    if (skipped) skippedCount++;
+                    else if (isSelfCheck) selfCheckCount++;
                     else {
                         autoCheckedCount++;
                         if (isCorrect) correctCount++;
                     }
-                    let rowClass = isSelfCheck ? 'row-self-check' : (isCorrect ? 'row-correct' : 'row-incorrect');
+                    let rowClass = skipped ? 'row-skipped' : isSelfCheck ? 'row-self-check' : (isCorrect ? 'row-correct' : 'row-incorrect');
                     let displayAns = res.userAns === "" ? "—" : res.userAns;
-                    let resultText = isSelfCheck ? '📝 Самопроверка' : (isCorrect ? '✅ Верно' : '❌ Неверно');
+                    let resultText = skipped ? 'Пропущено' : isSelfCheck ? '📝 Самопроверка' : (isCorrect ? '✅ Верно' : '❌ Неверно');
                     let correctCell = showCorrectOnError ? \`<td>\${isSelfCheck ? '—' : res.correctAns}</td>\` : '';
                     let solutionCell = showSolutions ? \`<td><button class="help-btn" onclick="event.stopPropagation(); window.openTheoryModalLocal('theory-pres-\${res.taskNum - 1}')">Смотреть</button></td>\` : '';
 
@@ -1543,12 +1559,12 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
                 });
 
             if (summary) {
-                if (autoCheckedCount > 0) {
-                    summary.textContent = 'Верно: ' + correctCount + ' из ' + autoCheckedCount +
-                        (selfCheckCount > 0 ? ' · Самопроверка: ' + selfCheckCount : '');
-                } else {
-                    summary.textContent = 'Самопроверка: ' + selfCheckCount;
+                const counts = [];
+                if (autoCheckedCount || skippedCount) {
+                    counts.push('Верно: ' + correctCount, 'Неверно: ' + (autoCheckedCount - correctCount), 'Пропущено: ' + skippedCount);
                 }
+                if (selfCheckCount) counts.push('Самопроверка: ' + selfCheckCount);
+                summary.textContent = counts.join(' · ');
             }
 
             if (workEndTime === null) workEndTime = Date.now();

@@ -1185,7 +1185,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
             <h3>Как распечатать задания и ответы</h3>
             <p>Нажмите «Файл для печати (PDF)» и выберите формат без полей или «С полями для решения». Полные варианты печатаются на альбомных листах А4, выборочные — на книжных. Если нужна отдельная таблица ответов, нажмите «Ключи (Ответы)».</p>
             <h3>Как провести занятие</h3>
-            <p>Нажмите «Создать презентацию» и выберите оформление. Для игры нажмите «Создать игру». В «Башне знаний» нужно ровно 9 заданий. Также доступны «Баттл ЕГЭ» и «Мотивационное послание» с пазлом.</p>
+            <p>Нажмите «Создать презентацию» и выберите оформление. При мгновенной проверке нажмите «Проверить», затем «Далее». Без неё нажмите «ОК» — результаты появятся в конце. Кнопка «Пропустить» оставляет задание без ответа. Пропуски учитываются отдельно от ошибок. Для игры нажмите «Создать игру». В «Башне знаний» нужно ровно 9 заданий. Также доступны «Баттл ЕГЭ» и «Мотивационное послание» с пазлом.</p>
         </div>
     </div>
 </div>
@@ -4449,7 +4449,7 @@ h1,h2,.main-content h2,.password-gate-title{color:#67d0ff!important}
     }
     function openPresentationMenu() { 
         if (window.currentGeneratedTasks.length === 0) { alert("Сгенерируйте вариант!"); return; } 
-        if(typeof generatePresentation1!=='function') return loadOptional('presentations.js?v=20261213-autosize',openPresentationMenu);
+        if(typeof generatePresentation1!=='function') return loadOptional('presentations.js?v=20261215-skip',openPresentationMenu);
         window.generatorSettings = window.generatorSettings || {};
         window.generatorSettings.instantCheck = document.getElementById('toggle-instant-check').checked;
         window.generatorSettings.showCorrectOnError = document.getElementById('toggle-show-correct').checked;
