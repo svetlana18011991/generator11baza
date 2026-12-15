@@ -192,9 +192,18 @@
     if (generationControls) {
         const row=document.createElement('div');
         row.style.cssText='display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px';
-        row.innerHTML='<label for="ege-selection-count">Количество вариантов</label> <input id="ege-selection-count" type="number" min="1" max="40" step="1" value="5" style="width:5em;padding:8px;font:inherit"><button type="button" class="btn-generate" style="width:auto;flex:1 1 200px">Создать варианты по выборке</button>';
-        row.querySelector('button').addEventListener('click',event=>window.safeGenerateVariant(event,'selection'));
-        generationControls.append(row);
+        row.innerHTML='<label for="ege-selection-count">Количество вариантов</label> <input id="ege-selection-count" type="number" min="1" max="40" step="1" value="1" required autocomplete="off" style="width:5em;padding:8px;font:inherit"><button type="button" class="btn-generate" style="width:auto;flex:1 1 200px">Создать варианты по выборке</button>';
+        const input=row.querySelector('input');
+        const button=row.querySelector('button');
+        input.addEventListener('blur',()=>{
+            if (!input.value && !input.validity.badInput) input.value='1';
+        });
+        button.addEventListener('click',event=>{
+            if (!input.reportValidity()) return;
+            window.safeGenerateVariant(event,input.valueAsNumber===1?'manual':'selection');
+        });
+        generationControls.querySelector(':scope > button.btn-generate')?.remove();
+        generationControls.prepend(row);
     }
 
     const singleVariantTitle=window.getCurrentVariantTitle;
