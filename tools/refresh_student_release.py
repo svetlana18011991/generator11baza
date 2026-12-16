@@ -12,9 +12,23 @@ manifest = json.loads(manifest_file.read_text())
 old = manifest['active']
 versions = manifest['versions']
 template = root / 'student' / old
-files = sorted({p.name for p in template.iterdir() if p.is_file()} | {p.name for p in root.glob('task*.js')})
+files = sorted({p.name for p in template.iterdir() if p.is_file()} | {p.name for p in root.glob('task*.js')} | {'reference_baza.js'})
 files.remove('student-release.js')
 files = [name for name in files if (root / name).is_file()]
+# Repair already issued links only where the new generator requires the missing module.
+reference = root / 'reference_baza.js'
+if reference.is_file():
+    for key in versions:
+        if not re.fullmatch('[a-f0-9]{12}', key):
+            continue
+        snapshot = root / 'student' / key
+        generator = snapshot / 'generator.html'
+        target = snapshot / reference.name
+        if generator.is_file() and not target.exists():
+            source = generator.read_text(encoding='utf-8')
+            if 'reference_baza.js' in source and 'window.injectReferenceHelpIntoHtml(' in source:
+                shutil.copyfile(reference, target)
+
 digest = hashlib.sha256()
 for name in files:
     digest.update(name.encode() + b'\0' + hashlib.sha256((root / name).read_bytes()).digest())
