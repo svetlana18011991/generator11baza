@@ -67,6 +67,9 @@ function markup(mode){
 #exam-ref-help-modal .exam-ref-box{box-sizing:border-box;overscroll-behavior:contain;color:#17324f;text-align:center;}
 #exam-ref-help-modal .exam-ref-sheet img{max-width:100%;max-height:none;object-fit:contain;}
 #exam-ref-help-btn[hidden]{display:none!important;}
+#exam-ref-help-modal .exam-ref-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:start;padding:0;overflow:hidden;}
+#exam-ref-help-modal .exam-ref-spread img{box-sizing:border-box;width:100%;min-width:0;border:0;border-radius:0;}
+#exam-ref-help-modal .exam-ref-spread img+img{border-left:1px solid #d8e2ef;}
 </style>
 <button id="exam-ref-help-btn" type="button" title="Справочные материалы" aria-label="Открыть справочные материалы" aria-expanded="false" aria-controls="exam-ref-help-modal"><span class="exam-ref-question" aria-hidden="true">?</span><span class="exam-ref-caption">Справка</span></button>
 <div id="exam-ref-help-modal" role="dialog" aria-modal="true" aria-labelledby="exam-ref-title">
@@ -74,7 +77,7 @@ function markup(mode){
   <button id="exam-ref-help-close" class="exam-ref-close" type="button" aria-label="Закрыть">&times;</button>
   <h2 class="exam-ref-title" id="exam-ref-title">Справочные материалы по математике</h2>
   <p class="exam-ref-subtitle">ЕГЭ. Базовый уровень</p>
-  ${pages.map((src,i)=>`<section class="exam-ref-sheet"><img src="${src}" alt="Справочные материалы, страница ${i+1}" loading="lazy"></section>`).join('')}
+  ${[0,2].map((start)=>`<section class="exam-ref-sheet exam-ref-spread">${pages.slice(start,start+2).map((src,i)=>`<img src="${src}" alt="Справочные материалы, страница ${start+i+1}" loading="lazy">`).join('')}</section>`).join('')}
   <div class="exam-ref-tip">Если изображение кажется мелким, увеличьте масштаб страницы в браузере.</div>
  </div>
 </div>`;
