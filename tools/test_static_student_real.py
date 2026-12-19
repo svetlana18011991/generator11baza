@@ -28,7 +28,9 @@ with sync_playwright() as pw:
             page.wait_for_selector('.paper #btn-check',timeout=120000)
             page.wait_for_function("document.querySelectorAll('input[id^=ans-interactive-]').length > 0",timeout=120000)
             page.evaluate("async()=>{if(window.MathJax?.startup?.promise) await window.MathJax.startup.promise; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));}")
-            rendered.append(page.evaluate("()=>({text:document.querySelector('.paper').innerText, inputs:[...document.querySelectorAll('input[id^=ans-interactive-]')].map(e=>[e.id,e.getAttribute('data-correct'),e.getAttribute('data-accepts')]),svg:document.querySelector('.paper').querySelectorAll('svg').length, images:[...document.images].map(i=>[i.complete,i.naturalWidth,i.naturalHeight]), background:getComputedStyle(document.querySelector('.theme-wrapper')).backgroundImage.replace(/https?:[^\\\"\\)]+\\//g,'')})"));page.close()
+            stickers=page.evaluate("()=>[...document.querySelectorAll('.generated-sticker img')].map(i=>({loaded:i.complete&&i.naturalWidth>0,source:i.getAttribute('src')}))")
+            assert stickers and all(s['loaded'] for s in stickers), ('Sticker assets failed',version,stickers)
+            rendered.append(page.evaluate("()=>({text:document.querySelector('.paper').innerText, inputs:[...document.querySelectorAll('input[id^=ans-interactive-]')].map(e=>[e.id,e.getAttribute('data-correct'),e.getAttribute('data-accepts')]),svg:document.querySelector('.paper').querySelectorAll('svg').length, images:[...document.images].filter(i=>!i.closest('.generated-sticker')).map(i=>[i.complete,i.naturalWidth,i.naturalHeight]), background:getComputedStyle(document.querySelector('.theme-wrapper')).backgroundImage.replace(/https?:[^\\\"\\)]+\\//g,'')})"));page.close()
         if rendered[0]!=rendered[1]:
             import difflib
             print('DIFF', '\n'.join(difflib.unified_diff(json.dumps(rendered[0],ensure_ascii=False,indent=2).splitlines(),json.dumps(rendered[1],ensure_ascii=False,indent=2).splitlines()))[:4000],flush=True)
