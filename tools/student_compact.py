@@ -43,6 +43,11 @@ def render_generator(source, asset_id, mapping):
     html=re.sub(pat,lambda m:m.group(1)+names.get(m.group(2),m.group(2)),html,flags=re.I)
     html=re.sub(r'\bscript\.src\s*=\s*src\s*;', 'script.src=window.__EGE_COMPAT_URL(src);',html)
     html=re.sub(r'(\bscript\.src\s*=\s*[\"\'])([A-Za-z0-9_.-]+)(?=[?\"\'])',lambda m:m.group(1)+names.get(m.group(2),m.group(2)),html)
+    # One archived release lazily writes bank script tags based on the link.
+    # Route those dynamic bank filenames to the same immutable originals.
+    lazy_old = '''document.write('<script src="task'+n+'.js"><\\/script>');'''
+    lazy_new = '''document.write('<script src="'+window.__EGE_COMPAT_URL('task'+n+'.js')+'"><\\/script>');'''
+    html=html.replace(lazy_old,lazy_new)
     # These occurrences in the generator define asset/embedded HTML bases, not
     # the release root (which lives in the original student-release.js).
     html=re.sub(r"new URL\(\s*['\"]\./['\"]\s*,\s*(?:window\.)?location\.href\s*\)\.href",'window.__EGE_ASSET_BASE',html)
