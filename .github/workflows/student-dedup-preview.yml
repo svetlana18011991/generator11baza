@@ -1,0 +1,23 @@
+name: Validate student deduplication (no deployment)
+on:
+  push:
+    branches: [BAZA-DEDUP-SAFE-2026-12-19]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all snapshot files and build separate compact preview
+        run: python3 tools/compact_student_preview.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-student-preview" | tee "$GITHUB_STEP_SUMMARY"
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Exercise first visit, reload, and version isolation
+        run: python3 tools/test_compact_student_preview.py
+      - name: Compare sample actual versions (oldest, middle, active)
+        run: python3 tools/test_real_student_preview.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-student-preview"
