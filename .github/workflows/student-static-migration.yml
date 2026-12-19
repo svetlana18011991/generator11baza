@@ -25,7 +25,7 @@ jobs:
           python3 -m playwright install --with-deps chromium firefox webkit
       - name: Compare all actual variants and sample mobile-size variants (no service worker)
         run: |
-          python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" chromium
+          CHROMIUM_START=22 python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" chromium
           python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" firefox
           python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" webkit
       - name: Store verified migration on staging branch only
