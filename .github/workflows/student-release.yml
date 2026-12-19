@@ -2,7 +2,9 @@ name: Refresh student links
 on:
   push:
     branches: [main]
-    paths: ['*.js', 'generator.html', '*.png', '*.jpg', '*.css']
+    paths: ['*.js', 'generator.html', '*.png', '*.jpg', '*.jpeg', '*.webp', '*.css', 'tools/student_compact.py', '.github/workflows/student-release.yml']
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,20 +14,29 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python3 tools/refresh_student_release.py
-      - name: Publish updated snapshot
+      - name: Refresh immutable versions and remove expired copies
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add student student-release.js ege-release.json
-          if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh the basic EGE student bank snapshot'
-          git push origin HEAD:main
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 tools/student_compact.py refresh "$GITHUB_WORKSPACE"
+            git add student student-release.js ege-release.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Refresh compact basic EGE student snapshots'
+            if git push origin HEAD:main; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1

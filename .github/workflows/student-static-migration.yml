@@ -1,0 +1,41 @@
+name: Validate static compact migration (staging only)
+on:
+  push:
+    branches: [BAZA-STATIC-COMPACT-2026-12-20]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: baza-static-migration
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/BAZA-STATIC-COMPACT-2026-12-20'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build static preview and verify all original files
+        run: Python=python3; "$Python" tools/student_compact.py migrate "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" | tee "$GITHUB_STEP_SUMMARY"
+      - name: Verify future releases and expiry cleanup
+        run: python3 tools/test_student_compact.py
+      - name: Install browser tests
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium firefox webkit
+      - name: Compare all actual variants and sample mobile-size variants (no service worker)
+        run: |
+          python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" chromium
+          python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" firefox
+          python3 tools/test_static_student_real.py "$GITHUB_WORKSPACE" "$RUNNER_TEMP/compact-static" webkit
+      - name: Store verified migration on staging branch only
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/BAZA-STATIC-COMPACT-2026-12-20'
+          test -f "$RUNNER_TEMP/compact-static/student/$(python3 -c 'import json;print(json.load(open("ege-release.json"))["active"])')/files.json"
+          mv student "$RUNNER_TEMP/original-student-backup"
+          mv "$RUNNER_TEMP/compact-static/student" student
+          git add student
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Store verified compact static student snapshots (all original releases retained)'
+          git push origin HEAD:BAZA-STATIC-COMPACT-2026-12-20
