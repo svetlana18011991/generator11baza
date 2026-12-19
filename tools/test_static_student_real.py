@@ -14,6 +14,7 @@ servers=[serve(source),serve(dest)]
 with sync_playwright() as pw:
     browser=getattr(pw,engine).launch(args=['--no-sandbox'] if engine=='chromium' else []);context=browser.new_context(service_workers='block',viewport={'width':390,'height':844} if engine!='chromium' else {'width':1280,'height':800})
     for i,version in enumerate(versions):
+        print('CHECK',engine,version,flush=True)
         baseline=servers[0][1];preview=servers[1][1];p=context.new_page()
         js=(source/'student'/version/'link_trial.js').read_text();end=js.rfind('})();');assert end>=0
         injected='''\nwindow.__makeDedupTestToken=(n)=>{const q=[];for(let i=1;i<=n;i++){const tid='task'+i;try{q.push([tid,0,0,0,taskFingerprint(tid,'main',0,0)]);}catch(e){}}if(!q.length)throw Error('No test tasks');return encode({v:1,release:release().id,expires:nowMinute()+60,r:0,n:0,q,c:[1,1,0,1],o:['winter',n>=5?'cat':'none',0,0,'female','','']},true);};\n'''
@@ -28,7 +29,7 @@ with sync_playwright() as pw:
                 assert page.url==direct, (page.url,direct)
                 page.wait_for_selector('.paper #btn-check',timeout=20000)
                 page.wait_for_function("document.querySelectorAll('input[id^=ans-interactive-]').length > 0",timeout=15000)
-                page.evaluate("async()=>{if(window.MathJax?.startup?.promise) await window.MathJax.startup.promise; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));}")
+                page.evaluate("async()=>{const wait=async()=>{if(window.MathJax?.startup?.promise) await window.MathJax.startup.promise; await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));}; await Promise.race([wait(),new Promise(resolve=>setTimeout(resolve,8000))]);}")
                 stickers=page.evaluate("()=>[...document.querySelectorAll('.generated-sticker img')].map(i=>({loaded:i.complete&&i.naturalWidth>0,source:i.getAttribute('src')}))")
                 assert all(s['loaded'] for s in stickers), ('Sticker assets failed',version,stickers)
                 result=page.evaluate("()=>({text:document.querySelector('.paper').innerText, inputs:[...document.querySelectorAll('input[id^=ans-interactive-]')].map(e=>[e.id,e.getAttribute('data-correct'),e.getAttribute('data-accepts')]),svg:document.querySelector('.paper').querySelectorAll('svg').length, images:[...document.images].filter(i=>!i.closest('.generated-sticker')).map(i=>[i.complete,i.naturalWidth,i.naturalHeight]), background:getComputedStyle(document.querySelector('.theme-wrapper')).backgroundImage.replace(/https?:[^\\\"\\)]+\\//g,'')})")
