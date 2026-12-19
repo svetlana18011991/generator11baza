@@ -27,9 +27,16 @@ with sync_playwright() as pw:
             page.goto(url,wait_until='domcontentloaded',timeout=120000)
             page.wait_for_function('window.__EGE_LINK_STUDENT_VIEWER_RENDERED === true',timeout=120000)
             assert page.url==url
-            # Compare actual rendered task text and form placeholders, not opaque screenshots.
-            rendered.append(page.locator('body').inner_text());page.close()
-        assert rendered[0]==rendered[1], 'Rendered variant differs for '+version
+            # The renderer sets its flag before document.write has finished parsing.
+            page.wait_for_selector('.paper #btn-check',timeout=120000)
+            page.wait_for_function("document.querySelectorAll('input[id^=ans-interactive-]').length > 0",timeout=120000)
+            page.evaluate("async()=>{ if(window.MathJax?.startup?.promise) await window.MathJax.startup.promise; }")
+            # Compare actual task panel, excluding its independent elapsed-time counter.
+            rendered.append(page.evaluate("()=>({text:document.querySelector('.paper').innerText, inputs:[...document.querySelectorAll('input[id^=ans-interactive-]')].map(e=>[e.id,e.getAttribute('data-correct'),e.getAttribute('data-accepts')]),svg:document.querySelector('.paper').querySelectorAll('svg').length})"));page.close()
+        if rendered[0]!=rendered[1]:
+            import difflib
+            print('DIFF', '\n'.join(difflib.unified_diff(json.dumps(rendered[0],ensure_ascii=False,indent=2).splitlines(),json.dumps(rendered[1],ensure_ascii=False,indent=2).splitlines()))[:3000])
+            raise AssertionError('Rendered variant differs for '+version)
         print('PASS: identical rendered student work, original address preserved:',version)
     browser.close()
 for server,_ in servers:server.shutdown()
