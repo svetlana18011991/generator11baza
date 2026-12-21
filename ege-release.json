@@ -1,5 +1,5 @@
 {
-  "active": "b45e54fc37f9",
+  "active": "54fef67fee3b",
   "legacy": "00a67ccf6340",
   "legacy_until": 0,
   "versions": {
@@ -120,6 +120,9 @@
     "77cc58d9bf13": {
       "retired": 1797655745
     },
-    "b45e54fc37f9": {}
+    "b45e54fc37f9": {
+      "retired": 1797854632
+    },
+    "54fef67fee3b": {}
   }
 }
