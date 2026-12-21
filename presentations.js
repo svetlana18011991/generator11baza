@@ -50,10 +50,9 @@ function isFullEgePresentation(tasks) {
     // Кнопка «Сгенерировать случайный вариант» однозначно означает полный вариант.
     if (window.randomVariantMode || tasks.every(t => t && t.randomVariant)) return true;
 
-    // Полный вариант может состоять из 19 или 20 основных заданий
-    // (в проекте встречаются обе структуры). Главное: по одному заданию
-    // каждого номера подряд, без дополнительных блоков и повторов.
-    if (tasks.length !== 19 && tasks.length !== 20) return false;
+    // Полный вариант базового ЕГЭ состоит из 21 основного задания.
+    // По одному заданию каждого номера подряд, без дополнительных блоков и повторов.
+    if (tasks.length !== 21) return false;
     if (!tasks.every(t => !t.taskKind || t.taskKind === 'main')) return false;
 
     const nums = tasks.map(getPresentationTaskNumber).filter(Number.isFinite).sort((a, b) => a - b);
@@ -140,7 +139,7 @@ function buildPresentationStartCardHtml(authorLine, accentColor) {
 
     if (info.fullVariant) {
         return `<div class="title-box pres-start-card pres-start-card-full" onclick="event.stopPropagation();">
-            <div class="pres-start-kicker">Профильная математика</div>
+            <div class="pres-start-kicker">Базовая математика</div>
             <h1 class="pres-start-main-title">Вариант ЕГЭ</h1>
             <div class="pres-start-rule" style="background:${safeAccent};"></div>
             ${authorHtml}
@@ -160,7 +159,7 @@ function buildPresentationStartCardHtml(authorLine, accentColor) {
 
     const totalText = `${info.total} ${info.total % 10 === 1 && info.total % 100 !== 11 ? 'задание' : ([2,3,4].includes(info.total % 10) && ![12,13,14].includes(info.total % 100) ? 'задания' : 'заданий')}`;
     return `<div class="title-box pres-start-card pres-start-card-selection" onclick="event.stopPropagation();">
-        <div class="pres-start-kicker">Профильная математика</div>
+        <div class="pres-start-kicker">Базовая математика</div>
         <h1 class="pres-start-selection-title">Подборка заданий</h1>
         <div class="pres-start-meta" style="border-color:${safeAccent};color:${safeAccent};">${totalText}</div>
         <div class="${gridClass}">${chips}</div>
@@ -708,7 +707,7 @@ function updateCustomPresentationPreview() {
             preview.innerHTML = `
                 <div style="position:absolute;inset:0;background:rgba(255,255,255,.05);"></div>
                 <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;background:rgba(255,255,255,.94);border:2px solid ${accent};border-radius:${radius}px;box-shadow:0 10px 28px rgba(0,0,0,.20);padding:26px 28px 22px;box-sizing:border-box;text-align:center;color:#333;">
-                    <div style="font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#555;">Профильная математика</div>
+                    <div style="font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#555;">Базовая математика</div>
                     <div style="font-weight:900;font-size:38px;line-height:1.05;color:#003399;margin-top:8px;">Вариант ЕГЭ</div>
                     <div style="width:68px;height:3px;border-radius:999px;background:${accent};margin:14px auto;"></div>
                     ${author ? `<div style="font-family:Caveat,cursive;font-size:20px;color:#003399;">${author}</div>` : ''}
@@ -727,7 +726,7 @@ function updateCustomPresentationPreview() {
             preview.innerHTML = `
                 <div style="position:absolute;inset:0;background:rgba(255,255,255,.05);"></div>
                 <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78%;max-height:80%;background:rgba(255,255,255,.94);border:2px solid ${accent};border-radius:${radius}px;box-shadow:0 10px 28px rgba(0,0,0,.20);padding:15px 18px;box-sizing:border-box;text-align:center;color:#333;overflow:hidden;">
-                    <div style="font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#555;">Профильная математика</div>
+                    <div style="font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#555;">Базовая математика</div>
                     <div style="font-weight:900;font-size:24px;line-height:1.05;color:#003399;margin:4px 0 6px;">Подборка заданий</div>
                     <div style="display:inline-block;border:1px solid ${accent};color:${accent};border-radius:999px;padding:3px 9px;font-size:10px;font-weight:800;margin-bottom:8px;">${info.total} заданий</div>
                     <div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:5px;">${chips}</div>
@@ -897,7 +896,7 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
 <head>
     <meta charset="UTF-8">
     <title>Презентация урока</title>
-    <base href="https://svetlana18011991.github.io/generator11prof/">
+    <base href="https://baza.sistema-math.ru/">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
     <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']], macros: { tg: '\\\\operatorname{tg}', ctg: '\\\\operatorname{ctg}' } } };${window.SCRIPT_END}
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">${window.SCRIPT_END}
